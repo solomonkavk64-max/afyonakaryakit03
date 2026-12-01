@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Afyonkarahisar Akaryakıt ve Şarj Takip</title>
     
     <link rel="manifest" href="/afyonakaryakit03/manifest.json">
@@ -15,7 +15,15 @@
 
     <style>
         * { box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;
+        }
         
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -35,15 +43,15 @@
             60% { transform: translateY(-6px); }
         }
 
-        header { background: #0f172a; color: white; padding: 18px; text-align: center; font-weight: bold; font-size: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        header { background: #0f172a; color: white; padding: 16px 12px; text-align: center; font-weight: bold; font-size: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; width: 100%; }
         .header-title { flex: 1; text-align: center; cursor: pointer; user-select: none; }
-        .info-icon-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 0 10px; }
+        .info-icon-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 0 8px; }
 
-        #map { height: 40vh; width: 100%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+        #map { height: 240px; min-height: 220px; width: 100%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); z-index: 1; }
         
-        .container { padding: 16px; max-width: 600px; margin: auto; padding-bottom: 40px; }
+        .container { padding: 14px; width: 100%; max-width: 600px; margin: auto; padding-bottom: 40px; }
         
-        #newsBanner { display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; padding: 15px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+        #newsBanner { display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; padding: 14px; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
         #newsBanner:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
         #newsBanner h3 { margin: 0 0 6px 0; color: #1e40af; font-size: 15px; display: flex; align-items: center; gap: 6px; }
         #newsBanner p { margin: 0; color: #334155; font-size: 13px; line-height: 1.5; }
@@ -63,6 +71,7 @@
             padding: 10px 12px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.04);
             cursor: pointer;
+            min-width: 0;
         }
         .quick-stat-label { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 3px; }
         .quick-stat-val { font-size: 15px; font-weight: 800; color: #0f172a; }
@@ -79,7 +88,7 @@
         }
         .mode-btn {
             flex: 1;
-            padding: 10px;
+            padding: 10px 8px;
             border: none;
             border-radius: 9px;
             font-size: 13px;
@@ -118,12 +127,12 @@
 
         .status { text-align: center; font-size: 13px; font-weight: 600; margin-bottom: 15px; color: #475569; background: #fff; padding: 10px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
 
-        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #2563eb; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+        .card { background: white; border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #2563eb; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
         .card.ev-card { border-left-color: #10b981; }
         .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .station-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-        .station-title { font-size: 17px; font-weight: bold; color: #0f172a; flex: 1; }
-        .station-address { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+        .station-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+        .station-title { font-size: 15px; font-weight: bold; color: #0f172a; flex: 1; line-height: 1.3; word-break: break-word; }
+        .station-address { font-size: 12px; color: #64748b; margin-bottom: 8px; line-height: 1.35; }
 
         .fav-star-btn {
             background: #f8fafc;
@@ -133,6 +142,7 @@
             font-size: 14px;
             cursor: pointer;
             line-height: 1;
+            flex-shrink: 0;
         }
         .fav-star-btn.is-fav {
             background: #fef3c7;
@@ -142,25 +152,25 @@
         .station-rating-badge { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; color: #d97706; background: #fef3c7; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }
         .ev-badge { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; color: #047857; background: #d1fae5; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }
         
-        .distance-badge { background: #e0f2fe; color: #0369a1; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+        .distance-badge { background: #e0f2fe; color: #0369a1; padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
         
-        .prices { display: flex; justify-content: space-between; background: #f8fafc; padding: 10px; border-radius: 10px; margin-top: 8px; font-size: 13px; text-align: center; gap: 10px; }
-        .price-item { flex: 1; }
-        .price-label { color: #64748b; font-size: 11px; margin-bottom: 3px; text-transform: uppercase; font-weight: bold; }
-        .price-val { font-weight: bold; color: #dc2626; font-size: 14px; }
+        .prices { display: flex; justify-content: space-between; background: #f8fafc; padding: 10px 6px; border-radius: 10px; margin-top: 8px; font-size: 13px; text-align: center; gap: 6px; }
+        .price-item { flex: 1; min-width: 0; }
+        .price-label { color: #64748b; font-size: 10px; margin-bottom: 3px; text-transform: uppercase; font-weight: bold; }
+        .price-val { font-weight: bold; color: #dc2626; font-size: 13px; white-space: nowrap; }
         .price-val.ev-val { color: #059669; }
 
-        .card-buttons { display: flex; gap: 8px; margin-top: 10px; }
-        .report-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 8px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; }
+        .card-buttons { display: flex; gap: 6px; margin-top: 10px; align-items: stretch; }
+        .report-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 8px 6px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; line-height: 1.25; }
         .report-btn:hover { background: #e2e8f0; }
         
-        .rate-action-btn { background: #fef3c7; border: 1px solid #fcd34d; color: #b45309; padding: 8px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; }
+        .rate-action-btn { background: #fef3c7; border: 1px solid #fcd34d; color: #b45309; padding: 8px 6px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; line-height: 1.25; }
         .rate-action-btn:hover { background: #fde68a; }
         
-        .rated-badge-btn { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; flex: 1; text-align: center; cursor: default; }
+        .rated-badge-btn { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; padding: 8px 6px; border-radius: 8px; font-size: 11px; font-weight: bold; flex: 1; text-align: center; cursor: default; display: flex; align-items: center; justify-content: center; line-height: 1.25; }
 
         .route-btn-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-        .route-btn { width: 100%; padding: 10px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; text-decoration: none; text-align: center; display: block; }
+        .route-btn { padding: 8px 6px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.25; }
 
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -169,7 +179,7 @@
         }
         .modal-overlay.open { opacity: 1; visibility: visible; }
         .modal-box {
-            background: white; width: 90%; max-width: 480px; border-radius: 16px; padding: 22px;
+            background: white; width: 92%; max-width: 480px; border-radius: 16px; padding: 20px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: translateY(20px); transition: transform 0.3s ease;
         }
         .modal-overlay.open .modal-box { transform: translateY(0); }
@@ -224,7 +234,7 @@
     </div>
 
     <header>
-        <div style="width: 30px;"></div>
+        <div style="width: 24px;"></div>
         <div class="header-title" onclick="handleHeaderSecretClick()" title="Yönetim Paneli">⛽ Afyon Akaryakıt & Şarj</div>
         <button class="info-icon-btn" onclick="openModal()" title="Yasal Uyarı & Gizlilik">ℹ</button>
     </header>
@@ -842,6 +852,7 @@
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
                 if (splash) splash.classList.add('fade-out');
+                if (map) map.invalidateSize();
             }, 1300);
 
             loadNews();
@@ -1436,7 +1447,7 @@
                                 <div class="price-item"><div class="price-label">Birim Ücret</div><div class="price-val ev-val">${priceKwStr}</div></div>
                             </div>
                             <div class="card-buttons">
-                                <a class="route-btn" style="text-align:center; text-decoration:none; display:block; flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
+                                <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
                                 <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
                             </div>
                         </div>
@@ -1473,7 +1484,7 @@
                             </div>
                             <div class="card-buttons">
                                 ${rateButtonHtml}
-                                <a class="route-btn" style="text-align:center; text-decoration:none; display:block; flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
+                                <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
                                 <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
                             </div>
                         </div>
