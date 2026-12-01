@@ -63,9 +63,7 @@
             padding: 10px 12px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.04);
             cursor: pointer;
-            transition: transform 0.1s ease;
         }
-        .quick-stat-box:active { transform: scale(0.98); }
         .quick-stat-label { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 3px; }
         .quick-stat-val { font-size: 15px; font-weight: 800; color: #0f172a; }
         .quick-stat-sub { font-size: 11px; color: #2563eb; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
@@ -291,7 +289,7 @@
         <div class="filter-bar" id="filterBar">
             <button class="filter-btn active" onclick="setSort('distance', this)">📍 En Yakın</button>
             <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">⭐ Favoriler</button>
-            <button class="filter-btn" onclick="handleSortGas1(this)" id="sortGas1">⛽ En Ucuz Benzin</button>
+            <button class="filter-btn" onclick="setSort('benzin', this)" id="sortGas1">⛽ En Ucuz Benzin</button>
             <button class="filter-btn" onclick="setSort('motorin', this)" id="sortGas2">🚜 En Ucuz Motorin</button>
             <button class="filter-btn" onclick="setSort('lpg', this)" id="sortGas3">🔥 En Ucuz LPG</button>
         </div>
@@ -599,14 +597,6 @@
         let onlyFavorites = false;
         let currentSelectedRating = 5;
 
-        function parsePriceSafe(val) {
-            if (val === null || val === undefined) return 0;
-            const cleaned = String(val).replace(',', '.').replace(/[^\d.]/g, '');
-            const num = parseFloat(cleaned);
-            return Number.isFinite(num) ? num : 0;
-        }
-
-        // ⭐ FAVORİ YÖNETİMİ
         function getFavoritesSet() {
             try {
                 const raw = localStorage.getItem('afyon_fav_stations');
@@ -1156,14 +1146,6 @@
             );
         }
 
-        function handleSortGas1(btnElement) {
-            if (currentAppMode === 'ev') {
-                setSort('ev_price', btnElement);
-            } else {
-                setSort('benzin', btnElement);
-            }
-        }
-
         function switchMode(mode) {
             currentAppMode = mode;
             const gasBtn = document.getElementById('modeGasBtn');
@@ -1294,7 +1276,7 @@
 
             if (currentAppMode === 'ev') {
                 document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz Şarj';
-                const validEv = activeList.filter(x => parsePriceSafe(x.price_kwh) > 0).sort((a, b) => parsePriceSafe(a.price_kwh) - parsePriceSafe(b.price_kwh));
+                const validEv = activeList.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh));
                 if (validEv.length > 0) {
                     const best = validEv[0];
                     document.getElementById('statCheapestVal').textContent = `${best.price_kwh} ₺/kWh`;
@@ -1311,7 +1293,7 @@
                 const fuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
                 const fuelTitle = currentSort === 'motorin' ? '🚜 En Ucuz Motorin' : (currentSort === 'lpg' ? '🔥 En Ucuz LPG' : '⛽ En Ucuz Benzin');
                 document.getElementById('statCheapestLabel').textContent = fuelTitle;
-                const validGas = activeList.filter(x => parsePriceSafe(x[fuelKey]) > 0).sort((a, b) => parsePriceSafe(a[fuelKey]) - parsePriceSafe(b[fuelKey]));
+                const validGas = activeList.filter(x => parseFloat(x[fuelKey]) > 0).sort((a, b) => parseFloat(a[fuelKey]) - parseFloat(b[fuelKey]));
                 if (validGas.length > 0) {
                     const best = validGas[0];
                     document.getElementById('statCheapestVal').textContent = `${best[fuelKey]} ₺`;
@@ -1356,13 +1338,11 @@
                 activeList = rawEvStations.map(ev => {
                     const evLat = parseFloat(ev.latitude) || 0;
                     const evLng = parseFloat(ev.longitude) || 0;
-                    const ratingObj = stationRatingsMap[ev.id] || { avg_rating: 0, total_reviews: 0 };
                     return {
                         ...ev, isEv: true,
                         favKey: `ev_${ev.id}`,
                         calculatedDistance: calculateDistance(userLat, userLng, evLat, evLng),
-                        avgRating: ratingObj.avg_rating || 0,
-                        totalReviews: ratingObj.total_reviews || 0
+                        avgRating: 0, totalReviews: 0
                     };
                 });
             }
@@ -1392,13 +1372,13 @@
             if (currentSort === 'distance') {
                 activeList.sort((a, b) => a.calculatedDistance - b.calculatedDistance);
             } else if (currentSort === 'benzin') {
-                activeList.sort((a, b) => (parsePriceSafe(a.benzin_price) || 999) - (parsePriceSafe(b.benzin_price) || 999));
+                activeList.sort((a, b) => (parseFloat(a.benzin_price) || 999) - (parseFloat(b.benzin_price) || 999));
             } else if (currentSort === 'motorin') {
-                activeList.sort((a, b) => (parsePriceSafe(a.motorin_price) || 999) - (parsePriceSafe(b.motorin_price) || 999));
+                activeList.sort((a, b) => (parseFloat(a.motorin_price) || 999) - (parseFloat(b.motorin_price) || 999));
             } else if (currentSort === 'lpg') {
-                activeList.sort((a, b) => (parsePriceSafe(a.lpg_price) || 999) - (parsePriceSafe(b.lpg_price) || 999));
+                activeList.sort((a, b) => (parseFloat(a.lpg_price) || 999) - (parseFloat(b.lpg_price) || 999));
             } else if (currentSort === 'ev_price') {
-                activeList.sort((a, b) => (parsePriceSafe(a.price_kwh) || 999) - (parsePriceSafe(b.price_kwh) || 999));
+                activeList.sort((a, b) => (parseFloat(a.price_kwh) || 999) - (parseFloat(b.price_kwh) || 999));
             }
 
             updateQuickStats(activeList);
@@ -1411,7 +1391,6 @@
             activeList.forEach((st, index) => {
                 const distText = st.calculatedDistance === 9999 ? "Konum girilmedi" : (st.calculatedDistance < 1 ? Math.round(st.calculatedDistance * 1000) + " m" : st.calculatedDistance.toFixed(1) + " km");
                 const brandName = st.brand ? `${st.brand} - ${st.name || ''}` : (st.name || 'İstasyon');
-                const safeBrandName = brandName.replace(/'/g, "\\'");
                 const isFav = favSet.has(st.favKey);
                 
                 const stLat = parseFloat(st.latitude);
@@ -1436,19 +1415,9 @@
                 }
 
                 const currentMarkerIndex = stationMarkers.length - 1;
-                const ratingVal = st.avgRating ? parseFloat(st.avgRating).toFixed(1) : '0.0';
-                const ratingBadgeHtml = st.totalReviews > 0 
-                    ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeBrandName}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; color:#78350f;">(${st.totalReviews} değerlendirme)</span></div>`
-                    : `<div class="station-rating-badge" style="color:#64748b; background:#f1f5f9;">⭐ Henüz puanlanmadı</div>`;
-
-                const stIdStr = String(st.id);
-                const hasRated = !!userRatingsMap[stIdStr];
-                const rateButtonHtml = hasRated
-                    ? `<div class="rated-badge-btn">✅ Puan Verildi</div>`
-                    : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeBrandName}')">⭐ Puan Ver</button>`;
 
                 if (st.isEv) {
-                    const priceKwStr = (parsePriceSafe(st.price_kwh) > 0) ? `${st.price_kwh} ₺/kWh` : '-';
+                    const priceKwStr = (st.price_kwh && parseFloat(st.price_kwh) > 0) ? `${st.price_kwh} ₺/kWh` : '-';
                     const socketStr = st.socket_types || 'CCS2 / Type 2';
                     const powerStr = st.power_kw || 'Hızlı Şarj (DC)';
 
@@ -1461,23 +1430,32 @@
                             </div>
                             <div class="station-address">📍 ${st.address || ''}</div>
                             <div class="ev-badge">⚡ Elektrikli Araç Şarj Noktası</div>
-                            ${ratingBadgeHtml}
                             <div class="prices">
                                 <div class="price-item"><div class="price-label">Soket Tipi</div><div class="price-val ev-val" style="font-size:11px;">${socketStr}</div></div>
                                 <div class="price-item"><div class="price-label">Şarj Gücü</div><div class="price-val ev-val" style="font-size:11px;">${powerStr}</div></div>
                                 <div class="price-item"><div class="price-label">Birim Ücret</div><div class="price-val ev-val">${priceKwStr}</div></div>
                             </div>
                             <div class="card-buttons">
-                                ${rateButtonHtml}
                                 <a class="route-btn" style="text-align:center; text-decoration:none; display:block; flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
+                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
                             </div>
                         </div>
                     `;
                 } else {
-                    const benzinVal = (parsePriceSafe(st.benzin_price) > 0) ? `${st.benzin_price} ₺` : '-';
-                    const motorinVal = (parsePriceSafe(st.motorin_price) > 0) ? `${st.motorin_price} ₺` : '-';
-                    const lpgVal = (parsePriceSafe(st.lpg_price) > 0) ? `${st.lpg_price} ₺` : '-';
+                    const benzinVal = (st.benzin_price && parseFloat(st.benzin_price) > 0) ? `${st.benzin_price} ₺` : '-';
+                    const motorinVal = (st.motorin_price && parseFloat(st.motorin_price) > 0) ? `${st.motorin_price} ₺` : '-';
+                    const lpgVal = (st.lpg_price && parseFloat(st.lpg_price) > 0) ? `${st.lpg_price} ₺` : '-';
+
+                    const ratingVal = st.avgRating ? parseFloat(st.avgRating).toFixed(1) : '0.0';
+                    const ratingBadgeHtml = st.totalReviews > 0 
+                        ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${brandName.replace(/'/g, "\\'")}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; color:#78350f;">(${st.totalReviews} değerlendirme)</span></div>`
+                        : `<div class="station-rating-badge" style="color:#64748b; background:#f1f5f9;">⭐ Henüz puanlanmadı</div>`;
+
+                    const stIdStr = String(st.id);
+                    const hasRated = !!userRatingsMap[stIdStr];
+                    const rateButtonHtml = hasRated
+                        ? `<div class="rated-badge-btn">✅ Puan Verildi</div>`
+                        : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${brandName.replace(/'/g, "\\'")}')">⭐ Puan Ver</button>`;
 
                     list.innerHTML += `
                         <div class="card" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
@@ -1496,7 +1474,7 @@
                             <div class="card-buttons">
                                 ${rateButtonHtml}
                                 <a class="route-btn" style="text-align:center; text-decoration:none; display:block; flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
+                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
                             </div>
                         </div>
                     `;
