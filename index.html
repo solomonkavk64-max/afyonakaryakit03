@@ -39,17 +39,17 @@
         .header-title { flex: 1; text-align: center; cursor: pointer; user-select: none; }
         .info-icon-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 0 10px; }
 
-        #map { height: 38vh; width: 100%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+        #map { height: 40vh; width: 100%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
         
         .container { padding: 16px; max-width: 600px; margin: auto; padding-bottom: 40px; }
         
-        #newsBanner { display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; padding: 15px; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+        #newsBanner { display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; padding: 15px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
         #newsBanner:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
         #newsBanner h3 { margin: 0 0 6px 0; color: #1e40af; font-size: 15px; display: flex; align-items: center; gap: 6px; }
         #newsBanner p { margin: 0; color: #334155; font-size: 13px; line-height: 1.5; }
         #newsDate { font-size: 11px; color: #64748b; display: block; margin-top: 6px; }
 
-        /* HIZLI ÖZET BANDI (EN UCUZ & EN YAKIN) */
+        /* HIZLI ÖZET KUTULARI */
         .quick-stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -114,8 +114,8 @@
 
         .distance-info-note { font-size: 11px; color: #64748b; text-align: center; margin-bottom: 12px; font-style: italic; }
 
-        .action-bar { display: flex; gap: 8px; margin-bottom: 14px; }
-        .btn { flex: 1; background: #2563eb; color: white; padding: 12px; border: none; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .action-bar { display: flex; gap: 10px; margin-bottom: 14px; }
+        .btn { flex: 1; background: #2563eb; color: white; padding: 14px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .btn:active { transform: scale(0.98); }
 
         .status { text-align: center; font-size: 13px; font-weight: 600; margin-bottom: 15px; color: #475569; background: #fff; padding: 10px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
@@ -123,10 +123,10 @@
         .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #2563eb; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
         .card.ev-card { border-left-color: #10b981; }
         .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .station-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
-        .station-title { font-size: 16px; font-weight: bold; color: #0f172a; flex: 1; }
+        .station-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .station-title { font-size: 17px; font-weight: bold; color: #0f172a; flex: 1; }
         .station-address { font-size: 12px; color: #64748b; margin-bottom: 8px; }
-        
+
         .fav-star-btn {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -140,11 +140,11 @@
             background: #fef3c7;
             border-color: #f59e0b;
         }
-
+        
         .station-rating-badge { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; color: #d97706; background: #fef3c7; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }
         .ev-badge { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; color: #047857; background: #d1fae5; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }
         
-        .distance-badge { background: #e0f2fe; color: #0369a1; padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: bold; white-space: nowrap; }
+        .distance-badge { background: #e0f2fe; color: #0369a1; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; white-space: nowrap; }
         
         .prices { display: flex; justify-content: space-between; background: #f8fafc; padding: 10px; border-radius: 10px; margin-top: 8px; font-size: 13px; text-align: center; gap: 10px; }
         .price-item { flex: 1; }
@@ -152,20 +152,20 @@
         .price-val { font-weight: bold; color: #dc2626; font-size: 14px; }
         .price-val.ev-val { color: #059669; }
 
-        .card-buttons { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-        .report-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 8px 8px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; min-width: 85px; }
+        .card-buttons { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .report-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 8px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; min-width: 85px; }
         .report-btn:hover { background: #e2e8f0; }
 
-        .calc-btn { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 8px 8px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: bold; flex: 1; min-width: 85px; }
+        .calc-btn { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 8px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: bold; flex: 1; min-width: 85px; }
         .calc-btn:hover { background: #dbeafe; }
         
-        .rate-action-btn { background: #fef3c7; border: 1px solid #fcd34d; color: #b45309; padding: 8px 8px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; min-width: 85px; }
+        .rate-action-btn { background: #fef3c7; border: 1px solid #fcd34d; color: #b45309; padding: 8px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: bold; flex: 1; transition: background 0.2s; min-width: 85px; }
         .rate-action-btn:hover { background: #fde68a; }
         
-        .rated-badge-btn { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; padding: 8px 8px; border-radius: 8px; font-size: 11px; font-weight: bold; flex: 1; text-align: center; cursor: default; min-width: 85px; }
+        .rated-badge-btn { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; flex: 1; text-align: center; cursor: default; min-width: 85px; }
 
         .route-btn-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-        .route-btn { width: 100%; padding: 9px 8px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; text-decoration: none; text-align: center; display: block; min-width: 90px; }
+        .route-btn { width: 100%; padding: 10px; background: #0f172a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; text-decoration: none; text-align: center; display: block; min-width: 90px; }
 
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -182,7 +182,7 @@
         .modal-header h3 { margin: 0; font-size: 16px; color: #0f172a; }
         .close-btn { background: none; border: none; font-size: 20px; font-weight: bold; color: #64748b; cursor: pointer; }
         .modal-body { font-size: 13px; color: #334155; line-height: 1.6; max-height: 65vh; overflow-y: auto; }
-        
+
         .calc-result-box {
             background: #f0fdf4;
             border: 1px solid #bbf7d0;
@@ -194,7 +194,7 @@
             font-weight: bold;
             font-size: 14px;
         }
-
+        
         .star-rating-container { display: flex; justify-content: center; gap: 8px; font-size: 32px; margin: 12px 0; color: #cbd5e1; pointer-events: none; }
         .star-rating-container .star.active { color: #f59e0b; }
         .rating-slider-group { background: #f8fafc; padding: 10px; border-radius: 10px; margin-bottom: 12px; }
@@ -302,9 +302,9 @@
 
         <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon adı, marka, adres veya şarj tipi ara..." oninput="filterAndRender()">
 
-        <!-- SIRALAMA VE FAVORİ FİLTRELERİ -->
+        <!-- SIRALAMA VE FAVORİ FİLTRELERİ (AKARYAKIT & ŞARJ İÇİN DİNAMİK) -->
         <div class="filter-bar" id="filterBar">
-            <button class="filter-btn active" id="sortDistBtn" onclick="setSort('distance', this)">📍 En Yakın</button>
+            <button class="filter-btn active" onclick="setSort('distance', this)">📍 En Yakın</button>
             <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">⭐ Favoriler</button>
             <button class="filter-btn" onclick="handleSortGas1(this)" id="sortGas1">⛽ En Ucuz Benzin</button>
             <button class="filter-btn" onclick="setSort('motorin', this)" id="sortGas2">🚜 En Ucuz Motorin</button>
@@ -315,7 +315,7 @@
 
         <div class="action-bar">
             <button class="btn" onclick="initApp()">📍 Konumuma Göre Yeniden Sırala</button>
-            <button class="btn" style="background:#0f172a; max-width:130px;" onclick="openCalculatorModal('Genel Hesaplama', 0, 0, 0, 0, currentAppMode === 'ev')">🧮 Hesapla</button>
+            <button class="btn" style="background:#0f172a; max-width:130px;" onclick="openGeneralCalculator()">🧮 Hesapla</button>
         </div>
 
         <div id="status" class="status">GPS konumunuz bekleniyor...</div>
@@ -655,6 +655,13 @@
         let currentSelectedRating = 5;
         let calcPrices = { benzin: 0, motorin: 0, lpg: 0, ev: 0 };
 
+        function parsePriceSafe(val) {
+            if (val === null || val === undefined) return 0;
+            const cleaned = String(val).replace(',', '.').replace(/[^\d.]/g, '');
+            const num = parseFloat(cleaned);
+            return Number.isFinite(num) ? num : 0;
+        }
+
         // ⭐ FAVORİ YÖNETİMİ
         function getFavoritesSet() {
             try {
@@ -690,20 +697,40 @@
         }
 
         // 🧮 YAKIT / ŞARJ HESAPLAYICI
+        function openGeneralCalculator() {
+            let b = 0, m = 0, l = 0, ev = 0;
+            if (currentAppMode === 'ev') {
+                const sampleEv = rawEvStations.find(x => parsePriceSafe(x.price_kwh) > 0);
+                if (sampleEv) ev = parsePriceSafe(sampleEv.price_kwh);
+            } else {
+                const sampleB = rawStations.find(x => parsePriceSafe(x.benzin_price) > 0);
+                const sampleM = rawStations.find(x => parsePriceSafe(x.motorin_price) > 0);
+                const sampleL = rawStations.find(x => parsePriceSafe(x.lpg_price) > 0);
+                if (sampleB) b = parsePriceSafe(sampleB.benzin_price);
+                if (sampleM) m = parsePriceSafe(sampleM.motorin_price);
+                if (sampleL) l = parsePriceSafe(sampleL.lpg_price);
+            }
+            openCalculatorModal('Genel Yakıt / Şarj Hesaplama', b, m, l, ev, currentAppMode === 'ev');
+        }
+
         function openCalculatorModal(stationName, bPrice, mPrice, lPrice, evPrice, isEv) {
             document.getElementById('calcStationTitle').textContent = stationName;
             calcPrices = {
-                benzin: parseFloat(bPrice) || 0,
-                motorin: parseFloat(mPrice) || 0,
-                lpg: parseFloat(lPrice) || 0,
-                ev: parseFloat(evPrice) || 0
+                benzin: parsePriceSafe(bPrice),
+                motorin: parsePriceSafe(mPrice),
+                lpg: parsePriceSafe(lPrice),
+                ev: parsePriceSafe(evPrice)
             };
 
             const fuelSelect = document.getElementById('calcFuelType');
             if (isEv) {
                 fuelSelect.value = 'ev';
-            } else if (calcPrices.motorin > 0 && calcPrices.benzin === 0) {
+            } else if (calcPrices.benzin > 0) {
+                fuelSelect.value = 'benzin';
+            } else if (calcPrices.motorin > 0) {
                 fuelSelect.value = 'motorin';
+            } else if (calcPrices.lpg > 0) {
+                fuelSelect.value = 'lpg';
             } else {
                 fuelSelect.value = 'benzin';
             }
@@ -724,45 +751,60 @@
             volLabel.textContent = type === 'ev' ? 'Miktar Gir (kWh):' : 'Miktar Gir (Litre):';
 
             const preset = calcPrices[type] || 0;
-            if (preset > 0) priceInput.value = preset.toFixed(2);
+            priceInput.value = preset > 0 ? preset.toFixed(2) : '';
             recalculateFuel();
         }
 
         function recalculateFromMoney() {
-            const unit = parseFloat(document.getElementById('calcUnitPrice').value) || 0;
-            const money = parseFloat(document.getElementById('calcMoneyInput').value) || 0;
+            const unit = parsePriceSafe(document.getElementById('calcUnitPrice').value);
+            const money = parsePriceSafe(document.getElementById('calcMoneyInput').value);
             const type = document.getElementById('calcFuelType').value;
             const unitName = type === 'ev' ? 'kWh' : 'Litre';
+            const resultBox = document.getElementById('calcResultBox');
+
+            if (money > 0 && unit <= 0) {
+                resultBox.innerHTML = '⚠️ Lütfen yukarıya geçerli bir <strong>Birim Fiyat (TL)</strong> girin.';
+                return;
+            }
 
             if (unit > 0 && money > 0) {
                 const vol = money / unit;
                 document.getElementById('calcVolumeInput').value = vol.toFixed(2);
-                document.getElementById('calcResultBox').innerHTML = `💰 ${money.toLocaleString('tr-TR')} TL ile <strong>${vol.toFixed(2)} ${unitName}</strong> alınabilir.`;
+                resultBox.innerHTML = `💰 ${money.toLocaleString('tr-TR')} TL ile <strong>${vol.toFixed(2)} ${unitName}</strong> alınabilir.`;
             } else {
-                document.getElementById('calcResultBox').textContent = 'Tutar veya miktar girerek anında hesaplayın.';
+                document.getElementById('calcVolumeInput').value = '';
+                resultBox.textContent = 'Tutar veya miktar girerek anında hesaplayın.';
             }
         }
 
         function recalculateFromVolume() {
-            const unit = parseFloat(document.getElementById('calcUnitPrice').value) || 0;
-            const vol = parseFloat(document.getElementById('calcVolumeInput').value) || 0;
+            const unit = parsePriceSafe(document.getElementById('calcUnitPrice').value);
+            const vol = parsePriceSafe(document.getElementById('calcVolumeInput').value);
             const type = document.getElementById('calcFuelType').value;
             const unitName = type === 'ev' ? 'kWh' : 'Litre';
+            const resultBox = document.getElementById('calcResultBox');
+
+            if (vol > 0 && unit <= 0) {
+                resultBox.innerHTML = '⚠️ Lütfen yukarıya geçerli bir <strong>Birim Fiyat (TL)</strong> girin.';
+                return;
+            }
 
             if (unit > 0 && vol > 0) {
                 const money = vol * unit;
                 document.getElementById('calcMoneyInput').value = money.toFixed(2);
-                document.getElementById('calcResultBox').innerHTML = `⛽ ${vol} ${unitName} toplam tutarı: <strong>${money.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</strong>`;
+                resultBox.innerHTML = `⛽ ${vol} ${unitName} toplam tutarı: <strong>${money.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</strong>`;
             } else {
-                document.getElementById('calcResultBox').textContent = 'Tutar veya miktar girerek anında hesaplayın.';
+                document.getElementById('calcMoneyInput').value = '';
+                resultBox.textContent = 'Tutar veya miktar girerek anında hesaplayın.';
             }
         }
 
         function recalculateFuel() {
-            const money = parseFloat(document.getElementById('calcMoneyInput').value) || 0;
-            const vol = parseFloat(document.getElementById('calcVolumeInput').value) || 0;
+            const money = parsePriceSafe(document.getElementById('calcMoneyInput').value);
+            const vol = parsePriceSafe(document.getElementById('calcVolumeInput').value);
             if (money > 0) recalculateFromMoney();
             else if (vol > 0) recalculateFromVolume();
+            else document.getElementById('calcResultBox').textContent = 'Tutar veya miktar girerek anında hesaplayın.';
         }
 
         let adminClickCount = 0;
@@ -1091,13 +1133,13 @@
             if (isEv) {
                 gasFields.style.display = 'none';
                 evFields.style.display = 'block';
-                document.getElementById('reportEvPrice').value = bVal !== '-' ? parseFloat(bVal) : '';
+                document.getElementById('reportEvPrice').value = bVal !== '-' ? parsePriceSafe(bVal) : '';
             } else {
                 gasFields.style.display = 'block';
                 evFields.style.display = 'none';
-                document.getElementById('reportBenzin').value = bVal !== '-' ? parseFloat(bVal) : '';
-                document.getElementById('reportMotorin').value = mVal !== '-' ? parseFloat(mVal) : '';
-                document.getElementById('reportLpg').value = lVal !== '-' ? parseFloat(lVal) : '';
+                document.getElementById('reportBenzin').value = bVal !== '-' ? parsePriceSafe(bVal) : '';
+                document.getElementById('reportMotorin').value = mVal !== '-' ? parsePriceSafe(mVal) : '';
+                document.getElementById('reportLpg').value = lVal !== '-' ? parsePriceSafe(lVal) : '';
             }
 
             document.getElementById('reportModal').classList.add('open');
@@ -1204,12 +1246,12 @@
             const stationId = document.getElementById('reportStationId').value;
             const stationName = document.getElementById('reportStationName').textContent;
             
-            let benzin = parseFloat(document.getElementById('reportBenzin').value) || null;
-            let motorin = parseFloat(document.getElementById('reportMotorin').value) || null;
-            let lpg = parseFloat(document.getElementById('reportLpg').value) || null;
+            let benzin = parsePriceSafe(document.getElementById('reportBenzin').value) || null;
+            let motorin = parsePriceSafe(document.getElementById('reportMotorin').value) || null;
+            let lpg = parsePriceSafe(document.getElementById('reportLpg').value) || null;
             
-            const evPriceInput = parseFloat(document.getElementById('reportEvPrice').value);
-            if (!isNaN(evPriceInput) && evPriceInput > 0) {
+            const evPriceInput = parsePriceSafe(document.getElementById('reportEvPrice').value);
+            if (evPriceInput > 0) {
                 benzin = evPriceInput;
             }
 
@@ -1298,7 +1340,7 @@
             const sortGas1 = document.getElementById('sortGas1');
             const sortGas2 = document.getElementById('sortGas2');
             const sortGas3 = document.getElementById('sortGas3');
-            const sortDistBtn = document.getElementById('sortDistBtn');
+            const firstFilterBtn = document.querySelector('#filterBar .filter-btn');
 
             if (mode === 'gas') {
                 gasBtn.className = 'mode-btn active-gas';
@@ -1314,8 +1356,10 @@
                 sortGas3.className = 'filter-btn';
                 
                 currentSort = 'distance';
-                document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active', 'active-ev-filter'));
-                if (sortDistBtn) sortDistBtn.classList.add('active');
+                if(firstFilterBtn) {
+                    document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active', 'active-ev-filter'));
+                    firstFilterBtn.classList.add('active');
+                }
             } else {
                 evBtn.className = 'mode-btn active-ev';
                 gasBtn.className = 'mode-btn';
@@ -1328,8 +1372,10 @@
                 sortGas3.style.display = 'none';
                 
                 currentSort = 'distance';
-                document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active', 'active-ev-filter'));
-                if (sortDistBtn) sortDistBtn.classList.add('active');
+                if(firstFilterBtn) {
+                    document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active', 'active-ev-filter'));
+                    firstFilterBtn.classList.add('active');
+                }
             }
             filterAndRender();
         }
@@ -1415,7 +1461,7 @@
 
             if (currentAppMode === 'ev') {
                 document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz Şarj';
-                const validEv = activeList.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh));
+                const validEv = activeList.filter(x => parsePriceSafe(x.price_kwh) > 0).sort((a, b) => parsePriceSafe(a.price_kwh) - parsePriceSafe(b.price_kwh));
                 if (validEv.length > 0) {
                     const best = validEv[0];
                     document.getElementById('statCheapestVal').textContent = `${best.price_kwh} ₺/kWh`;
@@ -1432,7 +1478,7 @@
                 const fuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
                 const fuelTitle = currentSort === 'motorin' ? '🚜 En Ucuz Motorin' : (currentSort === 'lpg' ? '🔥 En Ucuz LPG' : '⛽ En Ucuz Benzin');
                 document.getElementById('statCheapestLabel').textContent = fuelTitle;
-                const validGas = activeList.filter(x => parseFloat(x[fuelKey]) > 0).sort((a, b) => parseFloat(a[fuelKey]) - parseFloat(b[fuelKey]));
+                const validGas = activeList.filter(x => parsePriceSafe(x[fuelKey]) > 0).sort((a, b) => parsePriceSafe(a[fuelKey]) - parsePriceSafe(b[fuelKey]));
                 if (validGas.length > 0) {
                     const best = validGas[0];
                     document.getElementById('statCheapestVal').textContent = `${best[fuelKey]} ₺`;
@@ -1513,13 +1559,13 @@
             if (currentSort === 'distance') {
                 activeList.sort((a, b) => a.calculatedDistance - b.calculatedDistance);
             } else if (currentSort === 'benzin') {
-                activeList.sort((a, b) => (parseFloat(a.benzin_price) || 999) - (parseFloat(b.benzin_price) || 999));
+                activeList.sort((a, b) => (parsePriceSafe(a.benzin_price) || 999) - (parsePriceSafe(b.benzin_price) || 999));
             } else if (currentSort === 'motorin') {
-                activeList.sort((a, b) => (parseFloat(a.motorin_price) || 999) - (parseFloat(b.motorin_price) || 999));
+                activeList.sort((a, b) => (parsePriceSafe(a.motorin_price) || 999) - (parsePriceSafe(b.motorin_price) || 999));
             } else if (currentSort === 'lpg') {
-                activeList.sort((a, b) => (parseFloat(a.lpg_price) || 999) - (parseFloat(b.lpg_price) || 999));
+                activeList.sort((a, b) => (parsePriceSafe(a.lpg_price) || 999) - (parsePriceSafe(b.lpg_price) || 999));
             } else if (currentSort === 'ev_price') {
-                activeList.sort((a, b) => (parseFloat(a.price_kwh) || 999) - (parseFloat(b.price_kwh) || 999));
+                activeList.sort((a, b) => (parsePriceSafe(a.price_kwh) || 999) - (parsePriceSafe(b.price_kwh) || 999));
             }
 
             updateQuickStats(activeList);
@@ -1532,6 +1578,7 @@
             activeList.forEach((st, index) => {
                 const distText = st.calculatedDistance === 9999 ? "Konum girilmedi" : (st.calculatedDistance < 1 ? Math.round(st.calculatedDistance * 1000) + " m" : st.calculatedDistance.toFixed(1) + " km");
                 const brandName = st.brand ? `${st.brand} - ${st.name || ''}` : (st.name || 'İstasyon');
+                const safeBrandName = brandName.replace(/'/g, "\\'");
                 const isFav = favSet.has(st.favKey);
                 
                 const stLat = parseFloat(st.latitude);
@@ -1558,17 +1605,18 @@
                 const currentMarkerIndex = stationMarkers.length - 1;
                 const ratingVal = st.avgRating ? parseFloat(st.avgRating).toFixed(1) : '0.0';
                 const ratingBadgeHtml = st.totalReviews > 0 
-                    ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${brandName.replace(/'/g, "\\'")}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; color:#78350f;">(${st.totalReviews} değerlendirme)</span></div>`
+                    ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeBrandName}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; color:#78350f;">(${st.totalReviews} değerlendirme)</span></div>`
                     : `<div class="station-rating-badge" style="color:#64748b; background:#f1f5f9;">⭐ Henüz puanlanmadı</div>`;
 
                 const stIdStr = String(st.id);
                 const hasRated = !!userRatingsMap[stIdStr];
                 const rateButtonHtml = hasRated
                     ? `<div class="rated-badge-btn">✅ Puan Verildi</div>`
-                    : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${brandName.replace(/'/g, "\\'")}')">⭐ Puan Ver</button>`;
+                    : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeBrandName}')">⭐ Puan Ver</button>`;
 
                 if (st.isEv) {
-                    const priceKwStr = (st.price_kwh && parseFloat(st.price_kwh) > 0) ? `${st.price_kwh} ₺/kWh` : '-';
+                    const evNum = parsePriceSafe(st.price_kwh);
+                    const priceKwStr = evNum > 0 ? `${st.price_kwh} ₺/kWh` : '-';
                     const socketStr = st.socket_types || 'CCS2 / Type 2';
                     const powerStr = st.power_kw || 'Hızlı Şarj (DC)';
 
@@ -1589,16 +1637,20 @@
                             </div>
                             <div class="card-buttons">
                                 ${rateButtonHtml}
-                                <button class="calc-btn" onclick="event.stopPropagation(); openCalculatorModal('${brandName.replace(/'/g, "\\'")}', 0, 0, 0, ${parseFloat(st.price_kwh) || 0}, true)">🧮 Hesapla</button>
-                                <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
+                                <button class="calc-btn" onclick="event.stopPropagation(); openCalculatorModal('${safeBrandName}', 0, 0, 0, ${evNum}, true)">🧮 Hesapla</button>
+                                <a class="route-btn" style="text-align:center; text-decoration:none; display:block; flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
+                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
                             </div>
                         </div>
                     `;
                 } else {
-                    const benzinVal = (st.benzin_price && parseFloat(st.benzin_price) > 0) ? `${st.benzin_price} ₺` : '-';
-                    const motorinVal = (st.motorin_price && parseFloat(st.motorin_price) > 0) ? `${st.motorin_price} ₺` : '-';
-                    const lpgVal = (st.lpg_price && parseFloat(st.lpg_price) > 0) ? `${st.lpg_price} ₺` : '-';
+                    const bNum = parsePriceSafe(st.benzin_price);
+                    const mNum = parsePriceSafe(st.motorin_price);
+                    const lNum = parsePriceSafe(st.lpg_price);
+
+                    const benzinVal = bNum > 0 ? `${st.benzin_price} ₺` : '-';
+                    const motorinVal = mNum > 0 ? `${st.motorin_price} ₺` : '-';
+                    const lpgVal = lNum > 0 ? `${st.lpg_price} ₺` : '-';
 
                     list.innerHTML += `
                         <div class="card" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
@@ -1616,9 +1668,9 @@
                             </div>
                             <div class="card-buttons">
                                 ${rateButtonHtml}
-                                <button class="calc-btn" onclick="event.stopPropagation(); openCalculatorModal('${brandName.replace(/'/g, "\\'")}', ${parseFloat(st.benzin_price) || 0}, ${parseFloat(st.motorin_price) || 0}, ${parseFloat(st.lpg_price) || 0}, 0, false)">🧮 Hesapla</button>
-                                <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
+                                <button class="calc-btn" onclick="event.stopPropagation(); openCalculatorModal('${safeBrandName}', ${bNum}, ${mNum}, ${lNum}, 0, false)">🧮 Hesapla</button>
+                                <a class="route-btn" style="text-align:center; text-decoration:none; display:block; flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
+                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
                             </div>
                         </div>
                     `;
