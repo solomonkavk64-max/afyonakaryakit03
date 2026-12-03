@@ -853,8 +853,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
 
     <script>
-        const PLAY_STORE_PACKAGE = 'io.github.solomonkavk64_max.twa';
+        const PLAY_STORE_PACKAGE = 'io.github.solomonkavk64_max.afyonakaryakit03';
         const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${PLAY_STORE_PACKAGE}`;
+        const MARKET_APP_URI = `market://details?id=${PLAY_STORE_PACKAGE}`;
         const WEB_APP_URL = 'https://solomonkavk64-max.github.io/afyonakaryakit03/';
 
         const SUPABASE_URL = 'https://dzapuhihjzdmzvwzcxht.supabase.co';
@@ -899,30 +900,42 @@
             setTimeout(() => { if (map) map.invalidateSize(); }, 300);
         }
 
-        // --- PAYLAŞ & PLAY STORE DEĞERLENDİR ---
+        // --- PAYLAŞ & DOĞRUDAN GOOGLE PLAY DEĞERLENDİR ---
         async function shareApp() {
             const shareData = {
                 title: 'Afyon Akaryakıt & Şarj Takip',
                 text: 'Afyonkarahisar ilçelerindeki en ucuz akaryakıt fiyatları ve elektrikli araç şarj istasyonları tek uygulamada!',
-                url: WEB_APP_URL
+                url: PLAY_STORE_URL
             };
             try {
                 if (navigator.share) {
                     await navigator.share(shareData);
                     return;
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+            }
 
             try {
                 await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
                 alert('📋 Uygulama paylaşım bağlantısı panoya kopyalandı!');
             } catch (e) {
-                prompt('Paylaşmak için bağlantıyı kopyalayın:', shareData.url);
+                prompt('Paylaşmak için bağlantıyı kopyalayın:', PLAY_STORE_URL);
             }
         }
 
         function rateOnPlayStore() {
-            window.open(PLAY_STORE_URL, '_blank');
+            const isAndroid = /Android/i.test(navigator.userAgent || '');
+            if (isAndroid) {
+                window.location.assign(MARKET_APP_URI);
+                setTimeout(() => {
+                    if (!document.hidden) {
+                        window.location.assign(PLAY_STORE_URL);
+                    }
+                }, 1000);
+            } else {
+                window.open(PLAY_STORE_URL, '_blank', 'noopener,noreferrer');
+            }
         }
 
         // --- KULLANICI VERİLERİNİ SİLME (PLAY STORE UYUMLULUĞU) ---
@@ -1917,7 +1930,6 @@
 
             updateQuickStats(activeList);
 
-            // En ucuz istasyonu işaretlemek için ID tespiti
             let cheapestStationId = null;
             if (currentAppMode === 'ev') {
                 const cEv = activeList.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh))[0];
