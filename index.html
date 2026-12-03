@@ -855,8 +855,6 @@
     <script>
         const PLAY_STORE_PACKAGE = 'io.github.solomonkavk64_max.afyonakaryakit03';
         const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${PLAY_STORE_PACKAGE}`;
-        const MARKET_APP_URI = `market://details?id=${PLAY_STORE_PACKAGE}`;
-        const WEB_APP_URL = 'https://solomonkavk64-max.github.io/afyonakaryakit03/';
 
         const SUPABASE_URL = 'https://dzapuhihjzdmzvwzcxht.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_atDC1UU40N7N-U-c3u__4A_mKuI2Oum';
@@ -900,7 +898,7 @@
             setTimeout(() => { if (map) map.invalidateSize(); }, 300);
         }
 
-        // --- PAYLAŞ & DOĞRUDAN GOOGLE PLAY DEĞERLENDİR ---
+        // --- PAYLAŞ & DOĞRUDAN GOOGLE PLAY DEĞERLENDİR (GETAPPS SEÇENEĞİ ÇIKARMAZ) ---
         async function shareApp() {
             const shareData = {
                 title: 'Afyon Akaryakıt & Şarj Takip',
@@ -927,12 +925,7 @@
         function rateOnPlayStore() {
             const isAndroid = /Android/i.test(navigator.userAgent || '');
             if (isAndroid) {
-                window.location.assign(MARKET_APP_URI);
-                setTimeout(() => {
-                    if (!document.hidden) {
-                        window.location.assign(PLAY_STORE_URL);
-                    }
-                }, 1000);
+                window.location.href = PLAY_STORE_URL;
             } else {
                 window.open(PLAY_STORE_URL, '_blank', 'noopener,noreferrer');
             }
@@ -940,7 +933,7 @@
 
         // --- KULLANICI VERİLERİNİ SİLME (PLAY STORE UYUMLULUĞU) ---
         async function deleteAllUserRecords() {
-            if (!confirm('Bu cihaza ait favorileriniz, anonim istasyon puanlarınız ve bildirim kaydınız kalıcı olarak silinecek. Onaylıyor musunuz?')) {
+            if (!confirm('Bu cihaza ait favorileriniz, anonim puanlarınız ve bildirim kaydınız kalıcı olarak silinecek. Onaylıyor musunuz?')) {
                 return;
             }
             const btn = document.getElementById('deleteUserDataBtn');
