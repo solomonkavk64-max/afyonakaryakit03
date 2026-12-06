@@ -1,0 +1,34 @@
+name: EPDK Afyon Akaryakıt Fiyat Güncelleme
+
+on:
+  schedule:
+    # Her gün Türkiye saatiyle 08:30 (UTC 05:30) ve 00:30 (UTC 21:30)
+    - cron: '30 5 * * *'
+    - cron: '30 21 * * *'
+  workflow_dispatch: # GitHub Actions sekmesinden elle tek tıkla çalıştırmak için
+
+jobs:
+  update-epdk-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gerekli paketleri ve Chromium tarayıcıyı kur
+        run: |
+          npm init -y
+          npm install playwright @supabase/supabase-js
+          npx playwright install chromium --with-deps
+
+      - name: EPDK fiyatlarını çek ve Supabase'i güncelle
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: node update_prices.js
