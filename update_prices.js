@@ -55,53 +55,118 @@ function cleanPrice(val) {
   return num.toFixed(2);
 }
 
-async function selectAnyDropdownOption(page, optionKeywords) {
-  // 1. Önce gizli/açık standart <select> elemanlarında ara
-  const nativeSelected = await page.evaluate((keywords) => {
+async function selectCityAfyon(page) {
+  // 1. Önce tüm select ve ui-selectonemenu seçeneklerini kontrol et
+  const nativeOk = await page.evaluate(() => {
     const selects = Array.from(document.querySelectorAll('select'));
     for (const sel of selects) {
-      const opts = Array.from(sel.options || []);
-      for (const opt of opts) {
-        const txt = (opt.text || '').toLocaleUpperCase('tr-TR').trim();
-        if (keywords.some((k) => txt.includes(k))) {
+      for (const opt of sel.options || []) {
+        const t = (opt.text || '').toLocaleUpperCase('tr-TR');
+        if (t.includes('AFYONKARAHİSAR') || t.includes('AFYON')) {
           sel.value = opt.value;
           sel.dispatchEvent(new Event('change', { bubbles: true }));
-          return { ok: true, id: sel.id || sel.name || 'select', text: txt };
+          return true;
         }
       }
     }
-    return { ok: false };
-  }, optionKeywords);
-
-  if (nativeSelected.ok) {
+    return false;
+  });
+  if (nativeOk) {
     await page.waitForTimeout(1500);
     return true;
   }
 
-  // 2. PrimeFaces .ui-selectonemenu bileşenlerini tek tek açıp listeyi kontrol et
   const menuCount = await page.locator('.ui-selectonemenu').count();
   for (let i = 0; i < menuCount; i++) {
     const menu = page.locator('.ui-selectonemenu').nth(i);
     await menu.click({ force: true }).catch(() => {});
     await page.waitForTimeout(700);
-
-    const picked = await page.evaluate((keywords) => {
+    const picked = await page.evaluate(() => {
       const items = Array.from(
         document.querySelectorAll('.ui-selectonemenu-panel li.ui-selectonemenu-item')
       ).filter((el) => el.offsetParent !== null);
-
       for (const li of items) {
-        const txt = (li.innerText || '').toLocaleUpperCase('tr-TR').trim();
-        if (keywords.some((k) => txt.includes(k))) {
+        const t = (li.innerText || '').toLocaleUpperCase('tr-TR');
+        if (t.includes('AFYONKARAHİSAR') || t.includes('AFYON')) {
           li.click();
-          return txt;
+          return true;
         }
       }
-      return null;
-    }, optionKeywords);
-
+      return false;
+    });
     if (picked) {
       await page.waitForTimeout(1500);
+      return true;
+    }
+  }
+
+  // 2. Autocomplete / metin kutusu olarak "İl" etiketinin yanındaki inputu dene
+  const ilInput = page.locator('label:has-text("İl")').first().locator('..').locator('input').first();
+  if ((await ilInput.count()) > 0) {
+    await ilInput.click({ force: true }).catch(() => {});
+    await ilInput.fill('AFYONKARAHİSAR').catch(() => {});
+    await page.waitForTimeout(1500);
+    const autoPicked = await page.evaluate(() => {
+      const items = Array.from(
+        document.querySelectorAll('.ui-autocomplete-panel li, .ui-autocomplete-item, li')
+      ).filter((el) => el.offsetParent !== null);
+      for (const item of items) {
+        const t = (item.innerText || '').toLocaleUpperCase('tr-TR');
+        if (t.includes('AFYONKARAHİSAR') || t.includes('AFYON')) {
+          item.click();
+          return true;
+        }
+      }
+      return false;
+    });
+    if (autoPicked) {
+      await page.waitForTimeout(1500);
+      return true;
+    }
+  }
+
+  return false;
+}
+
+async function selectFuelOption(page, keywords) {
+  const clicked = await page.evaluate((kws) => {
+    // Radio veya label eşleşmesi
+    const labels = Array.from(document.querySelectorAll('label'));
+    for (const lbl of labels) {
+      const txt = (lbl.innerText || '').toLocaleUpperCase('tr-TR').trim();
+      if (kws.some((k) => txt.includes(k))) {
+        lbl.click();
+        return true;
+      }
+    }
+    return false;
+  }, keywords);
+
+  if (clicked) {
+    await page.waitForTimeout(1000);
+    return true;
+  }
+
+  const menuCount = await page.locator('.ui-selectonemenu').count();
+  for (let i = 0; i < menuCount; i++) {
+    const menu = page.locator('.ui-selectonemenu').nth(i);
+    await menu.click({ force: true }).catch(() => {});
+    await page.waitForTimeout(700);
+    const picked = await page.evaluate((kws) => {
+      const items = Array.from(
+        document.querySelectorAll('.ui-selectonemenu-panel li.ui-selectonemenu-item')
+      ).filter((el) => el.offsetParent !== null);
+      for (const li of items) {
+        const t = (li.innerText || '').toLocaleUpperCase('tr-TR');
+        if (kws.some((k) => t.includes(k))) {
+          li.click();
+          return true;
+        }
+      }
+      return false;
+    }, keywords);
+    if (picked) {
+      await page.waitForTimeout(1200);
       return true;
     }
   }
@@ -127,26 +192,9 @@ async function scrapeEpdkPrices() {
   try {
     console.log('EPDK EPVYS sayfası açılıyor...');
     await page.goto(EPDK_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(3500);
 
-    const pageTitle = await page.title();
-    const diagInfo = await page.evaluate(() => {
-      return {
-        url: window.location.href,
-        selectCount: document.querySelectorAll('select').length,
-        primeMenuCount: document.querySelectorAll('.ui-selectonemenu').length,
-        labels: Array.from(document.querySelectorAll('label'))
-          .map((l) => l.innerText.trim())
-          .filter(Boolean)
-          .slice(0, 15),
-        bodyPreview: (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 300)
-      };
-    });
-
-    console.log('Sayfa Başlığı:', pageTitle);
-    console.log('Teşhis Bilgisi:', JSON.stringify(diagInfo));
-
-    const ilOk = await selectAnyDropdownOption(page, ['AFYONKARAHİSAR', 'AFYON']);
+    const ilOk = await selectCityAfyon(page);
     console.log('İl seçimi (AFYONKARAHİSAR):', ilOk);
 
     const fuelTargets = [
@@ -156,11 +204,11 @@ async function scrapeEpdkPrices() {
     ];
 
     for (const fuel of fuelTargets) {
-      const fuelSelected = await selectAnyDropdownOption(page, fuel.keywords);
+      const fuelSelected = await selectFuelOption(page, fuel.keywords);
       console.log(`Yakıt seçimi (${fuel.key}):`, fuelSelected);
 
       const queryClicked = await page.evaluate(() => {
-        const buttons = Array.from(document.querySelectorAll('button, input[type="submit"], a.ui-commandlink'));
+        const buttons = Array.from(document.querySelectorAll('button, input[type="submit"], a'));
         for (const btn of buttons) {
           const txt = (btn.innerText || btn.value || '').toLocaleUpperCase('tr-TR');
           if (txt.includes('SORGULA') || txt.includes('ARA') || txt.includes('LİSTELE')) {
@@ -179,10 +227,13 @@ async function scrapeEpdkPrices() {
         const tableRows = Array.from(document.querySelectorAll('table tbody tr'));
         return tableRows
           .map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.innerText.trim()))
-          .filter((cells) => cells.length >= 3);
+          .filter((cells) => cells.length >= 2);
       });
 
       console.log(`${fuel.key} için okunan satır sayısı:`, rows.length);
+      if (rows.length > 0) {
+        console.log(`${fuel.key} örnek satır:`, JSON.stringify(rows[0]));
+      }
 
       for (const cells of rows) {
         const joined = cells.join(' | ');
