@@ -55,47 +55,58 @@ function cleanPrice(val) {
   return num.toFixed(2);
 }
 
-async function selectPrimeFacesDropdown(page, labelKeywords, optionTargetText) {
-  const clicked = await page.evaluate((keywords) => {
-    const labels = Array.from(document.querySelectorAll('label'));
-    for (const lbl of labels) {
-      const txt = (lbl.innerText || '').toLocaleUpperCase('tr-TR');
-      if (keywords.some((k) => txt.includes(k))) {
-        const forId = lbl.getAttribute('for');
-        let widget = forId ? document.getElementById(forId) : null;
-        if (!widget && lbl.closest('tr')) {
-          widget = lbl.closest('tr').querySelector('.ui-selectonemenu, select');
-        }
-        if (widget) {
-          const trigger =
-            widget.querySelector('.ui-selectonemenu-trigger, .ui-selectonemenu-label') || widget;
-          trigger.click();
-          return true;
+async function selectAnyDropdownOption(page, optionKeywords) {
+  // 1. Önce gizli/açık standart <select> elemanlarında ara
+  const nativeSelected = await page.evaluate((keywords) => {
+    const selects = Array.from(document.querySelectorAll('select'));
+    for (const sel of selects) {
+      const opts = Array.from(sel.options || []);
+      for (const opt of opts) {
+        const txt = (opt.text || '').toLocaleUpperCase('tr-TR').trim();
+        if (keywords.some((k) => txt.includes(k))) {
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          return { ok: true, id: sel.id || sel.name || 'select', text: txt };
         }
       }
     }
-    return false;
-  }, labelKeywords);
+    return { ok: false };
+  }, optionKeywords);
 
-  if (!clicked) return false;
-  await page.waitForTimeout(900);
+  if (nativeSelected.ok) {
+    await page.waitForTimeout(1500);
+    return true;
+  }
 
-  const selected = await page.evaluate((target) => {
-    const items = Array.from(
-      document.querySelectorAll('.ui-selectonemenu-panel:not([style*="display: none"]) li.ui-selectonemenu-item')
-    );
-    for (const li of items) {
-      const t = (li.innerText || '').toLocaleUpperCase('tr-TR').trim();
-      if (t.includes(target)) {
-        li.click();
-        return true;
+  // 2. PrimeFaces .ui-selectonemenu bileşenlerini tek tek açıp listeyi kontrol et
+  const menuCount = await page.locator('.ui-selectonemenu').count();
+  for (let i = 0; i < menuCount; i++) {
+    const menu = page.locator('.ui-selectonemenu').nth(i);
+    await menu.click({ force: true }).catch(() => {});
+    await page.waitForTimeout(700);
+
+    const picked = await page.evaluate((keywords) => {
+      const items = Array.from(
+        document.querySelectorAll('.ui-selectonemenu-panel li.ui-selectonemenu-item')
+      ).filter((el) => el.offsetParent !== null);
+
+      for (const li of items) {
+        const txt = (li.innerText || '').toLocaleUpperCase('tr-TR').trim();
+        if (keywords.some((k) => txt.includes(k))) {
+          li.click();
+          return txt;
+        }
       }
-    }
-    return false;
-  }, optionTargetText);
+      return null;
+    }, optionKeywords);
 
-  await page.waitForTimeout(1400);
-  return selected;
+    if (picked) {
+      await page.waitForTimeout(1500);
+      return true;
+    }
+  }
+
+  return false;
 }
 
 async function scrapeEpdkPrices() {
@@ -115,10 +126,27 @@ async function scrapeEpdkPrices() {
 
   try {
     console.log('EPDK EPVYS sayfası açılıyor...');
-    await page.goto(EPDK_URL, { waitUntil: 'networkidle', timeout: 60000 });
-    await page.waitForTimeout(2000);
+    await page.goto(EPDK_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForTimeout(4000);
 
-    const ilOk = await selectPrimeFacesDropdown(page, ['İL', 'IL'], 'AFYONKARAHİSAR');
+    const pageTitle = await page.title();
+    const diagInfo = await page.evaluate(() => {
+      return {
+        url: window.location.href,
+        selectCount: document.querySelectorAll('select').length,
+        primeMenuCount: document.querySelectorAll('.ui-selectonemenu').length,
+        labels: Array.from(document.querySelectorAll('label'))
+          .map((l) => l.innerText.trim())
+          .filter(Boolean)
+          .slice(0, 15),
+        bodyPreview: (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 300)
+      };
+    });
+
+    console.log('Sayfa Başlığı:', pageTitle);
+    console.log('Teşhis Bilgisi:', JSON.stringify(diagInfo));
+
+    const ilOk = await selectAnyDropdownOption(page, ['AFYONKARAHİSAR', 'AFYON']);
     console.log('İl seçimi (AFYONKARAHİSAR):', ilOk);
 
     const fuelTargets = [
@@ -128,15 +156,11 @@ async function scrapeEpdkPrices() {
     ];
 
     for (const fuel of fuelTargets) {
-      let fuelSelected = false;
-      for (const kw of fuel.keywords) {
-        fuelSelected = await selectPrimeFacesDropdown(page, ['YAKIT', 'ÜRÜN', 'AKARYAKIT'], kw);
-        if (fuelSelected) break;
-      }
+      const fuelSelected = await selectAnyDropdownOption(page, fuel.keywords);
       console.log(`Yakıt seçimi (${fuel.key}):`, fuelSelected);
 
       const queryClicked = await page.evaluate(() => {
-        const buttons = Array.from(document.querySelectorAll('button, input[type="submit"]'));
+        const buttons = Array.from(document.querySelectorAll('button, input[type="submit"], a.ui-commandlink'));
         for (const btn of buttons) {
           const txt = (btn.innerText || btn.value || '').toLocaleUpperCase('tr-TR');
           if (txt.includes('SORGULA') || txt.includes('ARA') || txt.includes('LİSTELE')) {
