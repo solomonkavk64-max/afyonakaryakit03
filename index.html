@@ -83,14 +83,20 @@
         header {
             position: sticky; top: 0; z-index: 500;
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white; padding: 12px 12px;
+            color: white; padding: 10px 12px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.22);
             display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 6px;
         }
         .header-left, .header-right { display: flex; align-items: center; gap: 6px; }
+        .header-title-wrap {
+            flex: 1; text-align: center; cursor: pointer; user-select: none; min-width: 0;
+        }
         .header-title {
-            flex: 1; text-align: center; cursor: pointer; user-select: none;
-            font-weight: 800; font-size: 16px; letter-spacing: 0.2px;
+            font-weight: 800; font-size: 15px; letter-spacing: 0.2px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .header-subtitle {
+            font-size: 10.5px; color: #94a3b8; margin-top: 1px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .icon-pill-btn {
@@ -105,8 +111,8 @@
 
         .map-wrapper { position: relative; width: 100%; background: #cbd5e1; }
         body.dark-mode .map-wrapper { background: #0f172a; }
-        #map { height: 220px; min-height: 200px; width: 100%; z-index: 1; transition: height 0.25s ease; }
-        #map.expanded { height: 360px; }
+        #map { height: 225px; min-height: 200px; width: 100%; z-index: 1; transition: height 0.25s ease; }
+        #map.expanded { height: 365px; }
         body.dark-mode #map .leaflet-tile-pane {
             filter: brightness(0.78) invert(1) contrast(1.08) hue-rotate(195deg) saturate(0.65);
         }
@@ -123,20 +129,29 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.25);
         }
 
-        /* Özel Hafif Harita Pinleri */
-        .custom-pin {
-            width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
-            transform: rotate(-45deg);
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-            border: 2px solid #ffffff;
+        /* Harita Fiyat Rozeti Pinleri */
+        .price-pin {
+            background: #2563eb; color: #ffffff;
+            border: 2px solid #ffffff; border-radius: 99px;
+            padding: 3px 8px; font-size: 11px; font-weight: 800;
+            white-space: nowrap; box-shadow: 0 3px 8px rgba(15,23,42,0.35);
+            transform: translate(-50%, -50%);
+            display: inline-block; line-height: 1.2;
         }
-        .custom-pin span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
-        .pin-gas { background: #2563eb; }
-        .pin-ev { background: #10b981; }
-        .pin-user { background: #ef4444; }
+        .price-pin.pin-ev { background: #10b981; }
+        .price-pin.pin-cheapest {
+            background: #059669; border-color: #fde047;
+            box-shadow: 0 4px 12px rgba(5,150,105,0.55);
+        }
+        .custom-pin-user {
+            width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg); background: #ef4444;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35); border: 2px solid #ffffff;
+        }
+        .custom-pin-user span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
         
-        .container { padding: 14px; width: 100%; max-width: 600px; margin: auto; padding-bottom: 44px; }
+        .container { padding: 14px; width: 100%; max-width: 600px; margin: auto; padding-bottom: 56px; }
         
         #newsBanner {
             display: none; background: var(--primary-soft);
@@ -153,24 +168,24 @@
         /* HIZLI ÖZET KUTULARI */
         .quick-stats-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
             margin-bottom: 12px;
         }
         .quick-stat-box {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 11px 12px;
+            padding: 10px 10px;
             box-shadow: var(--shadow);
             cursor: pointer;
             min-width: 0;
             transition: transform 0.12s ease;
         }
         .quick-stat-box:active { transform: scale(0.98); }
-        .quick-stat-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.3px; }
-        .quick-stat-val { font-size: 16px; font-weight: 800; color: var(--text); }
-        .quick-stat-sub { font-size: 11px; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .quick-stat-label { font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .quick-stat-val { font-size: 14.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .quick-stat-sub { font-size: 10.5px; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
         /* MOD SEÇİMİ (AKARYAKIT / ŞARJ) */
         .mode-switch-container {
@@ -213,13 +228,21 @@
             outline: none; background: var(--surface); color: var(--text);
             box-shadow: var(--shadow); cursor: pointer;
         }
+        .search-wrapper { position: relative; margin-bottom: 10px; }
         .search-box {
-            width: 100%; padding: 12px 14px;
+            width: 100%; padding: 12px 36px 12px 14px;
             border: 1px solid var(--border); border-radius: 12px;
-            font-size: 14px; margin-bottom: 10px; outline: none;
+            font-size: 14px; outline: none;
             background: var(--surface); color: var(--text);
         }
         .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
+        .search-clear-btn {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            background: var(--surface-soft); border: 1px solid var(--border);
+            color: var(--muted); border-radius: 99px; width: 24px; height: 24px;
+            font-size: 13px; font-weight: 800; cursor: pointer; display: none;
+            align-items: center; justify-content: center;
+        }
 
         /* MARKA HIZLI FİLTRE ÇİPLERİ */
         .brand-strip {
@@ -286,16 +309,27 @@
             cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .card.ev-card { border-left-color: var(--ev); }
+        .card.cheapest-card {
+            border-color: rgba(16, 185, 129, 0.55);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+        }
         .card:active { transform: scale(0.99); }
-        .station-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
-        .station-title { font-size: 15px; font-weight: 800; color: var(--text); flex: 1; line-height: 1.3; word-break: break-word; }
+        .station-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+        .brand-avatar {
+            width: 34px; height: 34px; border-radius: 10px;
+            color: #ffffff; font-size: 11px; font-weight: 900;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+        }
+        .station-title { font-size: 14.5px; font-weight: 800; color: var(--text); flex: 1; line-height: 1.3; word-break: break-word; }
         .station-address { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
 
         .fav-star-btn {
             background: var(--surface-soft);
             border: 1px solid var(--border);
             border-radius: 9px;
-            padding: 4px 8px;
+            padding: 5px 8px;
             font-size: 14px;
             cursor: pointer;
             line-height: 1;
@@ -305,36 +339,46 @@
             background: var(--warn-soft);
             border-color: #f59e0b;
         }
-        
+
+        .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
         .station-rating-badge {
             display: inline-flex; align-items: center; gap: 4px;
-            font-size: 11.5px; font-weight: 800; color: var(--warn);
-            background: var(--warn-soft); padding: 4px 9px; border-radius: 8px;
-            margin-bottom: 8px; width: fit-content;
+            font-size: 11px; font-weight: 800; color: var(--warn);
+            background: var(--warn-soft); padding: 3.5px 8px; border-radius: 8px;
+            width: fit-content;
         }
         .ev-badge {
             display: inline-flex; align-items: center; gap: 4px;
-            font-size: 11.5px; font-weight: 800; color: var(--ev);
-            background: var(--ev-soft); padding: 4px 9px; border-radius: 8px;
-            margin-bottom: 8px; width: fit-content;
+            font-size: 11px; font-weight: 800; color: var(--ev);
+            background: var(--ev-soft); padding: 3.5px 8px; border-radius: 8px;
+            width: fit-content;
         }
         .cheapest-tag {
             display: inline-flex; align-items: center; gap: 3px;
             font-size: 10.5px; font-weight: 800; color: #065f46;
             background: #a7f3d0; padding: 3px 8px; border-radius: 99px;
-            margin-left: 6px; margin-bottom: 8px;
+        }
+        .diff-tag-cheap {
+            display: inline-flex; align-items: center;
+            font-size: 10px; font-weight: 800; color: #047857;
+            background: var(--ev-soft); padding: 3px 7px; border-radius: 99px;
+        }
+        .diff-tag-exp {
+            display: inline-flex; align-items: center;
+            font-size: 10px; font-weight: 700; color: var(--muted);
+            background: var(--surface-soft); border: 1px solid var(--border);
+            padding: 2.5px 7px; border-radius: 99px;
         }
         .updated-tag {
             display: inline-flex; align-items: center;
-            font-size: 10.5px; font-weight: 700; color: var(--muted);
+            font-size: 10px; font-weight: 700; color: var(--muted);
             background: var(--surface-soft); border: 1px solid var(--border);
-            padding: 3px 7px; border-radius: 7px;
-            margin-left: 5px; margin-bottom: 8px;
+            padding: 2.5px 7px; border-radius: 7px;
         }
         
         .distance-badge {
             background: var(--primary-soft); color: var(--primary);
-            padding: 5px 9px; border-radius: 9px; font-size: 11px;
+            padding: 5px 8px; border-radius: 9px; font-size: 11px;
             font-weight: 800; white-space: nowrap; flex-shrink: 0;
         }
         
@@ -356,6 +400,14 @@
         .price-val { font-weight: 800; color: var(--danger); font-size: 13.5px; white-space: nowrap; }
         .price-val.ev-val { color: var(--ev); }
 
+        .tank-preview-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 8px; padding: 6px 10px; border-radius: 9px;
+            background: var(--surface-soft); border: 1px dashed var(--border);
+            font-size: 11px; color: var(--muted);
+        }
+        .tank-preview-bar strong { color: var(--text); font-size: 11.5px; }
+
         .card-buttons { display: flex; gap: 6px; margin-top: 10px; align-items: stretch; }
         .report-btn {
             background: var(--surface-soft); border: 1px solid var(--border);
@@ -375,6 +427,12 @@
             font-size: 11px; font-weight: 800; flex: 1; text-align: center;
             cursor: default; display: flex; align-items: center; justify-content: center; line-height: 1.25;
         }
+        .copy-share-btn {
+            background: var(--surface-soft); border: 1px solid var(--border);
+            color: var(--text); padding: 8px 9px; border-radius: 9px;
+            font-size: 12px; cursor: pointer; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
 
         .route-btn-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
         .route-btn {
@@ -384,6 +442,14 @@
             display: flex; align-items: center; justify-content: center; line-height: 1.25;
         }
         body.dark-mode .route-btn { background: #2563eb; }
+
+        #scrollTopBtn {
+            position: fixed; right: 16px; bottom: 20px; z-index: 600;
+            width: 42px; height: 42px; border-radius: 99px;
+            background: var(--primary); color: #ffffff; border: 2px solid rgba(255,255,255,0.25);
+            font-size: 18px; font-weight: 900; box-shadow: 0 6px 16px rgba(37,99,235,0.38);
+            cursor: pointer; display: none; align-items: center; justify-content: center;
+        }
 
         /* YAKIT HESAPLAYICI SONUÇ KUTUSU */
         .calc-result-box {
@@ -496,7 +562,10 @@
             <button class="icon-pill-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Gece / Gündüz Teması">🌙</button>
             <button class="icon-pill-btn" onclick="openFuelCalcModal()" title="Yakıt Maliyet Hesaplayıcı">🧮</button>
         </div>
-        <div class="header-title" onclick="handleHeaderSecretClick()" title="Afyon Akaryakıt & Şarj">⛽ Afyon Akaryakıt</div>
+        <div class="header-title-wrap" onclick="handleHeaderSecretClick()" title="Afyon Akaryakıt & Şarj">
+            <div class="header-title">⛽ Afyon Akaryakıt & Şarj</div>
+            <div class="header-subtitle" id="headerCountSub">Canlı İstasyon & Fiyat Rehberi</div>
+        </div>
         <div class="header-right">
             <button class="icon-pill-btn" onclick="shareApp()" title="Uygulamayı Paylaş">📤</button>
             <button class="icon-pill-btn" onclick="openModal()" title="Yasal Uyarı, Gizlilik & Veri Silme">ℹ</button>
@@ -533,6 +602,11 @@
                 <div class="quick-stat-val" id="statCheapestVal">-</div>
                 <div class="quick-stat-sub" id="statCheapestStation">-</div>
             </div>
+            <div class="quick-stat-box" onclick="openFuelCalcModal()" title="Hesaplayıcıyı Aç">
+                <div class="quick-stat-label" id="statAvgLabel">📊 Bölge Ort.</div>
+                <div class="quick-stat-val" id="statAvgVal">-</div>
+                <div class="quick-stat-sub" id="statAvgSub">50L Depo Hesapla</div>
+            </div>
             <div class="quick-stat-box" id="statNearestBox">
                 <div class="quick-stat-label">📍 En Yakın</div>
                 <div class="quick-stat-val" id="statNearestVal">-</div>
@@ -564,12 +638,15 @@
             <option value="ŞUHUT">🏡 ŞUHUT</option>
         </select>
 
-        <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon adı, marka, adres veya şarj tipi ara..." oninput="debouncedFilterAndRender()">
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon adı, marka, adres veya şarj tipi ara..." oninput="onSearchInputChanged()">
+            <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()" title="Aramayı Temizle">×</button>
+        </div>
 
         <!-- MARKA HIZLI FİLTRE ÇİPLERİ -->
         <div class="brand-strip" id="brandStrip"></div>
 
-        <!-- SIRALAMA VE FAVORİ FİLTRELERİ (AKARYAKIT & ŞARJ İÇİN DİNAMİK) -->
+        <!-- SIRALAMA VE FAVORİ FİLTRELERİ -->
         <div class="filter-bar" id="filterBar">
             <button class="filter-btn active" onclick="setSort('distance', this)">📍 En Yakın</button>
             <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">⭐ Favoriler</button>
@@ -579,7 +656,7 @@
             <button class="filter-btn" onclick="setSort('lpg', this)" id="sortGas3">🔥 En Ucuz LPG</button>
         </div>
         
-        <div class="distance-info-note">ℹ️ Gösterilen mesafeler yaklaşık olup trafik ve güzergaha göre değişiklik gösterebilir.</div>
+        <div class="distance-info-note">ℹ️ Haritadaki fiyat rozetlerine veya istasyon kartlarına dokunarak konuma odaklanabilirsiniz.</div>
 
         <div class="action-bar">
             <button class="btn" onclick="initApp()">📍 Konumuma Göre Sırala</button>
@@ -600,6 +677,8 @@
             <button onclick="openModal()">⚠ Yasal Uyarı, Gizlilik & Veri Silme</button>
         </div>
     </div>
+
+    <button type="button" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Yukarı Çık">↑</button>
 
     <!-- YAKIT MALİYET & DEPO HESAPLAYICI MODALI -->
     <div id="fuelCalcModal" class="modal-overlay" onclick="if(event.target.id==='fuelCalcModal') closeFuelCalcModal()">
@@ -880,7 +959,6 @@
             </div>
         </div>
     </div>
-
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     
@@ -971,6 +1049,25 @@
                 window.location.href = PLAY_STORE_URL;
             } else {
                 window.open(PLAY_STORE_URL, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        // --- İSTASYON FİYATLARINI KOPYALA / PAYLAŞ ---
+        async function shareStationPrices(brandName, address, pricesSummary) {
+            const text = `⛽ ${brandName}\n📍 ${address}\n${pricesSummary}\n\n📲 Afyon Akaryakıt & Şarj: ${PLAY_STORE_URL}`;
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title: brandName, text });
+                    return;
+                }
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+            }
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('📋 İstasyon fiyatları panoya kopyalandı!');
+            } catch (e) {
+                prompt('Kopyalamak için seçin:', text);
             }
         }
 
@@ -1072,11 +1169,25 @@
         let currentSelectedRating = 5;
         let filterDebounceTimer = null;
 
+        function onSearchInputChanged() {
+            const val = document.getElementById('searchInput').value;
+            const clearBtn = document.getElementById('searchClearBtn');
+            if (clearBtn) clearBtn.style.display = val.length > 0 ? 'flex' : 'none';
+            debouncedFilterAndRender();
+        }
+
+        function clearSearchInput() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            document.getElementById('searchClearBtn').style.display = 'none';
+            filterAndRender(false);
+        }
+
         function debouncedFilterAndRender() {
             clearTimeout(filterDebounceTimer);
             filterDebounceTimer = setTimeout(() => {
                 filterAndRender();
-            }, 220);
+            }, 200);
         }
 
         function onDistrictChange() {
@@ -1116,7 +1227,7 @@
 
         function openFuelCalcModal() {
             const typeSel = document.getElementById('calcFuelType');
-            typeSel.value = currentAppMode === 'ev' ? 'ev' : 'benzin';
+            typeSel.value = currentAppMode === 'ev' ? 'ev' : (['benzin', 'motorin', 'lpg'].includes(currentSort) ? currentSort : 'benzin');
             onCalcFuelTypeChange();
             document.getElementById('fuelCalcModal').classList.add('open');
         }
@@ -1180,7 +1291,7 @@
             filterAndRender(false);
         }
 
-        // --- MARKA RENK YARDIMCISI ---
+        // --- MARKA RENK & AVATAR YARDIMCILARI ---
         function getBrandAccentColor(brand, isEv) {
             if (isEv) return '#10b981';
             const b = (brand || '').toUpperCase();
@@ -1192,6 +1303,16 @@
             if (b.includes('AYTEMİZ')) return '#0ea5e9';
             if (b.includes('TP') || b.includes('TÜRKİYE PETROLLERİ')) return '#e11d48';
             return '#2563eb';
+        }
+
+        function getBrandInitials(brand, isEv) {
+            const clean = (brand || '').trim().toUpperCase();
+            if (!clean) return isEv ? '⚡' : '⛽';
+            if (clean.includes('PETROL OFİSİ')) return 'PO';
+            if (clean.includes('TÜRKİYE PETROLLERİ')) return 'TP';
+            const words = clean.split(/\s+/).filter(Boolean);
+            if (words.length >= 2) return (words[0][0] + words[1][0]).slice(0, 2);
+            return clean.slice(0, 3);
         }
 
         function formatRelativeDate(dateInput) {
@@ -1465,23 +1586,28 @@
             }
         }
 
-        const defaultBlueIcon = L.divIcon({
-            className: '',
-            html: '<div class="custom-pin pin-gas"><span>⛽</span></div>',
-            iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -28]
-        });
-
-        const evGreenIcon = L.divIcon({
-            className: '',
-            html: '<div class="custom-pin pin-ev"><span>⚡</span></div>',
-            iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -28]
-        });
+        function createPriceMarkerIcon(priceLabel, isEv, isCheapest) {
+            const cls = `price-pin ${isEv ? 'pin-ev' : 'pin-gas'} ${isCheapest ? 'pin-cheapest' : ''}`;
+            return L.divIcon({
+                className: '',
+                html: `<div class="${cls}">${priceLabel}</div>`,
+                iconSize: [0, 0],
+                iconAnchor: [0, 0],
+                popupAnchor: [0, -14]
+            });
+        }
 
         const userRedIcon = L.divIcon({
             className: '',
-            html: '<div class="custom-pin pin-user"><span>📍</span></div>',
+            html: '<div class="custom-pin-user"><span>📍</span></div>',
             iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -28]
         });
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (!btn) return;
+            btn.style.display = window.scrollY > 420 ? 'flex' : 'none';
+        }, { passive: true });
 
         window.onload = function() {
             initTheme();
@@ -1489,7 +1615,7 @@
                 const splash = document.getElementById('splash-screen');
                 if (splash) splash.classList.add('fade-out');
                 if (map) map.invalidateSize();
-            }, 650);
+            }, 600);
 
             hydrateFromCache();
             loadNews();
@@ -1970,6 +2096,11 @@
             userRatingsMap = {};
             if (myRatingsRes.data) { myRatingsRes.data.forEach(r => { userRatingsMap[String(r.station_id)] = true; }); }
 
+            const headerSub = document.getElementById('headerCountSub');
+            if (headerSub) {
+                headerSub.textContent = `${rawStations.length} Akaryakıt • ${rawEvStations.length} Şarj İstasyonu`;
+            }
+
             saveToCache();
             renderBrandStrip();
             filterAndRender(false);
@@ -2007,7 +2138,19 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function updateQuickStats(activeList) {
+        function computeAveragePrice(activeList) {
+            if (currentAppMode === 'ev') {
+                const valid = activeList.map(x => parseFloat(x.price_kwh)).filter(v => v > 0);
+                if (valid.length === 0) return 0;
+                return valid.reduce((a, b) => a + b, 0) / valid.length;
+            }
+            const fuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
+            const valid = activeList.map(x => parseFloat(x[fuelKey])).filter(v => v > 0);
+            if (valid.length === 0) return 0;
+            return valid.reduce((a, b) => a + b, 0) / valid.length;
+        }
+
+        function updateQuickStats(activeList, avgPrice) {
             const grid = document.getElementById('quickStatsGrid');
             if (!activeList || activeList.length === 0) {
                 grid.style.display = 'none';
@@ -2028,11 +2171,15 @@
             }
 
             if (currentAppMode === 'ev') {
-                document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz Şarj';
+                document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz';
+                document.getElementById('statAvgLabel').textContent = '📊 Şarj Ort.';
+                document.getElementById('statAvgVal').textContent = avgPrice > 0 ? `${avgPrice.toFixed(2)} ₺` : '-';
+                document.getElementById('statAvgSub').textContent = avgPrice > 0 ? `50 kWh: ${(avgPrice * 50).toFixed(0)} ₺` : 'Hesapla';
+
                 const validEv = activeList.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh));
                 if (validEv.length > 0) {
                     const best = validEv[0];
-                    document.getElementById('statCheapestVal').textContent = `${best.price_kwh} ₺/kWh`;
+                    document.getElementById('statCheapestVal').textContent = `${best.price_kwh} ₺`;
                     document.getElementById('statCheapestStation').textContent = best.brand ? `${best.brand} - ${best.name || ''}` : (best.name || 'İstasyon');
                     document.getElementById('statCheapestBox').onclick = () => {
                         const idx = activeList.findIndex(x => x.id === best.id);
@@ -2044,8 +2191,12 @@
                 }
             } else {
                 const fuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
-                const fuelTitle = currentSort === 'motorin' ? '🚜 En Ucuz Motorin' : (currentSort === 'lpg' ? '🔥 En Ucuz LPG' : '⛽ En Ucuz Benzin');
-                document.getElementById('statCheapestLabel').textContent = fuelTitle;
+                const fuelShort = currentSort === 'motorin' ? 'Motorin' : (currentSort === 'lpg' ? 'LPG' : 'Benzin');
+                document.getElementById('statCheapestLabel').textContent = `💰 En Ucuz`;
+                document.getElementById('statAvgLabel').textContent = `📊 ${fuelShort} Ort.`;
+                document.getElementById('statAvgVal').textContent = avgPrice > 0 ? `${avgPrice.toFixed(2)} ₺` : '-';
+                document.getElementById('statAvgSub').textContent = avgPrice > 0 ? `50L: ${(avgPrice * 50).toFixed(0)} ₺` : 'Hesapla';
+
                 const validGas = activeList.filter(x => parseFloat(x[fuelKey]) > 0).sort((a, b) => parseFloat(a[fuelKey]) - parseFloat(b[fuelKey]));
                 if (validGas.length > 0) {
                     const best = validGas[0];
@@ -2159,7 +2310,8 @@
                 activeList.sort((a, b) => (parseFloat(a.price_kwh) || 999) - (parseFloat(b.price_kwh) || 999));
             }
 
-            updateQuickStats(activeList);
+            const avgPrice = computeAveragePrice(activeList);
+            updateQuickStats(activeList, avgPrice);
 
             let cheapestStationId = null;
             if (currentAppMode === 'ev') {
@@ -2181,12 +2333,18 @@
             const validCoords = [];
             const cardsHtmlParts = [];
 
+            const activeFuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
+            const activeFuelLabel = currentSort === 'motorin' ? 'Motorin' : (currentSort === 'lpg' ? 'LPG' : 'Benzin');
+
             visibleList.forEach((st) => {
                 const distText = st.calculatedDistance === 9999 ? "Konum girilmedi" : (st.calculatedDistance < 1 ? Math.round(st.calculatedDistance * 1000) + " m" : st.calculatedDistance.toFixed(1) + " km");
                 const brandName = st.brand ? `${st.brand} - ${st.name || ''}` : (st.name || 'İstasyon');
+                const safeBrandName = brandName.replace(/'/g, "\\'");
+                const safeAddress = (st.address || '').replace(/'/g, "\\'");
                 const isFav = favSet.has(st.favKey);
                 const isCheapest = cheapestStationId && st.id === cheapestStationId;
                 const brandColor = getBrandAccentColor(st.brand, st.isEv);
+                const brandInitials = getBrandInitials(st.brand, st.isEv);
                 const updatedLabel = formatRelativeDate(st.updated_at || st.created_at);
                 const updatedBadge = updatedLabel ? `<span class="updated-tag">🕒 ${updatedLabel}</span>` : '';
                 
@@ -2194,10 +2352,17 @@
                 const stLng = parseFloat(st.longitude);
                 const geoUrl = `geo:${stLat},${stLng}?q=${stLat},${stLng}(${encodeURIComponent(brandName)})`;
 
+                let pinLabel = st.isEv ? '⚡' : '⛽';
+                if (st.isEv && parseFloat(st.price_kwh) > 0) {
+                    pinLabel = `${parseFloat(st.price_kwh).toFixed(2)}₺`;
+                } else if (!st.isEv && parseFloat(st[activeFuelKey]) > 0) {
+                    pinLabel = `${parseFloat(st[activeFuelKey]).toFixed(2)}₺`;
+                }
+
                 let marker = null;
                 if (stLat && stLng && stLat !== 0 && stLng !== 0) {
                     validCoords.push([stLat, stLng]);
-                    marker = L.marker([stLat, stLng], { icon: st.isEv ? evGreenIcon : defaultBlueIcon })
+                    marker = L.marker([stLat, stLng], { icon: createPriceMarkerIcon(pinLabel, st.isEv, isCheapest) })
                         .bindPopup(`
                             <div style="text-align:center;">
                                 <b>${brandName}</b><br>
@@ -2216,31 +2381,47 @@
                 const currentMarkerIndex = stationMarkers.length - 1;
                 const ratingVal = st.avgRating ? parseFloat(st.avgRating).toFixed(1) : '0.0';
                 const ratingBadgeHtml = st.totalReviews > 0 
-                    ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${brandName.replace(/'/g, "\\'")}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; opacity:0.85;">(${st.totalReviews})</span></div>`
+                    ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeBrandName}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; opacity:0.85;">(${st.totalReviews})</span></div>`
                     : '';
 
                 const stIdStr = String(st.id);
                 const hasRated = !!userRatingsMap[stIdStr];
                 const rateButtonHtml = hasRated
                     ? `<div class="rated-badge-btn">✅ Puan Verildi</div>`
-                    : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${brandName.replace(/'/g, "\\'")}')">⭐ Puan Ver</button>`;
+                    : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeBrandName}')">⭐ Puan Ver</button>`;
 
                 if (st.isEv) {
-                    const priceKwStr = (st.price_kwh && parseFloat(st.price_kwh) > 0) ? `${st.price_kwh} ₺/kWh` : '-';
+                    const priceKwNum = parseFloat(st.price_kwh) || 0;
+                    const priceKwStr = priceKwNum > 0 ? `${st.price_kwh} ₺/kWh` : '-';
                     const socketStr = st.socket_types || 'CCS2 / Type 2';
                     const powerStr = st.power_kw || 'Hızlı Şarj (DC)';
 
+                    let diffBadge = '';
+                    if (priceKwNum > 0 && avgPrice > 0) {
+                        const diff = priceKwNum - avgPrice;
+                        if (diff <= -0.15) diffBadge = `<span class="diff-tag-cheap">Ort. ${Math.abs(diff).toFixed(2)}₺ daha ucuz</span>`;
+                        else if (diff >= 0.15) diffBadge = `<span class="diff-tag-exp">Ort. +${diff.toFixed(2)}₺</span>`;
+                    }
+
+                    const tankPreviewHtml = priceKwNum > 0
+                        ? `<div class="tank-preview-bar"><span>⚡ 50 kWh Dolum Tahmini:</span><strong>${(priceKwNum * 50).toFixed(0)} ₺</strong></div>`
+                        : '';
+
+                    const shareText = `⚡ Tarife: ${priceKwStr} (${socketStr} • ${powerStr})`.replace(/'/g, "\\'");
+
                     cardsHtmlParts.push(`
-                        <div class="card ev-card" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
+                        <div class="card ev-card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
                             <div class="station-header">
-                                <div class="station-title">⚡ ${brandName}</div>
+                                <div class="brand-avatar" style="background:${brandColor};">${brandInitials}</div>
+                                <div class="station-title">${brandName}</div>
                                 <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')" title="Favorilere Ekle/Çıkar">${isFav ? '⭐' : '☆'}</button>
                                 <div class="distance-badge">📍 ${distText}</div>
                             </div>
                             <div class="station-address">📍 ${st.address || ''}</div>
-                            <div>
+                            <div class="badges-row">
                                 <div class="ev-badge">⚡ Şarj Noktası</div>
                                 ${isCheapest ? '<span class="cheapest-tag">🏆 En Uygun Tarife</span>' : ''}
+                                ${diffBadge}
                                 ${ratingBadgeHtml}
                                 ${updatedBadge}
                             </div>
@@ -2249,10 +2430,12 @@
                                 <div class="price-item"><div class="price-label">Şarj Gücü</div><div class="price-val ev-val" style="font-size:11px;">${powerStr}</div></div>
                                 <div class="price-item ${currentSort === 'ev_price' ? 'highlighted-fuel' : ''}"><div class="price-label">Birim Ücret</div><div class="price-val ev-val">${priceKwStr}</div></div>
                             </div>
+                            ${tankPreviewHtml}
                             <div class="card-buttons">
                                 ${rateButtonHtml}
                                 <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
+                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
+                                <button class="copy-share-btn" onclick="event.stopPropagation(); shareStationPrices('${safeBrandName}', '${safeAddress}', '${shareText}')" title="Fiyatı Paylaş">📤</button>
                             </div>
                         </div>
                     `);
@@ -2261,32 +2444,50 @@
                     const motorinVal = (st.motorin_price && parseFloat(st.motorin_price) > 0) ? `${st.motorin_price} ₺` : '-';
                     const lpgVal = (st.lpg_price && parseFloat(st.lpg_price) > 0) ? `${st.lpg_price} ₺` : '-';
 
+                    const selectedFuelPriceNum = parseFloat(st[activeFuelKey]) || 0;
+                    let diffBadge = '';
+                    if (selectedFuelPriceNum > 0 && avgPrice > 0) {
+                        const diff = selectedFuelPriceNum - avgPrice;
+                        if (diff <= -0.10) diffBadge = `<span class="diff-tag-cheap">Ort. ${Math.abs(diff).toFixed(2)}₺ daha ucuz</span>`;
+                        else if (diff >= 0.10) diffBadge = `<span class="diff-tag-exp">Ort. +${diff.toFixed(2)}₺</span>`;
+                    }
+
+                    const tankPreviewHtml = selectedFuelPriceNum > 0
+                        ? `<div class="tank-preview-bar"><span>🛢️ 50 L ${activeFuelLabel} Deposu:</span><strong>${(selectedFuelPriceNum * 50).toFixed(0)} ₺</strong></div>`
+                        : '';
+
                     const gasRatingHtml = st.totalReviews > 0 
                         ? ratingBadgeHtml
                         : `<div class="station-rating-badge" style="color:var(--muted); background:var(--surface-soft);">⭐ Henüz puanlanmadı</div>`;
 
+                    const shareText = `⛽ Benzin: ${benzinVal} | Motorin: ${motorinVal} | LPG: ${lpgVal}`.replace(/'/g, "\\'");
+
                     cardsHtmlParts.push(`
-                        <div class="card" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
+                        <div class="card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
                             <div class="station-header">
-                                <div class="station-title">⛽ ${brandName}</div>
+                                <div class="brand-avatar" style="background:${brandColor};">${brandInitials}</div>
+                                <div class="station-title">${brandName}</div>
                                 <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')" title="Favorilere Ekle/Çıkar">${isFav ? '⭐' : '☆'}</button>
                                 <div class="distance-badge">📍 ${distText}</div>
                             </div>
                             <div class="station-address">📍 ${st.address || ''}</div>
-                            <div>
+                            <div class="badges-row">
                                 ${gasRatingHtml}
                                 ${isCheapest ? '<span class="cheapest-tag">🏆 En Uygun Fiyat</span>' : ''}
+                                ${diffBadge}
                                 ${updatedBadge}
                             </div>
                             <div class="prices">
-                                <div class="price-item ${currentSort === 'benzin' ? 'highlighted-fuel' : ''}"><div class="price-label">Benzin</div><div class="price-val">${benzinVal}</div></div>
+                                <div class="price-item ${currentSort === 'benzin' || currentSort === 'distance' ? 'highlighted-fuel' : ''}"><div class="price-label">Benzin</div><div class="price-val">${benzinVal}</div></div>
                                 <div class="price-item ${currentSort === 'motorin' ? 'highlighted-fuel' : ''}"><div class="price-label">Motorin</div><div class="price-val">${motorinVal}</div></div>
                                 <div class="price-item ${currentSort === 'lpg' ? 'highlighted-fuel' : ''}"><div class="price-label">LPG</div><div class="price-val">${lpgVal}</div></div>
                             </div>
+                            ${tankPreviewHtml}
                             <div class="card-buttons">
                                 ${rateButtonHtml}
                                 <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${brandName.replace(/'/g, "\\'")}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
+                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
+                                <button class="copy-share-btn" onclick="event.stopPropagation(); shareStationPrices('${safeBrandName}', '${safeAddress}', '${shareText}')" title="Fiyatları Paylaş">📤</button>
                             </div>
                         </div>
                     `);
