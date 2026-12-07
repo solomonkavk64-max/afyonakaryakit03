@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Afyonkarahisar Akaryakıt ve Şarj Takip</title>
-    
+
     <link rel="manifest" href="/afyonakaryakit03/manifest.json">
     <meta name="theme-color" content="#0f172a">
 
@@ -28,7 +28,7 @@
             --danger: #dc2626;
             --warn: #d97706;
             --warn-soft: #fef3c7;
-            --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            --shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
         }
 
         body.dark-mode {
@@ -45,7 +45,7 @@
             --danger: #f87171;
             --warn: #fbbf24;
             --warn-soft: rgba(245, 158, 11, 0.18);
-            --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -58,61 +58,53 @@
             padding: 0;
             background: var(--bg);
             color: var(--text);
-            transition: background 0.25s ease, color 0.25s ease;
+            transition: background 0.2s ease, color 0.2s ease;
         }
-        
+
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(160deg, #090d16 0%, #0f172a 55%, #1e293b 100%);
+            background: linear-gradient(160deg, #090d16 0%, #0f172a 60%, #1e293b 100%);
             color: white; display: flex;
-            flex-direction: column; justify-content: center; align-items: center; 
-            z-index: 99999; transition: opacity 0.4s ease, visibility 0.4s ease;
+            flex-direction: column; justify-content: center; align-items: center;
+            z-index: 99999; transition: opacity 0.35s ease, visibility 0.35s ease;
         }
         .splash-content { text-align: center; padding: 20px; }
-        .splash-logo { font-size: 62px; margin-bottom: 12px; animation: bounce 1.4s infinite; }
-        #splash-screen h1 { font-size: 25px; margin: 0 0 8px 0; font-weight: 800; letter-spacing: 0.4px; }
+        .splash-logo { font-size: 56px; margin-bottom: 10px; animation: bounce 1.4s infinite; }
+        #splash-screen h1 { font-size: 23px; margin: 0 0 6px 0; font-weight: 800; }
         #splash-screen p { font-size: 13px; color: #94a3b8; margin: 0; }
         .fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
         }
 
         header {
             position: sticky; top: 0; z-index: 500;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: #0f172a;
             color: white; padding: 10px 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.22);
-            display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
         }
         .header-left, .header-right { display: flex; align-items: center; gap: 6px; }
-        .header-title-wrap {
-            flex: 1; text-align: center; cursor: pointer; user-select: none; min-width: 0;
-        }
-        .header-title {
-            font-weight: 800; font-size: 15px; letter-spacing: 0.2px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .header-subtitle {
-            font-size: 10.5px; color: #94a3b8; margin-top: 1px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+        .header-title-wrap { flex: 1; text-align: center; cursor: pointer; user-select: none; min-width: 0; }
+        .header-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-subtitle { font-size: 10.5px; color: #94a3b8; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .icon-pill-btn {
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: white; font-size: 15px;
             width: 34px; height: 34px; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: background 0.2s, transform 0.1s;
+            cursor: pointer;
         }
-        .icon-pill-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.24); }
+        .icon-pill-btn:active { transform: scale(0.95); }
 
         .map-wrapper { position: relative; width: 100%; background: #cbd5e1; }
         body.dark-mode .map-wrapper { background: #0f172a; }
-        #map { height: 225px; min-height: 200px; width: 100%; z-index: 1; transition: height 0.25s ease; }
-        #map.expanded { height: 365px; }
+        #map { height: 210px; min-height: 190px; width: 100%; z-index: 1; transition: height 0.25s ease; }
+        #map.expanded { height: 340px; }
         body.dark-mode #map .leaflet-tile-pane {
             filter: brightness(0.78) invert(1) contrast(1.08) hue-rotate(195deg) saturate(0.65);
         }
@@ -124,25 +116,18 @@
         .map-toggle-btn {
             background: rgba(15, 23, 42, 0.88); color: #fff;
             border: 1px solid rgba(255,255,255,0.22); border-radius: 99px;
-            padding: 6px 12px; font-size: 11px; font-weight: 700;
-            cursor: pointer; backdrop-filter: blur(6px);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
         }
 
-        /* Harita Fiyat Rozeti Pinleri */
         .price-pin {
             background: #2563eb; color: #ffffff;
             border: 2px solid #ffffff; border-radius: 99px;
             padding: 3px 8px; font-size: 11px; font-weight: 800;
             white-space: nowrap; box-shadow: 0 3px 8px rgba(15,23,42,0.35);
-            transform: translate(-50%, -50%);
-            display: inline-block; line-height: 1.2;
+            transform: translate(-50%, -50%); display: inline-block; line-height: 1.2;
         }
         .price-pin.pin-ev { background: #10b981; }
-        .price-pin.pin-cheapest {
-            background: #059669; border-color: #fde047;
-            box-shadow: 0 4px 12px rgba(5,150,105,0.55);
-        }
+        .price-pin.pin-cheapest { background: #059669; border-color: #fde047; }
         .custom-pin-user {
             width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
             transform: rotate(-45deg); background: #ef4444;
@@ -150,400 +135,263 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.35); border: 2px solid #ffffff;
         }
         .custom-pin-user span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
-        
-        .container { padding: 14px; width: 100%; max-width: 600px; margin: auto; padding-bottom: 56px; }
-        
+
+        .container { padding: 12px 14px 56px; width: 100%; max-width: 600px; margin: auto; }
+
         #newsBanner {
             display: none; background: var(--primary-soft);
-            border: 1px solid rgba(37, 99, 235, 0.35);
-            border-left: 5px solid var(--primary);
-            padding: 13px 14px; border-radius: 14px; margin-bottom: 14px;
-            box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s ease;
-        }
-        #newsBanner:active { transform: scale(0.99); }
-        #newsBanner h3 { margin: 0 0 5px 0; color: var(--primary); font-size: 14px; display: flex; align-items: center; gap: 6px; }
-        #newsBanner p { margin: 0; color: var(--text); font-size: 12.5px; line-height: 1.45; opacity: 0.9; }
-        #newsDate { font-size: 11px; color: var(--muted); display: block; margin-top: 5px; }
-
-        /* HIZLI ÖZET KUTULARI */
-        .quick-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .quick-stat-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 10px;
-            box-shadow: var(--shadow);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-left: 4px solid var(--primary);
+            padding: 11px 13px; border-radius: 12px; margin-bottom: 12px;
             cursor: pointer;
-            min-width: 0;
-            transition: transform 0.12s ease;
         }
-        .quick-stat-box:active { transform: scale(0.98); }
-        .quick-stat-label { font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .quick-stat-val { font-size: 14.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .quick-stat-sub { font-size: 10.5px; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        #newsBanner h3 { margin: 0 0 4px 0; color: var(--primary); font-size: 13.5px; }
+        #newsBanner p { margin: 0; color: var(--text); font-size: 12px; line-height: 1.4; }
+        #newsDate { font-size: 10.5px; color: var(--muted); display: block; margin-top: 4px; }
 
-        /* MOD SEÇİMİ (AKARYAKIT / ŞARJ) */
+        /* MOD SEÇİMİ */
         .mode-switch-container {
-            display: flex;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 4px;
-            border-radius: 14px;
-            margin-bottom: 12px;
-            gap: 4px;
-            box-shadow: var(--shadow);
+            display: flex; background: var(--surface); border: 1px solid var(--border);
+            padding: 4px; border-radius: 13px; margin-bottom: 10px; gap: 4px; box-shadow: var(--shadow);
         }
         .mode-btn {
-            flex: 1;
-            padding: 11px 8px;
-            border: none;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            color: var(--muted);
-            background: transparent;
-            transition: all 0.2s ease;
+            flex: 1; padding: 10px 8px; border: none; border-radius: 10px;
+            font-size: 13px; font-weight: 800; cursor: pointer;
+            color: var(--muted); background: transparent; transition: all 0.2s ease;
         }
-        .mode-btn.active-gas {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
-            box-shadow: 0 3px 10px rgba(37,99,235,0.3);
-        }
-        .mode-btn.active-ev {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            box-shadow: 0 3px 10px rgba(16,185,129,0.3);
-        }
+        .mode-btn.active-gas { background: #2563eb; color: #fff; }
+        .mode-btn.active-ev { background: #10b981; color: #fff; }
 
+        /* HIZLI ÖZET (2 KUTU - SADE) */
+        .quick-stats-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+        }
+        .quick-stat-box {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 9px 11px; box-shadow: var(--shadow);
+            cursor: pointer; min-width: 0;
+        }
+        .quick-stat-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+        .quick-stat-val { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 2px; }
+        .quick-stat-sub { font-size: 11px; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+        /* İLÇE & ARAMA */
         .district-select {
-            width: 100%; padding: 12px 14px;
-            border: 2px solid var(--primary); border-radius: 12px;
-            font-size: 14px; font-weight: 800; margin-bottom: 10px;
-            outline: none; background: var(--surface); color: var(--text);
-            box-shadow: var(--shadow); cursor: pointer;
+            width: 100%; padding: 11px 13px;
+            border: 1.5px solid var(--primary); border-radius: 12px;
+            font-size: 13.5px; font-weight: 800; margin-bottom: 8px;
+            outline: none; background: var(--surface); color: var(--text); cursor: pointer;
         }
-        .search-wrapper { position: relative; margin-bottom: 10px; }
+        .search-wrapper { position: relative; margin-bottom: 8px; }
         .search-box {
-            width: 100%; padding: 12px 36px 12px 14px;
+            width: 100%; padding: 11px 34px 11px 13px;
             border: 1px solid var(--border); border-radius: 12px;
-            font-size: 14px; outline: none;
-            background: var(--surface); color: var(--text);
+            font-size: 13.5px; outline: none; background: var(--surface); color: var(--text);
         }
-        .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
+        .search-box:focus { border-color: var(--primary); }
         .search-clear-btn {
             position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
             background: var(--surface-soft); border: 1px solid var(--border);
-            color: var(--muted); border-radius: 99px; width: 24px; height: 24px;
+            color: var(--muted); border-radius: 99px; width: 22px; height: 22px;
             font-size: 13px; font-weight: 800; cursor: pointer; display: none;
             align-items: center; justify-content: center;
         }
 
-        /* MARKA HIZLI FİLTRE ÇİPLERİ */
+        /* MARKA ÇİPLERİ */
         .brand-strip {
-            display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+            display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px;
             scrollbar-width: none;
         }
         .brand-strip::-webkit-scrollbar { display: none; }
         .brand-chip {
             background: var(--surface); color: var(--muted);
             border: 1px solid var(--border); border-radius: 99px;
-            padding: 5px 11px; font-size: 11px; font-weight: 700;
-            white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
+            padding: 5px 10px; font-size: 11px; font-weight: 700;
+            white-space: nowrap; cursor: pointer;
         }
-        .brand-chip.active {
-            background: var(--text); color: var(--surface); border-color: var(--text);
-        }
+        .brand-chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
 
-        .filter-bar { display: flex; gap: 7px; margin-bottom: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        /* FİLTRE & SIRALAMA ÇUBUĞU */
+        .filter-bar {
+            display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 4px;
+            scrollbar-width: none;
+        }
         .filter-bar::-webkit-scrollbar { display: none; }
         .filter-btn {
             background: var(--surface); color: var(--text);
-            border: 1px solid var(--border);
-            padding: 8px 12px; border-radius: 10px;
-            font-size: 12px; font-weight: 700; cursor: pointer;
-            white-space: nowrap; transition: 0.2s;
+            border: 1px solid var(--border); padding: 7px 11px; border-radius: 10px;
+            font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
         }
-        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-        .filter-btn.active-ev-filter { background: var(--ev) !important; color: white !important; border-color: var(--ev) !important; }
-        .filter-btn.fav-active { background: #f59e0b !important; color: #ffffff !important; border-color: #f59e0b !important; }
+        .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .filter-btn.active-ev-filter { background: var(--ev); color: #fff; border-color: var(--ev); }
+        .filter-btn.toggle-on { background: var(--warn); color: #fff; border-color: var(--warn); }
 
-        .distance-info-note { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 12px; font-style: italic; }
-
-        .action-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+        .action-bar { display: flex; gap: 8px; margin-bottom: 10px; }
         .btn {
-            flex: 1; background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white; padding: 13px 12px; border: none; border-radius: 12px;
+            flex: 1; background: var(--primary); color: #fff;
+            padding: 11px 12px; border: none; border-radius: 12px;
             font-size: 13px; font-weight: 800; cursor: pointer;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
         }
         .btn:active { transform: scale(0.98); }
-        .btn-calc {
-            flex: 0 0 auto;
-            background: linear-gradient(135deg, #0f172a, #334155);
-            color: #ffffff;
-            padding: 13px 14px;
-            border: 1px solid rgba(255,255,255,0.14);
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
+        .btn-secondary {
+            background: var(--surface); color: var(--text);
+            border: 1px solid var(--border); padding: 11px 12px;
+            border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
         }
 
         .status {
-            text-align: center; font-size: 12.5px; font-weight: 700;
-            margin-bottom: 14px; color: var(--muted);
+            text-align: center; font-size: 12px; font-weight: 700;
+            margin-bottom: 12px; color: var(--muted);
             background: var(--surface); border: 1px solid var(--border);
-            padding: 10px; border-radius: 12px; box-shadow: var(--shadow);
+            padding: 9px 10px; border-radius: 11px;
         }
 
+        /* İSTASYON KARTI (SADE VE OKUNAKLI) */
         .card {
-            background: var(--surface); border-radius: 16px; padding: 15px;
-            margin-bottom: 14px; box-shadow: var(--shadow);
-            border: 1px solid var(--border); border-left: 5px solid var(--primary);
-            cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+            background: var(--surface); border-radius: 14px; padding: 13px 14px;
+            margin-bottom: 11px; box-shadow: var(--shadow);
+            border: 1px solid var(--border); border-left: 4px solid var(--primary);
+            cursor: pointer;
         }
         .card.ev-card { border-left-color: var(--ev); }
-        .card.cheapest-card {
-            border-color: rgba(16, 185, 129, 0.55);
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
-        }
-        .card:active { transform: scale(0.99); }
-        .station-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+        .card.cheapest-card { border-color: rgba(16, 185, 129, 0.5); }
+
+        .station-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
         .brand-avatar {
-            width: 34px; height: 34px; border-radius: 10px;
-            color: #ffffff; font-size: 11px; font-weight: 900;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; letter-spacing: 0.3px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+            width: 32px; height: 32px; border-radius: 9px;
+            color: #fff; font-size: 11px; font-weight: 900;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .station-title { font-size: 14.5px; font-weight: 800; color: var(--text); flex: 1; line-height: 1.3; word-break: break-word; }
-        .station-address { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
-
-        .fav-star-btn {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 5px 8px;
-            font-size: 14px;
-            cursor: pointer;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-        .fav-star-btn.is-fav {
-            background: var(--warn-soft);
-            border-color: #f59e0b;
-        }
-
-        .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
-        .station-rating-badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            font-size: 11px; font-weight: 800; color: var(--warn);
-            background: var(--warn-soft); padding: 3.5px 8px; border-radius: 8px;
-            width: fit-content;
-        }
-        .ev-badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            font-size: 11px; font-weight: 800; color: var(--ev);
-            background: var(--ev-soft); padding: 3.5px 8px; border-radius: 8px;
-            width: fit-content;
-        }
-        .cheapest-tag {
-            display: inline-flex; align-items: center; gap: 3px;
-            font-size: 10.5px; font-weight: 800; color: #065f46;
-            background: #a7f3d0; padding: 3px 8px; border-radius: 99px;
-        }
-        .diff-tag-cheap {
-            display: inline-flex; align-items: center;
-            font-size: 10px; font-weight: 800; color: #047857;
-            background: var(--ev-soft); padding: 3px 7px; border-radius: 99px;
-        }
-        .diff-tag-exp {
-            display: inline-flex; align-items: center;
-            font-size: 10px; font-weight: 700; color: var(--muted);
-            background: var(--surface-soft); border: 1px solid var(--border);
-            padding: 2.5px 7px; border-radius: 99px;
-        }
-        .updated-tag {
-            display: inline-flex; align-items: center;
-            font-size: 10px; font-weight: 700; color: var(--muted);
-            background: var(--surface-soft); border: 1px solid var(--border);
-            padding: 2.5px 7px; border-radius: 7px;
-        }
-        
+        .station-title { font-size: 14px; font-weight: 800; color: var(--text); flex: 1; line-height: 1.25; }
         .distance-badge {
             background: var(--primary-soft); color: var(--primary);
-            padding: 5px 8px; border-radius: 9px; font-size: 11px;
-            font-weight: 800; white-space: nowrap; flex-shrink: 0;
+            padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; white-space: nowrap;
         }
-        
+        .fav-star-btn {
+            background: none; border: none; font-size: 15px; cursor: pointer; padding: 2px; line-height: 1;
+        }
+
+        .station-address { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; line-height: 1.35; }
+
+        .meta-line {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 11px;
+        }
+        .rating-pill {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-weight: 800; color: var(--warn); background: var(--warn-soft);
+            padding: 3px 8px; border-radius: 7px;
+        }
+        .rating-pill.empty { color: var(--muted); background: var(--surface-soft); font-weight: 600; }
+        .cheapest-pill {
+            font-weight: 800; color: #065f46; background: #a7f3d0;
+            padding: 3px 8px; border-radius: 7px;
+        }
+        .date-pill { color: var(--muted); font-size: 10.5px; }
+
         .prices {
             display: flex; justify-content: space-between;
             background: var(--surface-soft); border: 1px solid var(--border);
-            padding: 10px 6px; border-radius: 12px; margin-top: 6px;
-            font-size: 13px; text-align: center; gap: 6px;
+            padding: 8px 6px; border-radius: 10px; gap: 6px; text-align: center;
         }
-        .price-item {
-            flex: 1; min-width: 0;
-            padding: 4px 2px; border-radius: 8px;
-        }
-        .price-item.highlighted-fuel {
-            background: var(--primary-soft);
-            border: 1px solid rgba(37, 99, 235, 0.3);
-        }
-        .price-label { color: var(--muted); font-size: 10px; margin-bottom: 3px; text-transform: uppercase; font-weight: 800; }
-        .price-val { font-weight: 800; color: var(--danger); font-size: 13.5px; white-space: nowrap; }
+        .price-item { flex: 1; min-width: 0; padding: 2px; border-radius: 7px; }
+        .price-item.highlighted-fuel { background: var(--primary-soft); }
+        .price-label { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; }
+        .price-val { font-weight: 800; color: var(--danger); font-size: 13px; margin-top: 2px; white-space: nowrap; }
         .price-val.ev-val { color: var(--ev); }
 
-        .tank-preview-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 8px; padding: 6px 10px; border-radius: 9px;
-            background: var(--surface-soft); border: 1px dashed var(--border);
-            font-size: 11px; color: var(--muted);
-        }
-        .tank-preview-bar strong { color: var(--text); font-size: 11.5px; }
-
-        .card-buttons { display: flex; gap: 6px; margin-top: 10px; align-items: stretch; }
-        .report-btn {
-            background: var(--surface-soft); border: 1px solid var(--border);
-            color: var(--text); padding: 8px 6px; border-radius: 9px;
-            font-size: 11px; cursor: pointer; font-weight: 700; flex: 1;
-            transition: background 0.2s; line-height: 1.25;
-        }
-        .rate-action-btn {
-            background: var(--warn-soft); border: 1px solid rgba(245, 158, 11, 0.45);
-            color: var(--warn); padding: 8px 6px; border-radius: 9px;
-            font-size: 11px; cursor: pointer; font-weight: 800; flex: 1;
-            line-height: 1.25;
-        }
-        .rated-badge-btn {
-            background: var(--ev-soft); border: 1px solid rgba(16, 185, 129, 0.45);
-            color: var(--ev); padding: 8px 6px; border-radius: 9px;
-            font-size: 11px; font-weight: 800; flex: 1; text-align: center;
-            cursor: default; display: flex; align-items: center; justify-content: center; line-height: 1.25;
-        }
-        .copy-share-btn {
-            background: var(--surface-soft); border: 1px solid var(--border);
-            color: var(--text); padding: 8px 9px; border-radius: 9px;
-            font-size: 12px; cursor: pointer; font-weight: 800;
+        .card-buttons { display: flex; gap: 6px; margin-top: 9px; }
+        .card-btn {
+            flex: 1; padding: 8px 6px; border-radius: 9px; font-size: 11px; font-weight: 800;
+            cursor: pointer; text-align: center; text-decoration: none;
             display: flex; align-items: center; justify-content: center;
+            border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
         }
+        .card-btn.primary-route { background: #0f172a; color: #fff; border-color: #0f172a; }
+        body.dark-mode .card-btn.primary-route { background: var(--primary); border-color: var(--primary); }
+        .card-btn.rate-btn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245, 158, 11, 0.35); }
+        .card-btn.rated-btn { background: var(--ev-soft); color: var(--ev); border-color: rgba(16, 185, 129, 0.35); cursor: default; }
 
         .route-btn-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
         .route-btn {
-            padding: 8px 6px; background: #0f172a; color: white;
-            border: none; border-radius: 9px; font-weight: 800; font-size: 11px;
-            cursor: pointer; text-decoration: none; text-align: center;
-            display: flex; align-items: center; justify-content: center; line-height: 1.25;
+            padding: 8px; background: #0f172a; color: white; border: none; border-radius: 9px;
+            font-weight: 800; font-size: 11px; cursor: pointer; text-decoration: none; text-align: center; display: block;
         }
-        body.dark-mode .route-btn { background: #2563eb; }
 
         #scrollTopBtn {
             position: fixed; right: 16px; bottom: 20px; z-index: 600;
-            width: 42px; height: 42px; border-radius: 99px;
-            background: var(--primary); color: #ffffff; border: 2px solid rgba(255,255,255,0.25);
-            font-size: 18px; font-weight: 900; box-shadow: 0 6px 16px rgba(37,99,235,0.38);
+            width: 40px; height: 40px; border-radius: 99px;
+            background: var(--primary); color: #fff; border: none;
+            font-size: 18px; font-weight: 900; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
             cursor: pointer; display: none; align-items: center; justify-content: center;
         }
 
-        /* YAKIT HESAPLAYICI SONUÇ KUTUSU */
         .calc-result-box {
-            background: var(--primary-soft);
-            border: 1px solid rgba(37, 99, 235, 0.35);
-            border-radius: 12px;
-            padding: 14px;
-            margin-top: 12px;
-            text-align: center;
+            background: var(--primary-soft); border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 12px; padding: 12px; margin-top: 12px; text-align: center;
         }
-        .calc-result-big { font-size: 24px; font-weight: 900; color: var(--primary); margin: 4px 0; }
+        .calc-result-big { font-size: 22px; font-weight: 900; color: var(--primary); margin: 4px 0; }
         .calc-result-sub { font-size: 12px; color: var(--muted); }
 
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px);
+            background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(3px);
             display: flex; justify-content: center; align-items: center;
-            z-index: 100000; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease;
+            z-index: 100000; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease;
         }
         .modal-overlay.open { opacity: 1; visibility: visible; }
         .modal-box {
-            background: var(--surface); color: var(--text);
-            border: 1px solid var(--border);
-            width: 92%; max-width: 480px; border-radius: 18px; padding: 20px;
-            box-shadow: 0 18px 36px rgba(0,0,0,0.35); transform: translateY(16px); transition: transform 0.25s ease;
+            background: var(--surface); color: var(--text); border: 1px solid var(--border);
+            width: 92%; max-width: 460px; border-radius: 16px; padding: 18px;
+            box-shadow: 0 16px 32px rgba(0,0,0,0.35);
         }
-        .modal-overlay.open .modal-box { transform: translateY(0); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .modal-header h3 { margin: 0; font-size: 16px; color: var(--text); }
-        .close-btn { background: none; border: none; font-size: 22px; font-weight: bold; color: var(--muted); cursor: pointer; }
-        .modal-body { font-size: 13px; color: var(--text); line-height: 1.6; max-height: 68vh; overflow-y: auto; }
-        
-        .star-rating-container { display: flex; justify-content: center; gap: 8px; font-size: 32px; margin: 12px 0; color: #cbd5e1; pointer-events: none; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .modal-header h3 { margin: 0; font-size: 15.5px; }
+        .close-btn { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+        .modal-body { font-size: 13px; line-height: 1.55; max-height: 68vh; overflow-y: auto; }
+
+        .star-rating-container { display: flex; justify-content: center; gap: 8px; font-size: 30px; margin: 10px 0; color: #cbd5e1; pointer-events: none; }
         .star-rating-container .star.active { color: #f59e0b; }
-        .rating-slider-group { background: var(--surface-soft); border: 1px solid var(--border); padding: 10px; border-radius: 10px; margin-bottom: 12px; }
-        .rating-slider-group label { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: var(--text); margin-bottom: 4px; }
+        .rating-slider-group { background: var(--surface-soft); border: 1px solid var(--border); padding: 9px 10px; border-radius: 10px; margin-bottom: 10px; }
+        .rating-slider-group label { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
         .rating-slider-group input[type=range] { width: 100%; accent-color: #2563eb; }
 
         .admin-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
         .admin-tab-btn {
-            flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+            flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--border);
             background: var(--surface-soft); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer;
         }
         .admin-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
         .news-item-card {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 10px;
-            cursor: pointer;
+            background: var(--surface-soft); border: 1px solid var(--border);
+            border-left: 4px solid var(--primary); border-radius: 10px;
+            padding: 11px; margin-bottom: 9px; cursor: pointer;
         }
-        .news-item-title { font-weight: bold; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+        .news-item-title { font-weight: bold; font-size: 13.5px; margin-bottom: 3px; }
         .news-item-date { font-size: 11px; color: var(--muted); }
 
         .legal-consent-box {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 10px;
-            margin-bottom: 12px;
-            font-size: 11px;
-            color: var(--muted);
+            background: var(--surface-soft); border: 1px solid var(--border);
+            padding: 9px; border-radius: 8px; margin-top: 8px; margin-bottom: 10px;
+            font-size: 11px; color: var(--muted);
         }
 
-        .footer-actions-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-            margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);
+        .footer-links {
+            margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
         }
-        .footer-pill-btn {
-            background: var(--surface); border: 1px solid var(--border);
-            color: var(--text); border-radius: 12px; padding: 11px 8px;
-            font-size: 12px; font-weight: 800; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 5px;
-            box-shadow: var(--shadow);
+        .footer-links button {
+            background: none; border: none; color: var(--muted); font-size: 12px;
+            font-weight: 700; cursor: pointer; text-decoration: underline;
         }
-        .footer-pill-btn:active { transform: scale(0.98); }
-
-        .footer-link-container { text-align: center; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
-        .footer-link-container button { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: underline; }
 
         .danger-delete-box {
-            margin-top: 14px; padding: 12px;
-            background: rgba(220, 38, 38, 0.08);
-            border: 1px solid rgba(220, 38, 38, 0.35);
-            border-radius: 12px;
+            margin-top: 12px; padding: 11px;
+            background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.35); border-radius: 11px;
         }
         .btn-danger-outline {
-            width: 100%; padding: 10px; border-radius: 10px;
-            background: #dc2626; color: #fff; border: none;
-            font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 8px;
+            width: 100%; padding: 9px; border-radius: 9px;
+            background: #dc2626; color: #fff; border: none; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 7px;
         }
     </style>
 </head>
@@ -553,22 +401,22 @@
         <div class="splash-content">
             <div class="splash-logo">⛽</div>
             <h1>Afyon Akaryakıt & Şarj</h1>
-            <p>Anlık Fiyatlar, Şarj Üniteleri ve Yakıt Hesaplayıcı</p>
+            <p>Güncel Fiyatlar & Şarj Noktaları</p>
         </div>
     </div>
 
     <header>
         <div class="header-left">
-            <button class="icon-pill-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Gece / Gündüz Teması">🌙</button>
-            <button class="icon-pill-btn" onclick="openFuelCalcModal()" title="Yakıt Maliyet Hesaplayıcı">🧮</button>
+            <button class="icon-pill-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Tema">🌙</button>
+            <button class="icon-pill-btn" onclick="openFuelCalcModal()" title="Maliyet Hesapla">🧮</button>
         </div>
-        <div class="header-title-wrap" onclick="handleHeaderSecretClick()" title="Afyon Akaryakıt & Şarj">
+        <div class="header-title-wrap" onclick="handleHeaderSecretClick()">
             <div class="header-title">⛽ Afyon Akaryakıt & Şarj</div>
-            <div class="header-subtitle" id="headerCountSub">Canlı İstasyon & Fiyat Rehberi</div>
+            <div class="header-subtitle" id="headerCountSub">İstasyon & Fiyat Rehberi</div>
         </div>
         <div class="header-right">
-            <button class="icon-pill-btn" onclick="shareApp()" title="Uygulamayı Paylaş">📤</button>
-            <button class="icon-pill-btn" onclick="openModal()" title="Yasal Uyarı, Gizlilik & Veri Silme">ℹ</button>
+            <button class="icon-pill-btn" onclick="shareApp()" title="Paylaş">📤</button>
+            <button class="icon-pill-btn" onclick="openModal()" title="Bilgi & Yasal">ℹ</button>
         </div>
     </header>
 
@@ -576,345 +424,306 @@
         <div id="map"></div>
         <div class="map-controls-bar">
             <button type="button" class="map-toggle-btn" id="mapCenterBtn" onclick="centerMapOnUser()" style="display:none;">🎯 Konumum</button>
-            <button type="button" class="map-toggle-btn" id="mapExpandBtn" onclick="toggleMapSize()">↕️ Haritayı Büyüt</button>
+            <button type="button" class="map-toggle-btn" id="mapExpandBtn" onclick="toggleMapSize()">↕️ Büyüt</button>
         </div>
     </div>
 
     <div class="container">
-        <!-- DUYURU BANDI -->
         <div id="newsBanner" onclick="openNewsModal()">
-            <h3 id="bannerTitle">📢 Duyuru Başlığı</h3>
-            <p id="bannerContent">Duyuru içeriği buraya gelecek...</p>
+            <h3 id="bannerTitle">📢 Duyuru</h3>
+            <p id="bannerContent"></p>
             <span id="newsDate"></span>
-            <span style="font-size: 11px; color: var(--primary); display: block; margin-top: 6px; font-weight: bold;">👉 Akaryakıt ve petrol haberleri için dokunun</span>
         </div>
 
-        <!-- ANA MOD SEÇİMİ (AKARYAKIT / ŞARJ) -->
+        <!-- ANA MOD -->
         <div class="mode-switch-container">
-            <button id="modeGasBtn" class="mode-btn active-gas" onclick="switchMode('gas')">⛽ Akaryakıt İstasyonları</button>
+            <button id="modeGasBtn" class="mode-btn active-gas" onclick="switchMode('gas')">⛽ Akaryakıt</button>
             <button id="modeEvBtn" class="mode-btn" onclick="switchMode('ev')">⚡ Şarj İstasyonları</button>
         </div>
 
-        <!-- HIZLI ÖZET KUTULARI -->
+        <!-- ÖZET (EN UCUZ & BÖLGE ORTALAMASI) -->
         <div class="quick-stats-grid" id="quickStatsGrid" style="display:none;">
             <div class="quick-stat-box" id="statCheapestBox">
                 <div class="quick-stat-label" id="statCheapestLabel">💰 En Ucuz</div>
                 <div class="quick-stat-val" id="statCheapestVal">-</div>
                 <div class="quick-stat-sub" id="statCheapestStation">-</div>
             </div>
-            <div class="quick-stat-box" onclick="openFuelCalcModal()" title="Hesaplayıcıyı Aç">
-                <div class="quick-stat-label" id="statAvgLabel">📊 Bölge Ort.</div>
+            <div class="quick-stat-box" onclick="openFuelCalcModal()">
+                <div class="quick-stat-label" id="statAvgLabel">📊 Ortalama</div>
                 <div class="quick-stat-val" id="statAvgVal">-</div>
-                <div class="quick-stat-sub" id="statAvgSub">50L Depo Hesapla</div>
-            </div>
-            <div class="quick-stat-box" id="statNearestBox">
-                <div class="quick-stat-label">📍 En Yakın</div>
-                <div class="quick-stat-val" id="statNearestVal">-</div>
-                <div class="quick-stat-sub" id="statNearestStation">-</div>
+                <div class="quick-stat-sub" id="statAvgSub">Maliyet Hesapla</div>
             </div>
         </div>
 
-        <!-- İLÇE SEÇİM DROPDOWN -->
+        <!-- İLÇE & ARAMA -->
         <select id="districtSelect" class="district-select" onchange="onDistrictChange()">
-            <option value="NEARBY" selected>🎯 YAKINIMDAKİ İSTASYONLAR (15 km)</option>
-            <option value="MERKEZ">🏙️ MERKEZ</option>
-            <option value="TÜMÜ">📍 TÜM AFYONKARAHİSAR (18 İlçe)</option>
-            <option value="BAŞMAKÇI">🏡 BAŞMAKÇI</option>
-            <option value="BAYAT">🏡 BAYAT</option>
-            <option value="BOLVADİN">🏡 BOLVADİN</option>
-            <option value="ÇAY">🏡 ÇAY</option>
-            <option value="ÇOBANLAR">🏡 ÇOBANLAR</option>
-            <option value="DAZKIRI">🏡 DAZKIRI</option>
-            <option value="DİNAR">🏡 DİNAR</option>
-            <option value="EMİRDAĞ">🏡 EMİRDAĞ</option>
-            <option value="EVCİLER">🏡 EVCİLER</option>
-            <option value="HOCALAR">🏡 HOCALAR</option>
-            <option value="İHSANİYE">🏡 İHSANİYE</option>
-            <option value="İSCEHİSAR">🏡 İSCEHİSAR</option>
-            <option value="KIZILÖREN">🏡 KIZILÖREN</option>
-            <option value="SANDIKLI">🏡 SANDIKLI</option>
-            <option value="SİNANPAŞA">🏡 SİNANPAŞA</option>
-            <option value="SULTANDAĞI">🏡 SULTANDAĞI</option>
-            <option value="ŞUHUT">🏡 ŞUHUT</option>
+            <option value="NEARBY" selected>🎯 Yakınımdakiler (15 km)</option>
+            <option value="MERKEZ">🏙️ Merkez</option>
+            <option value="TÜMÜ">📍 Tüm Afyonkarahisar</option>
+            <option value="BAŞMAKÇI">Başmakçı</option>
+            <option value="BAYAT">Bayat</option>
+            <option value="BOLVADİN">Bolvadin</option>
+            <option value="ÇAY">Çay</option>
+            <option value="ÇOBANLAR">Çobanlar</option>
+            <option value="DAZKIRI">Dazkırı</option>
+            <option value="DİNAR">Dinar</option>
+            <option value="EMİRDAĞ">Emirdağ</option>
+            <option value="EVCİLER">Evciler</option>
+            <option value="HOCALAR">Hocalar</option>
+            <option value="İHSANİYE">İhsaniye</option>
+            <option value="İSCEHİSAR">İscehisar</option>
+            <option value="KIZILÖREN">Kızılören</option>
+            <option value="SANDIKLI">Sandıklı</option>
+            <option value="SİNANPAŞA">Sinanpaşa</option>
+            <option value="SULTANDAĞI">Sultandağı</option>
+            <option value="ŞUHUT">Şuhut</option>
         </select>
 
         <div class="search-wrapper">
-            <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon adı, marka, adres veya şarj tipi ara..." oninput="onSearchInputChanged()">
-            <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()" title="Aramayı Temizle">×</button>
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon, marka veya şarj tipi ara..." oninput="onSearchInputChanged()">
+            <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">×</button>
         </div>
 
-        <!-- MARKA HIZLI FİLTRE ÇİPLERİ -->
+        <!-- MARKA FİLTRESİ -->
         <div class="brand-strip" id="brandStrip"></div>
 
-        <!-- SIRALAMA VE FAVORİ FİLTRELERİ -->
+        <!-- FİLTRE VE PUAN / DEĞERLENDİRME SIRALAMALARI -->
         <div class="filter-bar" id="filterBar">
-            <button class="filter-btn active" onclick="setSort('distance', this)">📍 En Yakın</button>
-            <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">⭐ Favoriler</button>
-            <button class="filter-btn" id="moreLimitBtn" onclick="toggleShowAllMarkers()">🗺️ Tümünü Göster</button>
-            <button class="filter-btn" onclick="setSort('benzin', this)" id="sortGas1">⛽ En Ucuz Benzin</button>
-            <button class="filter-btn" onclick="setSort('motorin', this)" id="sortGas2">🚜 En Ucuz Motorin</button>
-            <button class="filter-btn" onclick="setSort('lpg', this)" id="sortGas3">🔥 En Ucuz LPG</button>
+            <button class="filter-btn active" onclick="setSort('distance', this)">📍 Yakın</button>
+            <button class="filter-btn" id="ratedFilterBtn" onclick="toggleRatedOnlyFilter()">⭐ Puanlananlar</button>
+            <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">💛 Favoriler</button>
+            <button class="filter-btn" onclick="setSort('rating', this)" id="sortRatingBtn">🏆 En Yüksek Puan</button>
+            <button class="filter-btn" onclick="setSort('reviews', this)" id="sortReviewsBtn">💬 En Çok Yorum</button>
+            <button class="filter-btn" onclick="setSort('benzin', this)" id="sortGas1">⛽ Benzin</button>
+            <button class="filter-btn" onclick="setSort('motorin', this)" id="sortGas2">🚜 Motorin</button>
+            <button class="filter-btn" onclick="setSort('lpg', this)" id="sortGas3">🔥 LPG</button>
         </div>
-        
-        <div class="distance-info-note">ℹ️ Haritadaki fiyat rozetlerine veya istasyon kartlarına dokunarak konuma odaklanabilirsiniz.</div>
 
         <div class="action-bar">
-            <button class="btn" onclick="initApp()">📍 Konumuma Göre Sırala</button>
-            <button class="btn-calc" onclick="openFuelCalcModal()">🧮 Yakıt Hesapla</button>
+            <button class="btn" onclick="initApp()">📍 Konumumu Güncelle</button>
+            <button class="btn-secondary" id="moreLimitBtn" onclick="toggleShowAllMarkers()">🗺️ Tümü</button>
         </div>
 
-        <div id="status" class="status">GPS konumunuz bekleniyor...</div>
+        <div id="status" class="status">Konumunuz kontrol ediliyor...</div>
         <div id="list"></div>
 
-        <!-- PAYLAŞ & GOOGLE PLAY DEĞERLENDİR BUTONLARI -->
-        <div class="footer-actions-grid">
-            <button class="footer-pill-btn" onclick="shareApp()">📤 Uygulamayı Paylaş</button>
-            <button class="footer-pill-btn" onclick="rateOnPlayStore()">⭐ Play'de Değerlendir</button>
-        </div>
-
-        <div class="footer-link-container">
-            <button onclick="openSuggestionModal()" style="color: #10b981; font-weight: bold;">💬 Görüş, Öneri & Şikayet Bildir</button>
-            <button onclick="openModal()">⚠ Yasal Uyarı, Gizlilik & Veri Silme</button>
+        <div class="footer-links">
+            <button onclick="rateOnPlayStore()">⭐ Play'de Puanla</button>
+            <button onclick="openSuggestionModal()">💬 Görüş & Öneri</button>
+            <button onclick="openModal()">Yasal & Veri Silme</button>
         </div>
     </div>
 
-    <button type="button" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Yukarı Çık">↑</button>
+    <button type="button" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
 
-    <!-- YAKIT MALİYET & DEPO HESAPLAYICI MODALI -->
+    <!-- MALİYET HESAPLAYICI MODALI -->
     <div id="fuelCalcModal" class="modal-overlay" onclick="if(event.target.id==='fuelCalcModal') closeFuelCalcModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>🧮 Akıllı Yakıt & Yol Maliyet Hesaplayıcı</h3>
+                <h3>🧮 Maliyet Hesaplayıcı</h3>
                 <button class="close-btn" onclick="closeFuelCalcModal()">×</button>
             </div>
             <div class="modal-body">
                 <div style="margin-bottom: 10px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Yakıt / Enerji Türü (Birim Fiyat):</label>
+                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Tür:</label>
                     <select id="calcFuelType" class="search-box" style="margin-bottom:0;" onchange="onCalcFuelTypeChange()">
-                        <option value="benzin">⛽ Benzin (En Ucuz İstasyon)</option>
-                        <option value="motorin">🚜 Motorin (En Ucuz İstasyon)</option>
-                        <option value="lpg">🔥 LPG (En Ucuz İstasyon)</option>
-                        <option value="ev">⚡ Elektrik Şarj (TL/kWh)</option>
+                        <option value="benzin">⛽ Benzin</option>
+                        <option value="motorin">🚜 Motorin</option>
+                        <option value="lpg">🔥 LPG</option>
+                        <option value="ev">⚡ Elektrik Şarj (₺/kWh)</option>
                     </select>
                 </div>
-
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom: 10px;">
                     <div>
                         <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Birim Fiyat (₺):</label>
                         <input type="number" step="0.01" id="calcUnitPrice" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Alınacak Litre / kWh:</label>
+                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Litre / kWh:</label>
                         <input type="number" step="1" id="calcLiters" value="40" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                 </div>
-
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom: 6px;">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Mesafe (km - Opsiyonel):</label>
+                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Mesafe (km):</label>
                         <input type="number" step="1" id="calcDistanceKm" value="100" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Ort. Tüketim (100 km):</label>
+                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Tüketim (/100 km):</label>
                         <input type="number" step="0.1" id="calcConsumption" value="6.5" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                 </div>
-
                 <div class="calc-result-box">
-                    <div class="calc-result-sub" id="calcRefStationNote">Afyon en ucuz fiyat baz alındı</div>
+                    <div class="calc-result-sub" id="calcRefStationNote"></div>
                     <div class="calc-result-big" id="calcTotalTankCost">0.00 ₺</div>
-                    <div class="calc-result-sub" id="calcTripCostNote">100 km yol maliyeti: 0.00 ₺</div>
+                    <div class="calc-result-sub" id="calcTripCostNote"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- GÖRÜŞ VE ÖNERİ MODALI -->
-    <div id="suggestionModal" class="modal-overlay" onclick="handleSuggestionOutsideClick(event)">
+    <!-- GÖRÜŞ & ÖNERİ MODALI -->
+    <div id="suggestionModal" class="modal-overlay" onclick="if(event.target.id==='suggestionModal') closeSuggestionModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>💬 Görüş ve Önerileriniz</h3>
+                <h3>💬 Görüş ve Öneriler</h3>
                 <button class="close-btn" onclick="closeSuggestionModal()">×</button>
             </div>
             <div class="modal-body">
-                <p style="margin-top:0; color:var(--muted); font-size:12px;">Uygulamamızı geliştirmemiz için fikirlerinizi bizimle paylaşın:</p>
-                
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 10px;">
                     <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Adınız (Opsiyonel):</label>
                     <input type="text" id="suggestionName" class="search-box" style="margin-bottom:0;" placeholder="Adınız Soyadınız">
                 </div>
-
-                <div style="margin-bottom: 12px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Görüş veya Öneriniz:</label>
-                    <textarea id="suggestionMessage" class="search-box" rows="4" placeholder="Fikirlerinizi buraya yazın..." style="resize:none; margin-bottom:0;"></textarea>
+                <div style="margin-bottom: 10px;">
+                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Mesajınız:</label>
+                    <textarea id="suggestionMessage" class="search-box" rows="3" placeholder="Önerinizi yazın..." style="resize:none; margin-bottom:0;"></textarea>
                 </div>
-
-                <button class="btn" id="submitSuggestionBtn" style="width:100%; margin-top:5px; background:#10b981;" onclick="submitSuggestion()">Öneriyi Gönder</button>
+                <button class="btn" id="submitSuggestionBtn" style="width:100%; background:#10b981;" onclick="submitSuggestion()">Gönder</button>
             </div>
         </div>
     </div>
 
-    <!-- GİZLİ ADMIN GİRİŞ MODALI -->
-    <div id="adminLoginModal" class="modal-overlay" onclick="handleAdminLoginOutsideClick(event)">
-        <div class="modal-box" style="max-width: 350px;">
+    <!-- ADMIN GİRİŞ MODALI -->
+    <div id="adminLoginModal" class="modal-overlay" onclick="if(event.target.id==='adminLoginModal') closeAdminLoginModal()">
+        <div class="modal-box" style="max-width: 340px;">
             <div class="modal-header">
                 <h3>🔐 Yönetici Girişi</h3>
                 <button class="close-btn" onclick="closeAdminLoginModal()">×</button>
             </div>
             <div class="modal-body">
-                <p style="font-size: 12px; color: var(--muted); margin-top:0;">Yönetim paneline erişmek için şifrenizi girin:</p>
-                <input type="password" id="adminPasswordInput" class="search-box" placeholder="Yönetici Şifresi" style="margin-bottom: 12px;">
+                <input type="password" id="adminPasswordInput" class="search-box" placeholder="Şifre" style="margin-bottom: 10px;">
                 <button class="btn" style="width:100%;" onclick="verifyAdminPassword()">Giriş Yap</button>
             </div>
         </div>
     </div>
 
-    <!-- ADMIN ONAY PANELİ MODALI -->
+    <!-- ADMIN PANELİ MODALI -->
     <div id="adminPanelModal" class="modal-overlay">
-        <div class="modal-box" style="max-width: 550px;">
+        <div class="modal-box" style="max-width: 540px;">
             <div class="modal-header">
                 <h3>🛡️ Yönetim Paneli</h3>
                 <button class="close-btn" onclick="closeAdminPanel()">×</button>
             </div>
             <div class="admin-tabs">
                 <button type="button" class="admin-tab-btn active" id="adminTabReports" onclick="switchAdminTab('reports')">📋 Fiyat Raporları</button>
-                <button type="button" class="admin-tab-btn" id="adminTabSuggestions" onclick="switchAdminTab('suggestions')">💬 Görüş & Öneriler</button>
+                <button type="button" class="admin-tab-btn" id="adminTabSuggestions" onclick="switchAdminTab('suggestions')">💬 Öneriler</button>
             </div>
-            <div class="modal-body" id="adminReportsContainer">
-                <div style="text-align:center; padding:20px; color:var(--muted);">Bekleyen raporlar yükleniyor...</div>
-            </div>
+            <div class="modal-body" id="adminReportsContainer"></div>
         </div>
     </div>
 
-    <!-- TÜM HABERLER LİSTE MODALI -->
-    <div id="newsListModal" class="modal-overlay" onclick="handleNewsOutsideClick(event)">
+    <!-- HABERLER MODALI -->
+    <div id="newsListModal" class="modal-overlay" onclick="if(event.target.id==='newsListModal') closeNewsModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>📰 Akaryakıt & Petrol Haberleri</h3>
+                <h3>📰 Haberler & Duyurular</h3>
                 <button class="close-btn" onclick="closeNewsModal()">×</button>
             </div>
-            <div class="modal-body" id="allNewsContainer">
-                <div style="text-align:center; padding:10px; color:var(--muted);">Haberler yükleniyor...</div>
-            </div>
+            <div class="modal-body" id="allNewsContainer"></div>
         </div>
     </div>
 
     <!-- HABER DETAY MODALI -->
-    <div id="newsDetailModal" class="modal-overlay" onclick="handleNewsDetailOutsideClick(event)">
+    <div id="newsDetailModal" class="modal-overlay" onclick="if(event.target.id==='newsDetailModal') closeNewsDetailModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="detailModalTitle" style="font-size: 15px; margin-right: 10px;">Haber Detayı</h3>
+                <h3 id="detailModalTitle">Detay</h3>
                 <button class="close-btn" onclick="closeNewsDetailModal()">×</button>
             </div>
             <div class="modal-body">
-                <div id="detailModalDate" style="font-size: 11px; color: var(--muted); margin-bottom: 10px; font-weight: bold;"></div>
-                <div id="detailModalContent" style="font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 16px;"></div>
-                
-                <a id="detailModalLink" href="#" target="_blank" class="route-btn" style="text-align:center; text-decoration:none; display:block; background:#2563eb; margin-bottom: 8px;">🌐 Orijinal Kaynaktan Tamamını Oku</a>
-                <button class="report-btn" onclick="backToNewsList()" style="width:100%;">⬅ Haber Listesine Dön</button>
+                <div id="detailModalDate" style="font-size: 11px; color: var(--muted); margin-bottom: 8px;"></div>
+                <div id="detailModalContent" style="margin-bottom: 14px;"></div>
+                <a id="detailModalLink" href="#" target="_blank" class="route-btn" style="background:#2563eb; margin-bottom:8px;">🌐 Kaynağa Git</a>
+                <button class="card-btn" style="width:100%;" onclick="backToNewsList()">⬅ Listeye Dön</button>
             </div>
         </div>
     </div>
 
-    <!-- YASAL UYARI & VERİ SİLME MODALI -->
-    <div id="legalModal" class="modal-overlay" onclick="handleOutsideClick(event)">
+    <!-- YASAL & VERİ SİLME MODALI -->
+    <div id="legalModal" class="modal-overlay" onclick="if(event.target.id==='legalModal') closeModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>Yasal Bildirim, Gizlilik & Veri Yönetimi</h3>
+                <h3>Yasal Bildirim & Veri Silme</h3>
                 <button class="close-btn" onclick="closeModal()">×</button>
             </div>
             <div class="modal-body">
-                <h4>1. Yer Sağlayıcı Sorumluluğu (5651 Sayılı Kanun)</h4>
-                <p>Bu uygulama 5651 sayılı Kanun uyarınca <strong>"Yer Sağlayıcı"</strong> konumundadır. Uygulama içerisindeki akaryakıt ve şarj fiyatları üçüncü şahıslar veya kullanıcılar tarafından sağlanmakta olup, içeriklerin doğruluğu anlık olarak değişiklik gösterebilir.</p>
-                
-                <h4>2. Fiyat ve Bilgi Bildirimleri</h4>
-                <p>Kullanıcılar tarafından sisteme yüklenen fiyat, fotoğraf ve açıklamalar tamamen bildiren kişinin sorumluluğundadır. Yönetim onayından geçmeyen bilgiler listelerde bağlayıcı nitelik taşımaz.</p>
-
-                <h4>3. Sorumluluk Reddi</h4>
-                <p>Uygulamada sunulan fiyatlar, mesafeler ve güzergah bilgileri bilgilendirme amaçlıdır. Fiyat değişikliklerinden ve güncel olmayan verilerden dolayı doğabilecek maddi/manevi zararlardan uygulama geliştiricileri sorumlu tutulamaz.</p>
-
-                <h4>4. Gizlilik, Kişisel Veriler & Kayıt Silme</h4>
-                <p>Konum verileriniz yalnızca size en yakın istasyonları listeleyebilmek amacıyla anlık olarak işlenir ve sunucuda kalıcı olarak saklanmaz. Puanlama ve bildirim tercihleri için anonim cihaz kimliği kullanılır.</p>
-
+                <p>Bu uygulama 5651 sayılı Kanun kapsamında yer sağlayıcı niteliğindedir. Fiyatlar ve değerlendirmeler bilgilendirme amaçlıdır; istasyon noktasına göre değişiklik gösterebilir.</p>
+                <p>Konum verileriniz sunucuda kalıcı tutulmaz. Puanlama ve bildirim tercihleri için anonim cihaz kimliği kullanılır.</p>
                 <div class="danger-delete-box">
-                    <div style="font-weight: 800; font-size: 12.5px; color: var(--danger);">🗑️ Cihaz ve Bulut Kayıtlarımı Sil</div>
-                    <div style="font-size: 11.5px; color: var(--muted); margin-top: 3px;">
-                        Bu cihaza ait favorileri, anonim puanlama kayıtlarını ve bildirim token'ını kalıcı olarak silebilirsiniz.
-                    </div>
-                    <button type="button" class="btn-danger-outline" id="deleteUserDataBtn" onclick="deleteAllUserRecords()">Tüm Verilerimi & Kaydımı Sil</button>
+                    <div style="font-weight:800; font-size:12px; color:var(--danger);">🗑️ Kayıtlarımı Sil</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">Favori, puan ve bildirim kayıtlarınızı siler.</div>
+                    <button type="button" class="btn-danger-outline" id="deleteUserDataBtn" onclick="deleteAllUserRecords()">Tüm Verilerimi Sil</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- FİYAT BİLDİR MODAL (AKARYAKIT & ŞARJ ORTAK) -->
-    <div id="reportModal" class="modal-overlay" onclick="handleReportOutsideClick(event)">
+    <!-- FİYAT BİLDİR MODALI -->
+    <div id="reportModal" class="modal-overlay" onclick="if(event.target.id==='reportModal') closeReportModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="reportModalTitle">📝 Fiyat veya Bilgi Bildir</h3>
+                <h3>📝 Fiyat Bildir</h3>
                 <button class="close-btn" onclick="closeReportModal()">×</button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="reportStationId">
-                <p style="margin-top:0; font-weight:bold; color:var(--primary);" id="reportStationName"></p>
-                
+                <p style="margin:0 0 10px 0; font-weight:800; color:var(--primary);" id="reportStationName"></p>
+
                 <div id="gasPriceFields">
-                    <div style="margin-bottom: 12px;">
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Benzin Fiyatı (TL):</label>
-                        <input type="number" step="0.01" id="reportBenzin" class="search-box" style="margin-bottom:0;" placeholder="Örn: 42.50">
+                    <div style="margin-bottom: 10px;">
+                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">Benzin (₺):</label>
+                        <input type="number" step="0.01" id="reportBenzin" class="search-box" style="margin-bottom:0;">
                     </div>
-                    <div style="margin-bottom: 12px;">
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Motorin Fiyatı (TL):</label>
-                        <input type="number" step="0.01" id="reportMotorin" class="search-box" style="margin-bottom:0;" placeholder="Örn: 43.10">
+                    <div style="margin-bottom: 10px;">
+                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">Motorin (₺):</label>
+                        <input type="number" step="0.01" id="reportMotorin" class="search-box" style="margin-bottom:0;">
                     </div>
-                    <div style="margin-bottom: 12px;">
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">LPG Fiyatı (TL):</label>
-                        <input type="number" step="0.01" id="reportLpg" class="search-box" style="margin-bottom:0;" placeholder="Örn: 22.40">
+                    <div style="margin-bottom: 10px;">
+                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">LPG (₺):</label>
+                        <input type="number" step="0.01" id="reportLpg" class="search-box" style="margin-bottom:0;">
                     </div>
                 </div>
 
                 <div id="evPriceFields" style="display: none;">
-                    <div style="margin-bottom: 12px;">
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">⚡ Birim Ücret (TL / kWh):</label>
-                        <input type="number" step="0.01" id="reportEvPrice" class="search-box" style="margin-bottom:0;" placeholder="Örn: 13.78">
+                    <div style="margin-bottom: 10px;">
+                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">⚡ Birim Ücret (₺/kWh):</label>
+                        <input type="number" step="0.01" id="reportEvPrice" class="search-box" style="margin-bottom:0;">
                     </div>
                 </div>
 
-                <div style="margin-bottom: 12px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">📷 Tabelanın / Ünitenin Fotoğrafı (Otomatik Sıkıştırılır):</label>
-                    <input type="file" id="reportPhoto" accept="image/jpeg, image/png, image/webp" capture="environment" class="search-box" style="margin-bottom:0; padding:8px;">
+                <div style="margin-bottom: 10px;">
+                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">📷 Fotoğraf (Opsiyonel):</label>
+                    <input type="file" id="reportPhoto" accept="image/jpeg, image/png, image/webp" capture="environment" class="search-box" style="margin-bottom:0; padding:7px;">
                 </div>
 
-                <div style="margin-bottom: 12px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Not / Açıklama (Opsiyonel):</label>
-                    <input type="text" id="reportNote" class="search-box" style="margin-bottom:0;" placeholder="Örn: Fiyat güncellendi veya cihaz arızalı...">
+                <div style="margin-bottom: 8px;">
+                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">Not (Opsiyonel):</label>
+                    <input type="text" id="reportNote" class="search-box" style="margin-bottom:0;" placeholder="Kısa açıklama...">
                 </div>
 
                 <div class="legal-consent-box">
-                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="legalConsent" style="margin-top: 2px;">
-                        <span>
-                            Görsel/bilgi yükleyerek tüm sorumluluğun tarafıma ait olduğunu ve <a href="javascript:void(0)" onclick="openModal()" style="color:var(--primary); text-decoration:underline;">Yasal Koşullar</a>'ı kabul ediyorum.
-                        </span>
+                    <label style="display:flex; align-items:flex-start; gap:7px; cursor:pointer;">
+                        <input type="checkbox" id="legalConsent" style="margin-top:2px;">
+                        <span>Bildirimin sorumluluğunun bana ait olduğunu kabul ediyorum.</span>
                     </label>
                 </div>
 
-                <button class="btn" id="submitReportBtn" style="width:100%; margin-top:5px;" onclick="submitReport()">Gönder</button>
+                <button class="btn" id="submitReportBtn" style="width:100%;" onclick="submitReport()">Gönder</button>
             </div>
         </div>
     </div>
 
-    <!-- İSTASYON PUANLAMA MODALI -->
-    <div id="ratingModal" class="modal-overlay" onclick="handleRatingOutsideClick(event)">
+    <!-- PUANLAMA MODALI -->
+    <div id="ratingModal" class="modal-overlay" onclick="if(event.target.id==='ratingModal') closeRatingModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="ratingModalTitle">⭐ İstasyonu Puanla</h3>
+                <h3>⭐ İstasyonu Puanla</h3>
                 <button class="close-btn" onclick="closeRatingModal()">×</button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="ratingStationId">
-                <p style="margin-top:0; font-weight:bold; color:var(--text); text-align:center;" id="ratingStationName"></p>
-                
+                <p style="margin:0; font-weight:800; text-align:center;" id="ratingStationName"></p>
+
                 <div class="star-rating-container" id="starContainer">
                     <span class="star" data-value="1">&#9733;</span>
                     <span class="star" data-value="2">&#9733;</span>
@@ -922,54 +731,50 @@
                     <span class="star" data-value="4">&#9733;</span>
                     <span class="star" data-value="5">&#9733;</span>
                 </div>
-                <div style="text-align:center; font-size:13px; font-weight:bold; color:#f59e0b; margin-bottom:12px;" id="starText">Çok İyi (5 / 5)</div>
+                <div style="text-align:center; font-size:12.5px; font-weight:800; color:#f59e0b; margin-bottom:10px;" id="starText">Çok İyi (5 / 5)</div>
 
                 <div class="rating-slider-group">
-                    <label><span>🧼 Tuvalet & Temizlik</span> <span id="cleanlinessValLabel">5/5</span></label>
+                    <label><span>🧼 Temizlik</span> <span id="cleanlinessValLabel">5/5</span></label>
                     <input type="range" id="cleanlinessInput" min="1" max="5" value="5" oninput="updateRatingFromSliders()">
                 </div>
 
                 <div class="rating-slider-group">
-                    <label><span>👨‍🔧 Personel & Hizmet</span> <span id="serviceValLabel">5/5</span></label>
+                    <label><span>👨‍🔧 Hizmet</span> <span id="serviceValLabel">5/5</span></label>
                     <input type="range" id="serviceInput" min="1" max="5" value="5" oninput="updateRatingFromSliders()">
                 </div>
 
-                <div style="margin-bottom: 12px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Yorumunuz (Opsiyonel):</label>
-                    <textarea id="ratingComment" class="search-box" rows="2" placeholder="İstasyon deneyiminizi yazın..." style="resize:none;"></textarea>
+                <div style="margin-bottom: 10px;">
+                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:3px;">Yorum (Opsiyonel):</label>
+                    <textarea id="ratingComment" class="search-box" rows="2" placeholder="Deneyiminizi yazın..." style="resize:none; margin-bottom:0;"></textarea>
                 </div>
 
-                <button class="btn" id="submitRatingBtn" style="width:100%; margin-top:5px;" onclick="submitRating()">Puanı Gönder</button>
+                <button class="btn" id="submitRatingBtn" style="width:100%;" onclick="submitRating()">Puanı Gönder</button>
             </div>
         </div>
     </div>
 
-    <!-- YORUMLARI İNCELEME MODALI -->
-    <div id="commentsModal" class="modal-overlay" onclick="handleCommentsOutsideClick(event)">
+    <!-- YORUMLAR MODALI -->
+    <div id="commentsModal" class="modal-overlay" onclick="if(event.target.id==='commentsModal') closeCommentsModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>⭐ İstasyon Değerlendirmeleri</h3>
+                <h3>💬 Değerlendirmeler</h3>
                 <button class="close-btn" onclick="closeCommentsModal()">×</button>
             </div>
             <div class="modal-body">
-                <p style="margin-top:0; font-weight:bold; color:var(--text); text-align:center;" id="commentsStationName"></p>
-                <div id="commentsContainer">
-                    <div style="text-align:center; padding:15px; color:var(--muted);">Değerlendirmeler yükleniyor...</div>
-                </div>
+                <p style="margin:0 0 10px 0; font-weight:800; text-align:center;" id="commentsStationName"></p>
+                <div id="commentsContainer"></div>
             </div>
         </div>
     </div>
-    <!-- Leaflet JS -->
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
-    <!-- Firebase SDK'ları -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
 
     <script>
         const PLAY_STORE_PACKAGE = 'io.github.solomonkavk64_max.afyonakaryakit03';
         const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${PLAY_STORE_PACKAGE}`;
-        const CACHE_KEY_DATA = 'afyon_stations_cache_v2';
+        const CACHE_KEY_DATA = 'afyon_stations_cache_v3';
         const MAX_MAP_PINS_DEFAULT = 35;
 
         const SUPABASE_URL = 'https://dzapuhihjzdmzvwzcxht.supabase.co';
@@ -977,21 +782,19 @@
         const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const firebaseConfig = {
-          apiKey: "AIzaSyAql3eWJREPdKPK5BLhqd9CeYgr15Uvbi4",
-          authDomain: "afyon-akaryakit.firebaseapp.com",
-          projectId: "afyon-akaryakit",
-          storageBucket: "afyon-akaryakit.firebasestorage.app",
-          messagingSenderId: "19128335580",
-          appId: "1:19128335580:web:26da6ae3a97e10b11e4819",
-          measurementId: "G-3V2PHB2JL2"
+            apiKey: "AIzaSyAql3eWJREPdKPK5BLhqd9CeYgr15Uvbi4",
+            authDomain: "afyon-akaryakit.firebaseapp.com",
+            projectId: "afyon-akaryakit",
+            storageBucket: "afyon-akaryakit.firebasestorage.app",
+            messagingSenderId: "19128335580",
+            appId: "1:19128335580:web:26da6ae3a97e10b11e4819",
+            measurementId: "G-3V2PHB2JL2"
         };
         firebase.initializeApp(firebaseConfig);
         const messaging = firebase.messaging();
 
-        // --- KOYU TEMA ---
         function initTheme() {
-            const saved = localStorage.getItem('afyon_dark_mode');
-            if (saved === '1') {
+            if (localStorage.getItem('afyon_dark_mode') === '1') {
                 document.body.classList.add('dark-mode');
                 const btn = document.getElementById('darkModeBtn');
                 if (btn) btn.textContent = '☀️';
@@ -1005,106 +808,62 @@
             if (btn) btn.textContent = isDark ? '☀️' : '🌙';
         }
 
-        // --- HARİTA BOYUTU & KONUMA DÖN ---
         function toggleMapSize() {
             const mapEl = document.getElementById('map');
             const btn = document.getElementById('mapExpandBtn');
             const isExp = mapEl.classList.toggle('expanded');
-            btn.textContent = isExp ? '🔼 Haritayı Küçült' : '↕️ Haritayı Büyüt';
-            setTimeout(() => { if (map) map.invalidateSize(); }, 260);
+            btn.textContent = isExp ? '🔼 Küçült' : '↕️ Büyüt';
+            setTimeout(() => { if (map) map.invalidateSize(); }, 250);
         }
 
         function centerMapOnUser() {
-            if (!map) return;
-            map.setView([userLat, userLng], 13, { animate: true });
+            if (map) map.setView([userLat, userLng], 13, { animate: true });
         }
 
-        // --- PAYLAŞ & DOĞRUDAN GOOGLE PLAY DEĞERLENDİR ---
         async function shareApp() {
             const shareData = {
                 title: 'Afyon Akaryakıt & Şarj Takip',
-                text: 'Afyonkarahisar ilçelerindeki en ucuz akaryakıt fiyatları ve elektrikli araç şarj istasyonları tek uygulamada!',
+                text: 'Afyonkarahisar akaryakıt fiyatları ve şarj istasyonları',
                 url: PLAY_STORE_URL
             };
             try {
-                if (navigator.share) {
-                    await navigator.share(shareData);
-                    return;
-                }
-            } catch (e) {
-                if (e && e.name === 'AbortError') return;
-            }
-
+                if (navigator.share) { await navigator.share(shareData); return; }
+            } catch (e) { if (e && e.name === 'AbortError') return; }
             try {
                 await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-                alert('📋 Uygulama paylaşım bağlantısı panoya kopyalandı!');
-            } catch (e) {
-                prompt('Paylaşmak için bağlantıyı kopyalayın:', PLAY_STORE_URL);
-            }
+                alert('Bağlantı kopyalandı.');
+            } catch (e) { prompt('Bağlantı:', PLAY_STORE_URL); }
         }
 
         function rateOnPlayStore() {
-            const isAndroid = /Android/i.test(navigator.userAgent || '');
-            if (isAndroid) {
-                window.location.href = PLAY_STORE_URL;
-            } else {
-                window.open(PLAY_STORE_URL, '_blank', 'noopener,noreferrer');
-            }
+            if (/Android/i.test(navigator.userAgent || '')) window.location.href = PLAY_STORE_URL;
+            else window.open(PLAY_STORE_URL, '_blank', 'noopener,noreferrer');
         }
 
-        // --- İSTASYON FİYATLARINI KOPYALA / PAYLAŞ ---
-        async function shareStationPrices(brandName, address, pricesSummary) {
-            const text = `⛽ ${brandName}\n📍 ${address}\n${pricesSummary}\n\n📲 Afyon Akaryakıt & Şarj: ${PLAY_STORE_URL}`;
-            try {
-                if (navigator.share) {
-                    await navigator.share({ title: brandName, text });
-                    return;
-                }
-            } catch (e) {
-                if (e && e.name === 'AbortError') return;
-            }
-            try {
-                await navigator.clipboard.writeText(text);
-                alert('📋 İstasyon fiyatları panoya kopyalandı!');
-            } catch (e) {
-                prompt('Kopyalamak için seçin:', text);
-            }
-        }
-
-        // --- KULLANICI VERİLERİNİ SİLME ---
         async function deleteAllUserRecords() {
-            if (!confirm('Bu cihaza ait favorileriniz, anonim puanlarınız ve bildirim kaydınız kalıcı olarak silinecek. Onaylıyor musunuz?')) {
-                return;
-            }
+            if (!confirm('Favori, puan ve bildirim kayıtlarınız silinsin mi?')) return;
             const btn = document.getElementById('deleteUserDataBtn');
             const currentDevId = getDeviceId();
             const savedToken = localStorage.getItem('afyon_fcm_token');
-
             try {
                 btn.disabled = true;
-                btn.textContent = 'Kayıtlar siliniyor...';
-
                 await _supabase.from('station_ratings').delete().eq('user_device_id', currentDevId);
-                if (savedToken) {
-                    await _supabase.from('fcm_tokens').delete().eq('token', savedToken);
-                }
-
+                if (savedToken) await _supabase.from('fcm_tokens').delete().eq('token', savedToken);
                 localStorage.removeItem('afyon_fav_stations');
                 localStorage.removeItem('afyon_fcm_token');
                 localStorage.removeItem('app_device_id');
                 localStorage.removeItem(CACHE_KEY_DATA);
                 setCookie('app_device_id', '', -1);
-
                 userRatingsMap = {};
                 onlyFavorites = false;
-                alert('✅ Cihaz ve bulut kayıtlarınız başarıyla silindi.');
+                onlyRated = false;
+                alert('Kayıtlarınız silindi.');
                 closeModal();
                 loadData();
             } catch (e) {
-                alert('Silme işlemi sırasında bir hata oluştu: ' + e.message);
+                alert('Silme hatası: ' + e.message);
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'Tüm Verilerimi & Kaydımı Sil';
             }
         }
 
@@ -1120,20 +879,13 @@
                         });
                         if (token) {
                             localStorage.setItem('afyon_fcm_token', token);
-                            await saveTokenToSupabase(token);
+                            await _supabase.from('fcm_tokens').upsert([{ token }], { onConflict: 'token' });
                         }
                     }
                 }
-            } catch (error) { console.error("Bildirim izni hatası:", error); }
+            } catch (e) {}
         }
 
-        async function saveTokenToSupabase(token) {
-            try {
-                await _supabase.from('fcm_tokens').upsert([{ token: token }], { onConflict: 'token' });
-            } catch (e) { console.error("Supabase İstisna Hatası:", e.message); }
-        }
-
-        // 🚀 OPTİMİZE EDİLMİŞ LEAFLET HARİTA BAŞLATMA
         let map = L.map('map', {
             preferCanvas: true,
             zoomAnimation: true,
@@ -1154,16 +906,16 @@
         let rawStations = [];
         let rawEvStations = [];
         let stationRatingsMap = {};
-        let userRatingsMap = {}; 
+        let userRatingsMap = {};
         let fetchedNewsList = [];
         let userLat = 38.7569;
         let userLng = 30.5387;
         let hasRealUserLocation = false;
-        
+
         let currentAppMode = 'gas';
         let currentSort = 'distance';
         let selectedBrandFilter = 'TÜMÜ';
-        let evSocketFilter = 'ALL';
+        let onlyRated = false;
         let onlyFavorites = false;
         let showAllLimit = false;
         let currentSelectedRating = 5;
@@ -1173,21 +925,14 @@
             const val = document.getElementById('searchInput').value;
             const clearBtn = document.getElementById('searchClearBtn');
             if (clearBtn) clearBtn.style.display = val.length > 0 ? 'flex' : 'none';
-            debouncedFilterAndRender();
+            clearTimeout(filterDebounceTimer);
+            filterDebounceTimer = setTimeout(() => filterAndRender(false), 180);
         }
 
         function clearSearchInput() {
-            const input = document.getElementById('searchInput');
-            input.value = '';
+            document.getElementById('searchInput').value = '';
             document.getElementById('searchClearBtn').style.display = 'none';
             filterAndRender(false);
-        }
-
-        function debouncedFilterAndRender() {
-            clearTimeout(filterDebounceTimer);
-            filterDebounceTimer = setTimeout(() => {
-                filterAndRender();
-            }, 200);
         }
 
         function onDistrictChange() {
@@ -1205,93 +950,73 @@
         function updateMoreLimitBtn() {
             const btn = document.getElementById('moreLimitBtn');
             if (!btn) return;
-            if (showAllLimit) {
-                btn.classList.add('active');
-                btn.textContent = '🎯 Yakın 35\'i Göster';
-            } else {
-                btn.classList.remove('active');
-                btn.textContent = '🗺️ Tümünü Göster';
-            }
+            btn.textContent = showAllLimit ? '🎯 İlk 35' : '🗺️ Tümü';
         }
 
-        // --- YAKIT MALİYET HESAPLAYICI ---
-        function getCheapestUnitPriceForCalc(type) {
-            if (type === 'ev') {
-                const sorted = rawEvStations.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh));
-                return sorted[0] ? { price: parseFloat(sorted[0].price_kwh), name: `${sorted[0].brand || ''} ${sorted[0].name || ''}`.trim() } : { price: 13.5, name: 'Varsayılan tarife' };
-            }
-            const key = type === 'motorin' ? 'motorin_price' : type === 'lpg' ? 'lpg_price' : 'benzin_price';
-            const sorted = rawStations.filter(x => parseFloat(x[key]) > 0).sort((a, b) => parseFloat(a[key]) - parseFloat(b[key]));
-            return sorted[0] ? { price: parseFloat(sorted[0][key]), name: `${sorted[0].brand || ''} ${sorted[0].name || ''}`.trim() } : { price: 43.0, name: 'Varsayılan fiyat' };
+        function toggleRatedOnlyFilter() {
+            onlyRated = !onlyRated;
+            document.getElementById('ratedFilterBtn').classList.toggle('toggle-on', onlyRated);
+            filterAndRender(false);
         }
 
-        function openFuelCalcModal() {
-            const typeSel = document.getElementById('calcFuelType');
-            typeSel.value = currentAppMode === 'ev' ? 'ev' : (['benzin', 'motorin', 'lpg'].includes(currentSort) ? currentSort : 'benzin');
-            onCalcFuelTypeChange();
-            document.getElementById('fuelCalcModal').classList.add('open');
-        }
-
-        function closeFuelCalcModal() {
-            document.getElementById('fuelCalcModal').classList.remove('open');
-        }
-
-        function onCalcFuelTypeChange() {
-            const type = document.getElementById('calcFuelType').value;
-            const best = getCheapestUnitPriceForCalc(type);
-            document.getElementById('calcUnitPrice').value = best.price.toFixed(2);
-            document.getElementById('calcRefStationNote').textContent = `Referans: ${best.name} (${best.price.toFixed(2)} ₺)`;
-            document.getElementById('calcConsumption').value = type === 'ev' ? '17.5' : '6.5';
-            recalculateFuelCost();
-        }
-
-        function recalculateFuelCost() {
-            const unitPrice = parseFloat(document.getElementById('calcUnitPrice').value) || 0;
-            const liters = parseFloat(document.getElementById('calcLiters').value) || 0;
-            const distKm = parseFloat(document.getElementById('calcDistanceKm').value) || 0;
-            const cons100 = parseFloat(document.getElementById('calcConsumption').value) || 0;
-
-            const tankTotal = unitPrice * liters;
-            const tripTotal = (distKm / 100) * cons100 * unitPrice;
-
-            document.getElementById('calcTotalTankCost').textContent = `${tankTotal.toFixed(2)} ₺`;
-            document.getElementById('calcTripCostNote').textContent = `${distKm} km yol maliyeti: ${tripTotal.toFixed(2)} ₺`;
+        function toggleFavoriteFilter() {
+            onlyFavorites = !onlyFavorites;
+            document.getElementById('favFilterBtn').classList.toggle('toggle-on', onlyFavorites);
+            filterAndRender(false);
         }
 
         function getFavoritesSet() {
             try {
-                const raw = localStorage.getItem('afyon_fav_stations');
-                return new Set(raw ? JSON.parse(raw) : []);
-            } catch (e) {
-                return new Set();
-            }
-        }
-
-        function saveFavoritesSet(favSet) {
-            try {
-                localStorage.setItem('afyon_fav_stations', JSON.stringify(Array.from(favSet)));
-            } catch (e) {}
+                return new Set(JSON.parse(localStorage.getItem('afyon_fav_stations') || '[]'));
+            } catch (e) { return new Set(); }
         }
 
         function toggleFavoriteStation(stationKey) {
             const favs = getFavoritesSet();
             if (favs.has(stationKey)) favs.delete(stationKey);
             else favs.add(stationKey);
-            saveFavoritesSet(favs);
+            localStorage.setItem('afyon_fav_stations', JSON.stringify(Array.from(favs)));
             filterAndRender(false);
         }
 
-        function toggleFavoriteFilter() {
-            onlyFavorites = !onlyFavorites;
-            const btn = document.getElementById('favFilterBtn');
-            if (btn) {
-                if (onlyFavorites) btn.classList.add('fav-active');
-                else btn.classList.remove('fav-active');
+        // --- MALİYET HESAPLAYICI ---
+        function getCheapestUnitPriceForCalc(type) {
+            if (type === 'ev') {
+                const sorted = rawEvStations.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh));
+                return sorted[0] ? { price: parseFloat(sorted[0].price_kwh), name: `${sorted[0].brand || ''} ${sorted[0].name || ''}`.trim() } : { price: 13.5, name: 'Varsayılan' };
             }
-            filterAndRender(false);
+            const key = type === 'motorin' ? 'motorin_price' : type === 'lpg' ? 'lpg_price' : 'benzin_price';
+            const sorted = rawStations.filter(x => parseFloat(x[key]) > 0).sort((a, b) => parseFloat(a[key]) - parseFloat(b[key]));
+            return sorted[0] ? { price: parseFloat(sorted[0][key]), name: `${sorted[0].brand || ''} ${sorted[0].name || ''}`.trim() } : { price: 43.0, name: 'Varsayılan' };
         }
 
-        // --- MARKA RENK & AVATAR YARDIMCILARI ---
+        function openFuelCalcModal() {
+            const sel = document.getElementById('calcFuelType');
+            sel.value = currentAppMode === 'ev' ? 'ev' : (['benzin', 'motorin', 'lpg'].includes(currentSort) ? currentSort : 'benzin');
+            onCalcFuelTypeChange();
+            document.getElementById('fuelCalcModal').classList.add('open');
+        }
+        function closeFuelCalcModal() { document.getElementById('fuelCalcModal').classList.remove('open'); }
+
+        function onCalcFuelTypeChange() {
+            const type = document.getElementById('calcFuelType').value;
+            const best = getCheapestUnitPriceForCalc(type);
+            document.getElementById('calcUnitPrice').value = best.price.toFixed(2);
+            document.getElementById('calcRefStationNote').textContent = `${best.name} (${best.price.toFixed(2)} ₺)`;
+            document.getElementById('calcConsumption').value = type === 'ev' ? '17.5' : '6.5';
+            recalculateFuelCost();
+        }
+
+        function recalculateFuelCost() {
+            const unit = parseFloat(document.getElementById('calcUnitPrice').value) || 0;
+            const qty = parseFloat(document.getElementById('calcLiters').value) || 0;
+            const km = parseFloat(document.getElementById('calcDistanceKm').value) || 0;
+            const cons = parseFloat(document.getElementById('calcConsumption').value) || 0;
+            document.getElementById('calcTotalTankCost').textContent = `${(unit * qty).toFixed(2)} ₺`;
+            document.getElementById('calcTripCostNote').textContent = `${km} km yol: ${((km / 100) * cons * unit).toFixed(2)} ₺`;
+        }
+
+        // --- YARDIMCILAR ---
         function getBrandAccentColor(brand, isEv) {
             if (isEv) return '#10b981';
             const b = (brand || '').toUpperCase();
@@ -1301,7 +1026,7 @@
             if (b.includes('BP')) return '#16a34a';
             if (b.includes('TOTAL')) return '#2563eb';
             if (b.includes('AYTEMİZ')) return '#0ea5e9';
-            if (b.includes('TP') || b.includes('TÜRKİYE PETROLLERİ')) return '#e11d48';
+            if (b.includes('TP')) return '#e11d48';
             return '#2563eb';
         }
 
@@ -1309,10 +1034,8 @@
             const clean = (brand || '').trim().toUpperCase();
             if (!clean) return isEv ? '⚡' : '⛽';
             if (clean.includes('PETROL OFİSİ')) return 'PO';
-            if (clean.includes('TÜRKİYE PETROLLERİ')) return 'TP';
             const words = clean.split(/\s+/).filter(Boolean);
-            if (words.length >= 2) return (words[0][0] + words[1][0]).slice(0, 2);
-            return clean.slice(0, 3);
+            return words.length >= 2 ? (words[0][0] + words[1][0]).slice(0, 2) : clean.slice(0, 3);
         }
 
         function formatRelativeDate(dateInput) {
@@ -1320,47 +1043,38 @@
             const d = new Date(dateInput);
             if (Number.isNaN(d.getTime())) return '';
             const diffDays = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
-            if (diffDays <= 0) return 'Bugün güncel';
-            if (diffDays === 1) return 'Dün güncel';
-            if (diffDays <= 7) return `${diffDays} gün önce`;
+            if (diffDays <= 0) return 'Bugün';
+            if (diffDays === 1) return 'Dün';
+            if (diffDays <= 7) return `${diffDays}g önce`;
             return d.toLocaleDateString('tr-TR');
         }
 
-        // --- FOTOĞRAF SIKIŞTIRMA ---
         function compressReportImage(file) {
             return new Promise((resolve) => {
-                if (!file || !file.type.startsWith('image/')) {
-                    resolve(file);
-                    return;
-                }
+                if (!file || !file.type.startsWith('image/')) { resolve(file); return; }
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
-                reader.onload = (event) => {
+                reader.onload = (ev) => {
                     const img = new Image();
-                    img.src = event.target.result;
+                    img.src = ev.target.result;
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
-                        let w = img.width;
-                        let h = img.height;
-                        const MAX = 1200;
+                        let w = img.width, h = img.height;
+                        const MAX = 1100;
                         if (w > h && w > MAX) { h *= MAX / w; w = MAX; }
                         else if (h >= w && h > MAX) { w *= MAX / h; h = MAX; }
-                        canvas.width = w;
-                        canvas.height = h;
+                        canvas.width = w; canvas.height = h;
                         canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                         canvas.toBlob((blob) => {
-                            if (!blob) { resolve(file); return; }
-                            resolve(new File([blob], `photo_${Date.now()}.jpg`, { type: 'image/jpeg', lastModified: Date.now() }));
+                            resolve(blob ? new File([blob], `photo_${Date.now()}.jpg`, { type: 'image/jpeg' }) : file);
                         }, 'image/jpeg', 0.72);
                     };
                 };
             });
         }
 
-        // --- GİZLİ ADMIN PANELİ ---
-        let adminClickCount = 0;
-        let adminClickTimer = null;
-
+        // --- ADMİN & ÖNERİ & HABER ---
+        let adminClickCount = 0, adminClickTimer = null;
         function handleHeaderSecretClick() {
             adminClickCount++;
             if (adminClickCount === 5) {
@@ -1373,83 +1087,46 @@
             clearTimeout(adminClickTimer);
             adminClickTimer = setTimeout(() => { adminClickCount = 0; }, 1000);
         }
-
         function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.remove('open'); }
-        function handleAdminLoginOutsideClick(event) { if (event.target.id === 'adminLoginModal') closeAdminLoginModal(); }
-        
+
         async function verifyAdminPassword() {
             const passInput = document.getElementById('adminPasswordInput').value.trim();
-            if (!passInput) {
-                alert("Lütfen şifre giriniz!");
-                return;
-            }
-
-            try {
-                const { data, error } = await _supabase
-                    .from('admin_settings')
-                    .select('setting_value')
-                    .eq('setting_key', 'admin_password')
-                    .single();
-
-                if (error || !data) {
-                    alert("Doğrulama sırasında bir hata oluştu!");
-                    return;
-                }
-
-                if (passInput === data.setting_value) {
-                    closeAdminLoginModal();
-                    openAdminPanel();
-                } else {
-                    alert("Hatalı şifre!");
-                }
-            } catch (e) {
-                alert("Bağlantı hatası oluştu!");
+            if (!passInput) return alert("Şifre giriniz.");
+            const { data, error } = await _supabase.from('admin_settings').select('setting_value').eq('setting_key', 'admin_password').single();
+            if (!error && data && passInput === data.setting_value) {
+                closeAdminLoginModal();
+                openAdminPanel();
+            } else {
+                alert("Hatalı şifre.");
             }
         }
 
-        async function openAdminPanel() {
+        function openAdminPanel() {
             document.getElementById('adminPanelModal').classList.add('open');
             switchAdminTab('reports');
         }
-
         function switchAdminTab(tab) {
             document.getElementById('adminTabReports').classList.toggle('active', tab === 'reports');
             document.getElementById('adminTabSuggestions').classList.toggle('active', tab === 'suggestions');
             if (tab === 'reports') loadPendingReports();
             else loadAdminSuggestions();
         }
-
         function closeAdminPanel() { document.getElementById('adminPanelModal').classList.remove('open'); loadData(); }
 
         async function loadAdminSuggestions() {
             const container = document.getElementById('adminReportsContainer');
-            container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--muted);">Öneriler yükleniyor...</div>';
-            try {
-                const { data, error } = await _supabase
-                    .from('app_suggestions')
-                    .select('*')
-                    .order('created_at', { ascending: false })
-                    .limit(40);
-                if (error) throw error;
-                if (!data || data.length === 0) {
-                    container.innerHTML = '<div style="text-align:center; padding:25px; color:var(--muted);">Henüz görüş veya öneri mesajı yok.</div>';
-                    return;
-                }
-                container.innerHTML = data.map(item => {
-                    const dStr = item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') + ' ' + new Date(item.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : '';
-                    return `
-                        <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
-                                <b>👤 ${item.name || 'İsimsiz Kullanıcı'}</b>
-                                <span style="color:var(--muted);">${dStr}</span>
-                            </div>
-                            <div style="font-size:13px; color:var(--text); line-height:1.45;">${item.message || ''}</div>
-                        </div>
-                    `;
-                }).join('');
-            } catch (e) {
-                container.innerHTML = '<div style="text-align:center; padding:15px; color:#dc2626;">Öneriler yüklenemedi.</div>';
+            container.innerHTML = '<div style="text-align:center; padding:16px;">Yükleniyor...</div>';
+            const { data } = await _supabase.from('app_suggestions').select('*').order('created_at', { ascending: false }).limit(40);
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:16px; color:var(--muted);">Öneri bulunmuyor.</div>';
+                return;
             }
+            container.innerHTML = data.map(item => `
+                <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;">
+                    <div style="font-size:12px; font-weight:800; margin-bottom:4px;">${item.name || 'Anonim'}</div>
+                    <div style="font-size:12.5px;">${item.message || ''}</div>
+                </div>
+            `).join('');
         }
 
         function openSuggestionModal() {
@@ -1457,143 +1134,74 @@
             document.getElementById('suggestionMessage').value = '';
             document.getElementById('suggestionModal').classList.add('open');
         }
-
-        function closeSuggestionModal() {
-            document.getElementById('suggestionModal').classList.remove('open');
-        }
-
-        function handleSuggestionOutsideClick(event) {
-            if (event.target.id === 'suggestionModal') closeSuggestionModal();
-        }
+        function closeSuggestionModal() { document.getElementById('suggestionModal').classList.remove('open'); }
 
         async function submitSuggestion() {
-            const submitBtn = document.getElementById('submitSuggestionBtn');
-            const name = document.getElementById('suggestionName').value.trim();
+            const btn = document.getElementById('submitSuggestionBtn');
             const message = document.getElementById('suggestionMessage').value.trim();
-            const deviceId = getDeviceId();
-
-            if (!message) {
-                alert("Lütfen görüş veya önerinizi yazınız.");
-                return;
-            }
-
-            try {
-                submitBtn.disabled = true;
-                submitBtn.textContent = "Gönderiliyor...";
-
-                const { error } = await _supabase.from('app_suggestions').insert([{
-                    user_device_id: deviceId,
-                    name: name || 'İsimsiz Kullanıcı',
-                    message: message
-                }]);
-
-                if (error) throw error;
-
-                alert("Görüş ve önerileriniz için teşekkür ederiz! Mesajınız başarıyla iletildi. 🚀");
-                closeSuggestionModal();
-            } catch (e) {
-                alert("Gönderilirken bir hata oluştu: " + e.message);
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Öneriyi Gönder";
-            }
+            const name = document.getElementById('suggestionName').value.trim();
+            if (!message) return alert("Lütfen mesaj yazınız.");
+            btn.disabled = true;
+            const { error } = await _supabase.from('app_suggestions').insert([{ user_device_id: getDeviceId(), name: name || 'Anonim', message }]);
+            btn.disabled = false;
+            if (error) return alert("Hata oluştu.");
+            alert("Teşekkürler, mesajınız iletildi.");
+            closeSuggestionModal();
         }
 
         async function loadPendingReports() {
             const container = document.getElementById('adminReportsContainer');
-            container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--muted);">Yükleniyor...</div>';
-            try {
-                const { data, error } = await _supabase
-                    .from('price_reports')
-                    .select('*')
-                    .or('is_approved.eq.false,is_approved.is.null')
-                    .order('created_at', { ascending: false });
-
-                if (error) throw error;
-                if (!data || data.length === 0) {
-                    container.innerHTML = '<div style="text-align:center; padding:25px; color:#10b981; font-weight:bold;">🎉 Onay bekleyen yeni rapor bulunmuyor!</div>';
-                    return;
-                }
-
-                let html = '';
-                data.forEach(item => {
-                    const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') + " " + new Date(item.created_at).toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'}) : '';
-                    let photoHtml = '<i style="color:var(--muted); font-size:11px;">Fotoğraf yüklenmemiş</i>';
-                    if (item.photo_url) {
-                        const { data: pubData } = _supabase.storage.from('station-photos').getPublicUrl(item.photo_url);
-                        if (pubData && pubData.publicUrl) {
-                            photoHtml = `<a href="${pubData.publicUrl}" target="_blank"><img src="${pubData.publicUrl}" style="width:100%; max-height:150px; object-fit:cover; border-radius:8px; margin-top:6px; border:1px solid var(--border);" /></a>`;
-                        }
-                    }
-
-                    const stId = item.station_id ? `'${item.station_id}'` : 'null';
-                    const benzin = item.reported_benzin ? item.reported_benzin : 'null';
-                    const motorin = item.reported_motorin ? item.reported_motorin : 'null';
-                    const lpg = item.reported_lpg ? item.reported_lpg : 'null';
-
-                    html += `
-                        <div id="report-card-${item.id}" style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                                <b style="color:var(--text); font-size:14px;">⛽ ${item.station_name || 'İstasyon'}</b>
-                                <span style="font-size:11px; color:var(--muted);">${dateStr}</span>
-                            </div>
-                            <div style="font-size:13px; color:var(--text); margin-bottom:8px; display:flex; gap:12px; background:var(--surface); padding:8px; border-radius:6px; border:1px solid var(--border);">
-                                <span>Benzin/Ücret: <b>${item.reported_benzin ? item.reported_benzin + ' ₺' : '-'}</b></span>
-                                <span>Motorin: <b>${item.reported_motorin ? item.reported_motorin + ' ₺' : '-'}</b></span>
-                                <span>LPG: <b>${item.reported_lpg ? item.reported_lpg + ' ₺' : '-'}</b></span>
-                            </div>
-                            ${item.note ? `<div style="font-size:12px; color:var(--muted); margin-bottom:8px;">📝 <b>Not:</b> ${item.note}</div>` : ''}
-                            <div style="margin-bottom:10px;">${photoHtml}</div>
-                            <div style="display:flex; gap:8px;">
-                                <button class="btn" style="background:#10b981; padding:10px; font-size:12px;" onclick="approveReport(${item.id}, ${stId}, ${benzin}, ${motorin}, ${lpg})">✅ Onayla & Güncelle</button>
-                                <button class="report-btn" style="background:#ef4444; color:white; border:none; padding:10px; font-size:12px;" onclick="rejectReport(${item.id})">❌ Reddet / Sil</button>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = html;
-            } catch (e) {
-                container.innerHTML = '<div style="text-align:center; padding:15px; color:#dc2626;">Raporlar yüklenirken hata oluştu.</div>';
+            container.innerHTML = '<div style="text-align:center; padding:16px;">Yükleniyor...</div>';
+            const { data } = await _supabase.from('price_reports').select('*').or('is_approved.eq.false,is_approved.is.null').order('created_at', { ascending: false });
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:16px; color:#10b981; font-weight:800;">Bekleyen rapor yok.</div>';
+                return;
             }
+            container.innerHTML = data.map(item => {
+                let photoHtml = '';
+                if (item.photo_url) {
+                    const { data: pub } = _supabase.storage.from('station-photos').getPublicUrl(item.photo_url);
+                    if (pub && pub.publicUrl) photoHtml = `<img src="${pub.publicUrl}" style="width:100%; max-height:140px; object-fit:cover; border-radius:8px; margin:6px 0;" />`;
+                }
+                return `
+                    <div id="report-card-${item.id}" style="background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px;">
+                        <b>${item.station_name || 'İstasyon'}</b>
+                        <div style="font-size:12px; margin:6px 0;">Benzin/Ücret: <b>${item.reported_benzin || '-'}</b> | Motorin: <b>${item.reported_motorin || '-'}</b> | LPG: <b>${item.reported_lpg || '-'}</b></div>
+                        ${item.note ? `<div style="font-size:12px; color:var(--muted);">Not: ${item.note}</div>` : ''}
+                        ${photoHtml}
+                        <div style="display:flex; gap:8px; margin-top:8px;">
+                            <button class="btn" style="background:#10b981; padding:8px; font-size:12px;" onclick="approveReport(${item.id}, ${item.station_id ? `'${item.station_id}'` : 'null'}, ${item.reported_benzin || 'null'}, ${item.reported_motorin || 'null'}, ${item.reported_lpg || 'null'})">Onayla</button>
+                            <button class="card-btn" style="background:#ef4444; color:#fff; border:none;" onclick="rejectReport(${item.id})">Sil</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         async function approveReport(reportId, stationId, benzin, motorin, lpg) {
-            if (!confirm("Bu raporu onaylamak ve fiyatları güncellemek istiyor musunuz?")) return;
-            try {
-                if (stationId) {
-                    let updateData = {};
-                    if (benzin !== null) updateData.benzin_price = benzin;
-                    if (motorin !== null) updateData.motorin_price = motorin;
-                    if (lpg !== null) updateData.lpg_price = lpg;
-                    await _supabase.from('gas_stations').update(updateData).eq('id', stationId);
-                }
-                await _supabase.from('price_reports').update({ is_approved: true }).eq('id', reportId);
-                alert("Rapor başarıyla onaylandı ve güncellendi! 🚀");
-                document.getElementById(`report-card-${reportId}`).remove();
-            } catch (e) {
-                alert("İşlem sırasında hata oluştu: " + e.message);
+            if (!confirm("Onaylansın mı?")) return;
+            if (stationId) {
+                const upd = {};
+                if (benzin !== null) upd.benzin_price = benzin;
+                if (motorin !== null) upd.motorin_price = motorin;
+                if (lpg !== null) upd.lpg_price = lpg;
+                await _supabase.from('gas_stations').update(upd).eq('id', stationId);
             }
+            await _supabase.from('price_reports').update({ is_approved: true }).eq('id', reportId);
+            document.getElementById(`report-card-${reportId}`).remove();
         }
 
         async function rejectReport(reportId) {
-            if (!confirm("Bu raporu reddetmek/silmek istediğinize emin misiniz?")) return;
-            try {
-                await _supabase.from('price_reports').delete().eq('id', reportId);
-                alert("Rapor silindi.");
-                document.getElementById(`report-card-${reportId}`).remove();
-            } catch (e) {
-                alert("Silinirken hata oluştu.");
-            }
+            if (!confirm("Silinsin mi?")) return;
+            await _supabase.from('price_reports').delete().eq('id', reportId);
+            document.getElementById(`report-card-${reportId}`).remove();
         }
 
         function createPriceMarkerIcon(priceLabel, isEv, isCheapest) {
-            const cls = `price-pin ${isEv ? 'pin-ev' : 'pin-gas'} ${isCheapest ? 'pin-cheapest' : ''}`;
             return L.divIcon({
                 className: '',
-                html: `<div class="${cls}">${priceLabel}</div>`,
-                iconSize: [0, 0],
-                iconAnchor: [0, 0],
-                popupAnchor: [0, -14]
+                html: `<div class="price-pin ${isEv ? 'pin-ev' : ''} ${isCheapest ? 'pin-cheapest' : ''}">${priceLabel}</div>`,
+                iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -14]
             });
         }
 
@@ -1605,8 +1213,7 @@
 
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('scrollTopBtn');
-            if (!btn) return;
-            btn.style.display = window.scrollY > 420 ? 'flex' : 'none';
+            if (btn) btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
         }, { passive: true });
 
         window.onload = function() {
@@ -1615,8 +1222,7 @@
                 const splash = document.getElementById('splash-screen');
                 if (splash) splash.classList.add('fade-out');
                 if (map) map.invalidateSize();
-            }, 600);
-
+            }, 500);
             hydrateFromCache();
             loadNews();
             initApp();
@@ -1625,13 +1231,12 @@
 
         function hydrateFromCache() {
             try {
-                const raw = localStorage.getItem(CACHE_KEY_DATA);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
+                const parsed = JSON.parse(localStorage.getItem(CACHE_KEY_DATA) || 'null');
+                if (!parsed) return;
                 if (Array.isArray(parsed.stations)) rawStations = parsed.stations;
                 if (Array.isArray(parsed.evStations)) rawEvStations = parsed.evStations;
                 if (parsed.ratingsMap) stationRatingsMap = parsed.ratingsMap;
-                if (rawStations.length > 0 || rawEvStations.length > 0) {
+                if (rawStations.length || rawEvStations.length) {
                     renderBrandStrip();
                     filterAndRender(false);
                 }
@@ -1641,45 +1246,28 @@
         function saveToCache() {
             try {
                 localStorage.setItem(CACHE_KEY_DATA, JSON.stringify({
-                    ts: Date.now(),
-                    stations: rawStations,
-                    evStations: rawEvStations,
-                    ratingsMap: stationRatingsMap
+                    ts: Date.now(), stations: rawStations, evStations: rawEvStations, ratingsMap: stationRatingsMap
                 }));
             } catch (e) {}
         }
 
         function setCookie(name, value, days) {
-            let expires = "";
-            if (days) {
-                let date = new Date();
-                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-                expires = "; expires=" + date.toUTCString();
-            }
-            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+            const d = new Date();
+            d.setTime(d.getTime() + (days * 86400000));
+            document.cookie = `${name}=${value || ''}; expires=${days ? d.toUTCString() : 'Thu, 01 Jan 1970 00:00:00 UTC'}; path=/`;
         }
-
         function getCookie(name) {
-            let nameEQ = name + "=";
-            let ca = document.cookie.split(';');
-            for (let i = 0; i < ca.length; i++) {
-                let c = ca[i];
-                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-            }
-            return null;
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? match[2] : null;
         }
-
         function getDeviceId() {
-            let deviceId = null;
-            try { deviceId = localStorage.getItem('app_device_id'); } catch (e) {}
-            if (!deviceId) deviceId = getCookie('app_device_id');
-            if (!deviceId) {
-                deviceId = 'dev_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
-            }
-            try { localStorage.setItem('app_device_id', deviceId); } catch (e) {}
-            setCookie('app_device_id', deviceId, 3650);
-            return deviceId;
+            let id = null;
+            try { id = localStorage.getItem('app_device_id'); } catch (e) {}
+            if (!id) id = getCookie('app_device_id');
+            if (!id) id = 'dev_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+            try { localStorage.setItem('app_device_id', id); } catch (e) {}
+            setCookie('app_device_id', id, 3650);
+            return id;
         }
 
         async function loadNews() {
@@ -1687,60 +1275,37 @@
                 const { data } = await _supabase.from('news').select('*').order('id', { ascending: false });
                 if (data && data.length > 0) {
                     fetchedNewsList = data;
-                    displayNewsBanner(data[0]);
-                    renderNewsModalList(data);
+                    document.getElementById("bannerTitle").textContent = "📢 " + data[0].title;
+                    document.getElementById("bannerContent").textContent = data[0].content || "";
+                    if (data[0].created_at) document.getElementById("newsDate").textContent = new Date(data[0].created_at).toLocaleDateString('tr-TR');
+                    document.getElementById("newsBanner").style.display = "block";
+                    document.getElementById("allNewsContainer").innerHTML = data.map((item, idx) => `
+                        <div class="news-item-card" onclick="openNewsDetailByIndex(${idx})">
+                            <div class="news-item-title">${item.title}</div>
+                            <div class="news-item-date">${item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') : ''}</div>
+                        </div>
+                    `).join('');
                 }
             } catch (e) {}
         }
 
-        function displayNewsBanner(news) {
-            document.getElementById("bannerTitle").textContent = "📢 " + news.title;
-            document.getElementById("bannerContent").textContent = news.content || "Detaylar için tıklayın...";
-            if(news.created_at) {
-                const dateObj = new Date(news.created_at);
-                document.getElementById("newsDate").textContent = "Yayınlanma: " + dateObj.toLocaleDateString('tr-TR') + " " + dateObj.toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
-            }
-            document.getElementById("newsBanner").style.display = "block";
-        }
-
-        function renderNewsModalList(newsList) {
-            const container = document.getElementById("allNewsContainer");
-            container.innerHTML = newsList.map((item, index) => {
-                const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') + " " + new Date(item.created_at).toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'}) : "";
-                return `
-                    <div class="news-item-card" onclick="openNewsDetailByIndex(${index})">
-                        <div class="news-item-title">📰 ${item.title}</div>
-                        <div style="font-size: 12px; color: var(--muted); margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.content || ''}</div>
-                        <div class="news-item-date">⏱ ${dateStr}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function openNewsDetailByIndex(index) {
-            const news = fetchedNewsList[index];
+        function openNewsDetailByIndex(idx) {
+            const news = fetchedNewsList[idx];
             if (!news) return;
-            const dateStr = news.created_at ? new Date(news.created_at).toLocaleDateString('tr-TR') + " " + new Date(news.created_at).toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'}) : "";
             document.getElementById('detailModalTitle').textContent = news.title;
-            document.getElementById('detailModalDate').textContent = "⏱ Yayınlanma: " + dateStr;
-            document.getElementById('detailModalContent').textContent = news.content || "Haber içeriği bulunmuyor.";
-            const linkBtn = document.getElementById('detailModalLink');
-            if (news.url) { linkBtn.href = news.url; linkBtn.style.display = "block"; } else { linkBtn.style.display = "none"; }
+            document.getElementById('detailModalDate').textContent = news.created_at ? new Date(news.created_at).toLocaleDateString('tr-TR') : '';
+            document.getElementById('detailModalContent').textContent = news.content || '';
+            const link = document.getElementById('detailModalLink');
+            if (news.url) { link.href = news.url; link.style.display = 'block'; } else link.style.display = 'none';
             closeNewsModal();
             document.getElementById('newsDetailModal').classList.add('open');
         }
-
         function closeNewsDetailModal() { document.getElementById('newsDetailModal').classList.remove('open'); }
-        function handleNewsDetailOutsideClick(event) { if (event.target.id === 'newsDetailModal') closeNewsDetailModal(); }
         function backToNewsList() { closeNewsDetailModal(); openNewsModal(); }
-
         function openNewsModal() { document.getElementById('newsListModal').classList.add('open'); }
         function closeNewsModal() { document.getElementById('newsListModal').classList.remove('open'); }
-        function handleNewsOutsideClick(event) { if (event.target.id === 'newsListModal') closeNewsModal(); }
-
         function openModal() { document.getElementById('legalModal').classList.add('open'); }
         function closeModal() { document.getElementById('legalModal').classList.remove('open'); }
-        function handleOutsideClick(event) { if (event.target.id === 'legalModal') closeModal(); }
 
         function openReportModal(stationId, stationName, bVal, mVal, lVal, isEv = false) {
             document.getElementById('reportStationId').value = stationId;
@@ -1748,184 +1313,138 @@
             document.getElementById('reportPhoto').value = '';
             document.getElementById('reportNote').value = '';
             document.getElementById('legalConsent').checked = false;
-
-            const gasFields = document.getElementById('gasPriceFields');
-            const evFields = document.getElementById('evPriceFields');
-
+            document.getElementById('gasPriceFields').style.display = isEv ? 'none' : 'block';
+            document.getElementById('evPriceFields').style.display = isEv ? 'block' : 'none';
             if (isEv) {
-                gasFields.style.display = 'none';
-                evFields.style.display = 'block';
                 document.getElementById('reportEvPrice').value = bVal !== '-' ? parseFloat(bVal) : '';
             } else {
-                gasFields.style.display = 'block';
-                evFields.style.display = 'none';
                 document.getElementById('reportBenzin').value = bVal !== '-' ? parseFloat(bVal) : '';
                 document.getElementById('reportMotorin').value = mVal !== '-' ? parseFloat(mVal) : '';
                 document.getElementById('reportLpg').value = lVal !== '-' ? parseFloat(lVal) : '';
             }
-
             document.getElementById('reportModal').classList.add('open');
         }
-
         function closeReportModal() { document.getElementById('reportModal').classList.remove('open'); }
-        function handleReportOutsideClick(event) { if (event.target.id === 'reportModal') closeReportModal(); }
 
         function openRatingModal(stationId, stationName) {
             document.getElementById('ratingStationId').value = stationId;
             document.getElementById('ratingStationName').textContent = stationName;
             document.getElementById('cleanlinessInput').value = 5;
             document.getElementById('serviceInput').value = 5;
-            updateRatingFromSliders();
             document.getElementById('ratingComment').value = '';
+            updateRatingFromSliders();
             document.getElementById('ratingModal').classList.add('open');
         }
         function closeRatingModal() { document.getElementById('ratingModal').classList.remove('open'); }
-        function handleRatingOutsideClick(event) { if (event.target.id === 'ratingModal') closeRatingModal(); }
 
         function updateRatingFromSliders() {
-            const cleanliness = parseInt(document.getElementById('cleanlinessInput').value);
-            const service = parseInt(document.getElementById('serviceInput').value);
-            document.getElementById('cleanlinessValLabel').textContent = cleanliness + '/5';
-            document.getElementById('serviceValLabel').textContent = service + '/5';
-            const avg = Math.round((cleanliness + service) / 2);
+            const c = parseInt(document.getElementById('cleanlinessInput').value);
+            const s = parseInt(document.getElementById('serviceInput').value);
+            document.getElementById('cleanlinessValLabel').textContent = c + '/5';
+            document.getElementById('serviceValLabel').textContent = s + '/5';
+            const avg = Math.round((c + s) / 2);
             currentSelectedRating = avg;
-            const stars = document.querySelectorAll('#starContainer .star');
-            stars.forEach((star, idx) => {
-                if (idx < avg) star.classList.add('active');
-                else star.classList.remove('active');
-            });
-            const texts = ["", "Çok Zayıf (1 / 5)", "Zayıf (2 / 5)", "Orta (3 / 5)", "İyi (4 / 5)", "Çok İyi (5 / 5)"];
-            document.getElementById('starText').textContent = texts[avg] || (avg + " / 5");
+            document.querySelectorAll('#starContainer .star').forEach((el, i) => el.classList.toggle('active', i < avg));
+            const labels = ["", "1 / 5", "2 / 5", "3 / 5", "4 / 5", "5 / 5"];
+            document.getElementById('starText').textContent = `Puan: ${labels[avg]}`;
         }
 
         async function openCommentsModal(stationId, stationName) {
             document.getElementById('commentsStationName').textContent = stationName;
             const container = document.getElementById('commentsContainer');
-            container.innerHTML = '<div style="text-align:center; padding:15px; color:var(--muted);">Değerlendirmeler yükleniyor...</div>';
+            container.innerHTML = '<div style="text-align:center; padding:12px;">Yükleniyor...</div>';
             document.getElementById('commentsModal').classList.add('open');
-            try {
-                const { data, error } = await _supabase.from('station_ratings').select('*').eq('station_id', stationId).order('created_at', { ascending: false });
-                if (error) throw error;
-                if (!data || data.length === 0) {
-                    container.innerHTML = '<div style="text-align:center; padding:15px; color:var(--muted);">Henüz yapılmış bir yorum bulunmuyor.</div>';
-                    return;
-                }
-                container.innerHTML = data.map(item => {
-                    const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') : '';
-                    const commentText = item.comment ? item.comment : '<i>(Yorum yapılmadı, sadece puan verildi)</i>';
-                    return `
-                        <div style="background:var(--surface-soft); border:1px solid var(--border); padding:12px; border-radius:10px; margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                                <span style="font-weight:bold; color:#f59e0b; font-size:14px;">⭐ ${item.rating} / 5</span>
-                                <span style="font-size:11px; color:var(--muted);">${dateStr}</span>
-                            </div>
-                            <div style="font-size:11px; color:var(--muted); margin-bottom:6px; display:flex; gap:10px;">
-                                <span>🧼 Temizlik: <b>${item.cleanliness_rating || 5}/5</b></span>
-                                <span>👨‍🔧 Hizmet: <b>${item.service_rating || 5}/5</b></span>
-                            </div>
-                            <div style="font-size:13px; color:var(--text); line-height:1.4;">${commentText}</div>
-                        </div>
-                    `;
-                }).join('');
-            } catch (e) {
-                container.innerHTML = '<div style="text-align:center; padding:15px; color:#dc2626;">Yorumlar yüklenirken bir hata oluştu.</div>';
+            const { data } = await _supabase.from('station_ratings').select('*').eq('station_id', stationId).order('created_at', { ascending: false });
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:12px; color:var(--muted);">Henüz yorum yok.</div>';
+                return;
             }
+            container.innerHTML = data.map(item => `
+                <div style="background:var(--surface-soft); border:1px solid var(--border); padding:10px; border-radius:10px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                        <b style="color:#f59e0b;">⭐ ${item.rating} / 5</b>
+                        <span style="color:var(--muted);">${item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') : ''}</span>
+                    </div>
+                    <div style="font-size:12.5px;">${item.comment || '<i style="color:var(--muted);">Yorum yazılmadı</i>'}</div>
+                </div>
+            `).join('');
         }
         function closeCommentsModal() { document.getElementById('commentsModal').classList.remove('open'); }
-        function handleCommentsOutsideClick(event) { if (event.target.id === 'commentsModal') closeCommentsModal(); }
 
         async function submitRating() {
-            const submitBtn = document.getElementById('submitRatingBtn');
+            const btn = document.getElementById('submitRatingBtn');
             const stationId = document.getElementById('ratingStationId').value;
             const cleanliness = parseInt(document.getElementById('cleanlinessInput').value);
             const service = parseInt(document.getElementById('serviceInput').value);
             const comment = document.getElementById('ratingComment').value.trim();
-            const deviceId = getDeviceId();
             if (!stationId) return;
-            try {
-                submitBtn.disabled = true;
-                submitBtn.textContent = "Kaydediliyor...";
-                const { error } = await _supabase.from('station_ratings').insert([{
-                    station_id: stationId, user_device_id: deviceId, rating: currentSelectedRating,
-                    cleanliness_rating: cleanliness, service_rating: service, comment: comment
-                }]);
-                if (error) {
-                    if (error.code === '23505') { alert("Bu istasyon için daha önce değerlendirme yaptınız."); } else { throw error; }
-                } else { alert("Değerlendirmeniz için teşekkür ederiz! ⭐"); }
+            btn.disabled = true;
+            const { error } = await _supabase.from('station_ratings').insert([{
+                station_id: stationId, user_device_id: getDeviceId(), rating: currentSelectedRating,
+                cleanliness_rating: cleanliness, service_rating: service, comment
+            }]);
+            btn.disabled = false;
+            if (error) {
+                alert(error.code === '23505' ? "Bu istasyonu zaten puanladınız." : "Puan kaydedilemedi.");
+            } else {
+                alert("Puanınız kaydedildi.");
                 closeRatingModal();
                 loadData();
-            } catch (err) {
-                alert("Puan kaydedilirken bir hata oluştu.");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Puanı Gönder";
             }
         }
 
         async function submitReport() {
-            const submitBtn = document.getElementById('submitReportBtn');
+            const btn = document.getElementById('submitReportBtn');
             const stationId = document.getElementById('reportStationId').value;
             const stationName = document.getElementById('reportStationName').textContent;
-            
             let benzin = parseFloat(document.getElementById('reportBenzin').value) || null;
-            let motorin = parseFloat(document.getElementById('reportMotorin').value) || null;
-            let lpg = parseFloat(document.getElementById('reportLpg').value) || null;
-            
-            const evPriceInput = parseFloat(document.getElementById('reportEvPrice').value);
-            if (!isNaN(evPriceInput) && evPriceInput > 0) {
-                benzin = evPriceInput;
-            }
-
+            const motorin = parseFloat(document.getElementById('reportMotorin').value) || null;
+            const lpg = parseFloat(document.getElementById('reportLpg').value) || null;
+            const evPrice = parseFloat(document.getElementById('reportEvPrice').value);
+            if (!isNaN(evPrice) && evPrice > 0) benzin = evPrice;
             const note = document.getElementById('reportNote').value.trim();
             const photoInput = document.getElementById('reportPhoto');
-            const legalConsent = document.getElementById('legalConsent');
 
-            if (!benzin && !motorin && !lpg && !note && (!photoInput.files || photoInput.files.length === 0)) {
-                alert("Lütfen en az bir fiyat, açıklama veya fotoğraf ekleyiniz.");
-                return;
+            if (!benzin && !motorin && !lpg && !note && (!photoInput.files || !photoInput.files.length)) {
+                return alert("Lütfen fiyat, not veya fotoğraf girin.");
             }
-            if (!legalConsent.checked) {
-                alert("Devam edebilmek için lütfen yasal bildirim ve onay kutusunu işaretleyiniz.");
-                return;
+            if (!document.getElementById('legalConsent').checked) {
+                return alert("Lütfen onay kutusunu işaretleyin.");
             }
 
-            let photoUrl = null;
+            btn.disabled = true;
             try {
-                submitBtn.disabled = true;
-                submitBtn.textContent = "Gönderiliyor...";
+                let photoUrl = null;
                 if (photoInput.files && photoInput.files.length > 0) {
-                    let file = photoInput.files[0];
-                    file = await compressReportImage(file);
-                    if (file.size > 5242880) { alert("Yükleyeceğiniz fotoğraf 5 MB'tan büyük olamaz."); submitBtn.disabled = false; submitBtn.textContent = "Gönder"; return; }
+                    const file = await compressReportImage(photoInput.files[0]);
                     const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.jpg`;
-                    const { error: uploadError } = await _supabase.storage.from('station-photos').upload(fileName, file);
-                    if (uploadError) throw uploadError;
+                    const { error: upErr } = await _supabase.storage.from('station-photos').upload(fileName, file);
+                    if (upErr) throw upErr;
                     photoUrl = fileName;
                 }
-                const { error } = await _supabase.from('price_reports').insert([{ 
-                    station_id: stationId ? stationId : null, station_name: stationName,
+                const { error } = await _supabase.from('price_reports').insert([{
+                    station_id: stationId || null, station_name: stationName,
                     reported_benzin: benzin, reported_motorin: motorin, reported_lpg: lpg,
-                    note: note, photo_url: photoUrl, is_approved: false
+                    note, photo_url: photoUrl, is_approved: false
                 }]);
                 if (error) throw error;
-                alert("Bildiriminiz yönetici onayına gönderilmiştir. Teşekkür ederiz!");
+                alert("Bildiriminiz onaya gönderildi.");
                 closeReportModal();
-            } catch (err) {
-                alert("Bildirim gönderilirken bir hata oluştu.");
+            } catch (e) {
+                alert("Gönderim hatası.");
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Gönder";
+                btn.disabled = false;
             }
         }
 
         function initApp() {
             const status = document.getElementById('status');
             const districtSelect = document.getElementById('districtSelect');
-            status.innerHTML = "GPS konumunuz alınıyor...";
+            status.innerHTML = "Konum alınıyor...";
             if (!navigator.geolocation) {
                 hasRealUserLocation = false;
                 districtSelect.value = 'MERKEZ';
-                status.innerHTML = "Tarayıcınız konum desteklemiyor. Afyon Merkez istasyonları gösteriliyor.";
+                status.innerHTML = "Afyon Merkez istasyonları gösteriliyor.";
                 loadData();
                 return;
             }
@@ -1935,18 +1454,17 @@
                     userLat = pos.coords.latitude;
                     userLng = pos.coords.longitude;
                     districtSelect.value = 'NEARBY';
-                    const centerBtn = document.getElementById('mapCenterBtn');
-                    if (centerBtn) centerBtn.style.display = 'inline-block';
-                    status.innerHTML = `✅ Konum alındı. Yakınınızdaki (15 km) istasyonlar gösteriliyor.`;
+                    document.getElementById('mapCenterBtn').style.display = 'inline-block';
+                    status.innerHTML = "Yakınınızdaki (15 km) istasyonlar listeleniyor.";
                     map.setView([userLat, userLng], 13);
                     if (userMarker) map.removeLayer(userMarker);
-                    userMarker = L.marker([userLat, userLng], {icon: userRedIcon}).addTo(map);
+                    userMarker = L.marker([userLat, userLng], { icon: userRedIcon }).addTo(map);
                     loadData();
                 },
-                (err) => {
+                () => {
                     hasRealUserLocation = false;
                     districtSelect.value = 'MERKEZ';
-                    status.innerHTML = "📍 Konum izni verilmedi, Afyon Merkez istasyonları gösteriliyor.";
+                    status.innerHTML = "Konum kapalı; Afyon Merkez istasyonları gösteriliyor.";
                     map.setView([38.7569, 30.5387], 12);
                     loadData();
                 },
@@ -1957,102 +1475,49 @@
         function switchMode(mode) {
             currentAppMode = mode;
             selectedBrandFilter = 'TÜMÜ';
-            evSocketFilter = 'ALL';
             showAllLimit = false;
             updateMoreLimitBtn();
 
-            const gasBtn = document.getElementById('modeGasBtn');
-            const evBtn = document.getElementById('modeEvBtn');
-            const districtSelect = document.getElementById('districtSelect');
-            
-            const sortGas1 = document.getElementById('sortGas1');
-            const sortGas2 = document.getElementById('sortGas2');
-            const sortGas3 = document.getElementById('sortGas3');
-            const firstFilterBtn = document.querySelector('#filterBar .filter-btn');
+            document.getElementById('modeGasBtn').className = 'mode-btn' + (mode === 'gas' ? ' active-gas' : '');
+            document.getElementById('modeEvBtn').className = 'mode-btn' + (mode === 'ev' ? ' active-ev' : '');
+            document.getElementById('districtSelect').value = hasRealUserLocation ? 'NEARBY' : 'MERKEZ';
+
+            const g1 = document.getElementById('sortGas1');
+            const g2 = document.getElementById('sortGas2');
+            const g3 = document.getElementById('sortGas3');
 
             if (mode === 'gas') {
-                gasBtn.className = 'mode-btn active-gas';
-                evBtn.className = 'mode-btn';
-                districtSelect.value = hasRealUserLocation ? 'NEARBY' : 'MERKEZ';
-                
-                sortGas1.style.display = 'block';
-                sortGas2.style.display = 'block';
-                sortGas3.style.display = 'block';
-                sortGas1.textContent = '⛽ En Ucuz Benzin';
-                sortGas1.onclick = function() { setSort('benzin', this); };
-                sortGas2.textContent = '🚜 En Ucuz Motorin';
-                sortGas2.onclick = function() { setSort('motorin', this); };
-                sortGas3.textContent = '🔥 En Ucuz LPG';
-                sortGas3.onclick = function() { setSort('lpg', this); };
-                
-                currentSort = 'distance';
-                if(firstFilterBtn) {
-                    document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
-                        if (b.id !== 'favFilterBtn') b.classList.remove('active', 'active-ev-filter');
-                    });
-                    firstFilterBtn.classList.add('active');
-                }
+                g1.textContent = '⛽ Benzin'; g1.onclick = function() { setSort('benzin', this); };
+                g2.textContent = '🚜 Motorin'; g2.onclick = function() { setSort('motorin', this); };
+                g3.textContent = '🔥 LPG'; g3.style.display = 'inline-block'; g3.onclick = function() { setSort('lpg', this); };
             } else {
-                evBtn.className = 'mode-btn active-ev';
-                gasBtn.className = 'mode-btn';
-                districtSelect.value = hasRealUserLocation ? 'NEARBY' : 'MERKEZ';
-                
-                sortGas1.style.display = 'block';
-                sortGas1.textContent = '⚡ En Ucuz (₺/kWh)';
-                sortGas1.onclick = function() { setSort('ev_price', this); };
-
-                sortGas2.style.display = 'block';
-                sortGas2.textContent = '🚀 DC Hızlı Şarj';
-                sortGas2.onclick = function() { toggleEvSocketFilter('DC', this); };
-
-                sortGas3.style.display = 'block';
-                sortGas3.textContent = '🔌 AC Şarj';
-                sortGas3.onclick = function() { toggleEvSocketFilter('AC', this); };
-                
-                currentSort = 'distance';
-                if(firstFilterBtn) {
-                    document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
-                        if (b.id !== 'favFilterBtn') b.classList.remove('active', 'active-ev-filter');
-                    });
-                    firstFilterBtn.classList.add('active');
-                }
+                g1.textContent = '⚡ Ucuz kWh'; g1.onclick = function() { setSort('ev_price', this); };
+                g2.textContent = '🚀 DC Hızlı'; g2.onclick = function() { setSort('dc_power', this); };
+                g3.style.display = 'none';
             }
+
+            currentSort = 'distance';
+            document.querySelectorAll('#filterBar .filter-btn').forEach((b, i) => {
+                if (b.id !== 'ratedFilterBtn' && b.id !== 'favFilterBtn') {
+                    b.classList.remove('active', 'active-ev-filter');
+                    if (i === 0) b.classList.add('active');
+                }
+            });
+
             renderBrandStrip();
             filterAndRender(true);
         }
 
-        function toggleEvSocketFilter(type, btnEl) {
-            if (evSocketFilter === type) {
-                evSocketFilter = 'ALL';
-                btnEl.classList.remove('active-ev-filter');
-            } else {
-                evSocketFilter = type;
-                document.getElementById('sortGas2').classList.remove('active-ev-filter');
-                document.getElementById('sortGas3').classList.remove('active-ev-filter');
-                btnEl.classList.add('active-ev-filter');
-            }
-            filterAndRender(false);
-        }
-
         function renderBrandStrip() {
             const strip = document.getElementById('brandStrip');
-            if (!strip) return;
             const source = currentAppMode === 'gas' ? rawStations : rawEvStations;
             const brands = new Set();
             source.forEach(item => {
-                if (item.brand && item.brand.trim().length > 1) {
-                    brands.add(item.brand.trim().toUpperCase());
-                }
+                if (item.brand && item.brand.trim().length > 1) brands.add(item.brand.trim().toUpperCase());
             });
-
-            if (brands.size === 0) {
-                strip.innerHTML = '';
-                return;
-            }
-
-            const sortedBrands = Array.from(brands).sort();
-            let html = `<button class="brand-chip ${selectedBrandFilter === 'TÜMÜ' ? 'active' : ''}" onclick="selectBrandChip('TÜMÜ')">Tümü (${source.length})</button>`;
-            sortedBrands.forEach(b => {
+            if (!brands.size) { strip.innerHTML = ''; return; }
+            let html = `<button class="brand-chip ${selectedBrandFilter === 'TÜMÜ' ? 'active' : ''}" onclick="selectBrandChip('TÜMÜ')">Tümü</button>`;
+            Array.from(brands).sort().forEach(b => {
                 html += `<button class="brand-chip ${selectedBrandFilter === b ? 'active' : ''}" onclick="selectBrandChip('${b.replace(/'/g, "\\'")}')">${b}</button>`;
             });
             strip.innerHTML = html;
@@ -2066,12 +1531,11 @@
 
         async function loadData() {
             const list = document.getElementById('list');
-            if (rawStations.length === 0 && rawEvStations.length === 0) {
-                list.innerHTML = '<div style="text-align:center; padding: 20px;">Veriler yükleniyor...</div>';
+            if (!rawStations.length && !rawEvStations.length) {
+                list.innerHTML = '<div style="text-align:center; padding:18px;">Yükleniyor...</div>';
             }
-            
             const deviceId = getDeviceId();
-            const [stationsRes, evStationsRes, ratingsRes, myRatingsRes] = await Promise.all([
+            const [stationsRes, evRes, ratingsRes, myRatingsRes] = await Promise.all([
                 _supabase.from('gas_stations').select('*'),
                 _supabase.from('ev_charging_stations').select('*'),
                 _supabase.from('station_rating_summary').select('*'),
@@ -2079,27 +1543,21 @@
             ]);
 
             if (stationsRes.error) {
-                if (rawStations.length === 0) {
-                    list.innerHTML = '<div class="card">Veriler yüklenirken bir hata oluştu.</div>';
-                } else {
-                    document.getElementById('status').innerHTML = '⚠️ Çevrimdışı mod: Önbellekteki son veriler gösteriliyor.';
-                }
+                if (!rawStations.length) list.innerHTML = '<div class="card">Veriler yüklenemedi.</div>';
                 return;
             }
 
             rawStations = stationsRes.data || [];
-            rawEvStations = evStationsRes.data || [];
-            
+            rawEvStations = evRes.data || [];
+
             stationRatingsMap = {};
-            if (ratingsRes.data) { ratingsRes.data.forEach(r => { stationRatingsMap[r.station_id] = r; }); }
+            if (ratingsRes.data) ratingsRes.data.forEach(r => { stationRatingsMap[String(r.station_id)] = r; });
 
             userRatingsMap = {};
-            if (myRatingsRes.data) { myRatingsRes.data.forEach(r => { userRatingsMap[String(r.station_id)] = true; }); }
+            if (myRatingsRes.data) myRatingsRes.data.forEach(r => { userRatingsMap[String(r.station_id)] = true; });
 
-            const headerSub = document.getElementById('headerCountSub');
-            if (headerSub) {
-                headerSub.textContent = `${rawStations.length} Akaryakıt • ${rawEvStations.length} Şarj İstasyonu`;
-            }
+            const sub = document.getElementById('headerCountSub');
+            if (sub) sub.textContent = `${rawStations.length} Akaryakıt • ${rawEvStations.length} Şarj`;
 
             saveToCache();
             renderBrandStrip();
@@ -2108,7 +1566,7 @@
 
         function calculateDistance(lat1, lon1, lat2, lon2) {
             if (!lat2 || !lon2 || (lat2 === 0 && lon2 === 0)) return 9999;
-            const R = 6371; 
+            const R = 6371;
             const dLat = (lat2 - lat1) * Math.PI / 180;
             const dLon = (lon2 - lon1) * Math.PI / 180;
             const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
@@ -2118,103 +1576,65 @@
         function setSort(sortType, btnElement) {
             currentSort = sortType;
             document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
-                if (b.id === 'favFilterBtn' || b.id === 'moreLimitBtn') return;
-                if (currentAppMode === 'ev' && (b.id === 'sortGas2' || b.id === 'sortGas3')) return;
-                b.classList.remove('active');
-                b.classList.remove('active-ev-filter');
+                if (b.id !== 'ratedFilterBtn' && b.id !== 'favFilterBtn') {
+                    b.classList.remove('active', 'active-ev-filter');
+                }
             });
-            if (currentAppMode === 'ev' && sortType === 'ev_price') {
-                btnElement.classList.add('active-ev-filter');
-            } else {
-                btnElement.classList.add('active');
-            }
+            btnElement.classList.add(currentAppMode === 'ev' && sortType === 'ev_price' ? 'active-ev-filter' : 'active');
             filterAndRender(false);
         }
 
-        function focusStationOnMap(lat, lng, markerIndex) {
-            if (!lat || !lng || lat === 0 || lng === 0) return;
-            map.setView([lat, lng], 16, { animate: true, duration: 0.7 });
-            if (stationMarkers[markerIndex]) stationMarkers[markerIndex].openPopup();
+        function focusStationOnMap(lat, lng, idx) {
+            if (!lat || !lng) return;
+            map.setView([lat, lng], 16, { animate: true });
+            if (stationMarkers[idx]) stationMarkers[idx].openPopup();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function computeAveragePrice(activeList) {
             if (currentAppMode === 'ev') {
                 const valid = activeList.map(x => parseFloat(x.price_kwh)).filter(v => v > 0);
-                if (valid.length === 0) return 0;
-                return valid.reduce((a, b) => a + b, 0) / valid.length;
+                return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : 0;
             }
-            const fuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
-            const valid = activeList.map(x => parseFloat(x[fuelKey])).filter(v => v > 0);
-            if (valid.length === 0) return 0;
-            return valid.reduce((a, b) => a + b, 0) / valid.length;
+            const key = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
+            const valid = activeList.map(x => parseFloat(x[key])).filter(v => v > 0);
+            return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : 0;
         }
 
         function updateQuickStats(activeList, avgPrice) {
             const grid = document.getElementById('quickStatsGrid');
-            if (!activeList || activeList.length === 0) {
-                grid.style.display = 'none';
-                return;
-            }
+            if (!activeList.length) { grid.style.display = 'none'; return; }
             grid.style.display = 'grid';
 
-            const nearest = [...activeList].sort((a, b) => a.calculatedDistance - b.calculatedDistance)[0];
-            if (nearest) {
-                const distStr = nearest.calculatedDistance === 9999 ? '-' : (nearest.calculatedDistance < 1 ? Math.round(nearest.calculatedDistance * 1000) + ' m' : nearest.calculatedDistance.toFixed(1) + ' km');
-                const name = nearest.brand ? `${nearest.brand} - ${nearest.name || ''}` : (nearest.name || 'İstasyon');
-                document.getElementById('statNearestVal').textContent = distStr;
-                document.getElementById('statNearestStation').textContent = name;
-                document.getElementById('statNearestBox').onclick = () => {
-                    const idx = activeList.findIndex(x => x.id === nearest.id);
-                    focusStationOnMap(parseFloat(nearest.latitude), parseFloat(nearest.longitude), idx);
-                };
-            }
-
             if (currentAppMode === 'ev') {
-                document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz';
-                document.getElementById('statAvgLabel').textContent = '📊 Şarj Ort.';
+                document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz Şarj';
+                document.getElementById('statAvgLabel').textContent = '📊 Ort. Tarife';
                 document.getElementById('statAvgVal').textContent = avgPrice > 0 ? `${avgPrice.toFixed(2)} ₺` : '-';
-                document.getElementById('statAvgSub').textContent = avgPrice > 0 ? `50 kWh: ${(avgPrice * 50).toFixed(0)} ₺` : 'Hesapla';
-
-                const validEv = activeList.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh));
-                if (validEv.length > 0) {
-                    const best = validEv[0];
-                    document.getElementById('statCheapestVal').textContent = `${best.price_kwh} ₺`;
-                    document.getElementById('statCheapestStation').textContent = best.brand ? `${best.brand} - ${best.name || ''}` : (best.name || 'İstasyon');
-                    document.getElementById('statCheapestBox').onclick = () => {
-                        const idx = activeList.findIndex(x => x.id === best.id);
-                        focusStationOnMap(parseFloat(best.latitude), parseFloat(best.longitude), idx);
-                    };
-                } else {
-                    document.getElementById('statCheapestVal').textContent = '-';
-                    document.getElementById('statCheapestStation').textContent = 'Fiyat girilmedi';
+                document.getElementById('statAvgSub').textContent = 'Maliyet Hesapla';
+                const best = [...activeList].filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh))[0];
+                document.getElementById('statCheapestVal').textContent = best ? `${best.price_kwh} ₺` : '-';
+                document.getElementById('statCheapestStation').textContent = best ? (best.brand ? `${best.brand} ${best.name || ''}` : best.name) : '-';
+                if (best) {
+                    document.getElementById('statCheapestBox').onclick = () => focusStationOnMap(parseFloat(best.latitude), parseFloat(best.longitude), activeList.findIndex(x => x.id === best.id));
                 }
             } else {
-                const fuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
-                const fuelShort = currentSort === 'motorin' ? 'Motorin' : (currentSort === 'lpg' ? 'LPG' : 'Benzin');
-                document.getElementById('statCheapestLabel').textContent = `💰 En Ucuz`;
-                document.getElementById('statAvgLabel').textContent = `📊 ${fuelShort} Ort.`;
+                const key = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
+                const label = currentSort === 'motorin' ? 'Motorin' : (currentSort === 'lpg' ? 'LPG' : 'Benzin');
+                document.getElementById('statCheapestLabel').textContent = `💰 En Ucuz ${label}`;
+                document.getElementById('statAvgLabel').textContent = `📊 ${label} Ort.`;
                 document.getElementById('statAvgVal').textContent = avgPrice > 0 ? `${avgPrice.toFixed(2)} ₺` : '-';
-                document.getElementById('statAvgSub').textContent = avgPrice > 0 ? `50L: ${(avgPrice * 50).toFixed(0)} ₺` : 'Hesapla';
-
-                const validGas = activeList.filter(x => parseFloat(x[fuelKey]) > 0).sort((a, b) => parseFloat(a[fuelKey]) - parseFloat(b[fuelKey]));
-                if (validGas.length > 0) {
-                    const best = validGas[0];
-                    document.getElementById('statCheapestVal').textContent = `${best[fuelKey]} ₺`;
-                    document.getElementById('statCheapestStation').textContent = best.brand ? `${best.brand} - ${best.name || ''}` : (best.name || 'İstasyon');
-                    document.getElementById('statCheapestBox').onclick = () => {
-                        const idx = activeList.findIndex(x => x.id === best.id);
-                        focusStationOnMap(parseFloat(best.latitude), parseFloat(best.longitude), idx);
-                    };
-                } else {
-                    document.getElementById('statCheapestVal').textContent = '-';
-                    document.getElementById('statCheapestStation').textContent = 'Fiyat girilmedi';
+                document.getElementById('statAvgSub').textContent = avgPrice > 0 ? `50L: ${(avgPrice * 50).toFixed(0)} ₺` : 'Maliyet Hesapla';
+                const best = [...activeList].filter(x => parseFloat(x[key]) > 0).sort((a, b) => parseFloat(a[key]) - parseFloat(b[key]))[0];
+                document.getElementById('statCheapestVal').textContent = best ? `${best[key]} ₺` : '-';
+                document.getElementById('statCheapestStation').textContent = best ? (best.brand ? `${best.brand} ${best.name || ''}` : best.name) : '-';
+                if (best) {
+                    document.getElementById('statCheapestBox').onclick = () => focusStationOnMap(parseFloat(best.latitude), parseFloat(best.longitude), activeList.findIndex(x => x.id === best.id));
                 }
             }
         }
 
         function filterAndRender(fitBoundsOnMap = false) {
-            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
             const selectedDistrict = document.getElementById('districtSelect').value;
             const list = document.getElementById('list');
             const favSet = getFavoritesSet();
@@ -2222,75 +1642,41 @@
             markersLayerGroup.clearLayers();
             stationMarkers = [];
 
-            let activeList = [];
-
-            if (currentAppMode === 'gas') {
-                activeList = rawStations.map(st => {
-                    const stLat = parseFloat(st.latitude) || 0;
-                    const stLng = parseFloat(st.longitude) || 0;
-                    const ratingObj = stationRatingsMap[st.id] || { avg_rating: 0, total_reviews: 0 };
-                    return { 
-                        ...st, isEv: false,
-                        favKey: `gas_${st.id}`,
-                        calculatedDistance: calculateDistance(userLat, userLng, stLat, stLng),
-                        avgRating: ratingObj.avg_rating || 0,
-                        totalReviews: ratingObj.total_reviews || 0
-                    };
-                });
-            } else {
-                activeList = rawEvStations.map(ev => {
-                    const evLat = parseFloat(ev.latitude) || 0;
-                    const evLng = parseFloat(ev.longitude) || 0;
-                    const ratingObj = stationRatingsMap[ev.id] || { avg_rating: 0, total_reviews: 0 };
-                    return {
-                        ...ev, isEv: true,
-                        favKey: `ev_${ev.id}`,
-                        calculatedDistance: calculateDistance(userLat, userLng, evLat, evLng),
-                        avgRating: ratingObj.avg_rating || 0,
-                        totalReviews: ratingObj.total_reviews || 0
-                    };
-                });
-            }
+            const source = currentAppMode === 'gas' ? rawStations : rawEvStations;
+            let activeList = source.map(item => {
+                const rObj = stationRatingsMap[String(item.id)] || { avg_rating: 0, total_reviews: 0 };
+                return {
+                    ...item,
+                    isEv: currentAppMode === 'ev',
+                    favKey: `${currentAppMode}_${item.id}`,
+                    calculatedDistance: calculateDistance(userLat, userLng, parseFloat(item.latitude) || 0, parseFloat(item.longitude) || 0),
+                    avgRating: parseFloat(rObj.avg_rating) || 0,
+                    totalReviews: parseInt(rObj.total_reviews, 10) || 0
+                };
+            });
 
             if (selectedDistrict === 'NEARBY') {
                 const nearby = activeList.filter(st => st.calculatedDistance <= 15);
-                if (nearby.length > 0) {
-                    activeList = nearby;
-                } else {
-                    activeList = activeList.filter(st => {
-                        const d = (st.district || '').toUpperCase();
-                        const a = (st.address || '').toUpperCase();
-                        return d.includes('MERKEZ') || a.includes('MERKEZ');
-                    });
-                }
+                activeList = nearby.length ? nearby : activeList.filter(st => ((st.district || '') + (st.address || '')).toUpperCase().includes('MERKEZ'));
             } else if (selectedDistrict !== 'TÜMÜ') {
-                activeList = activeList.filter(st => {
-                    const stDistrict = (st.district || '').toUpperCase();
-                    const stAddress = (st.address || '').toUpperCase();
-                    const targetDistrict = selectedDistrict.toUpperCase();
-                    return stDistrict.includes(targetDistrict) || stAddress.includes(targetDistrict);
-                });
+                const target = selectedDistrict.toUpperCase();
+                activeList = activeList.filter(st => ((st.district || '') + (st.address || '')).toUpperCase().includes(target));
             }
 
             if (selectedBrandFilter !== 'TÜMÜ') {
                 activeList = activeList.filter(st => (st.brand || '').trim().toUpperCase() === selectedBrandFilter);
             }
 
-            if (currentAppMode === 'ev' && evSocketFilter !== 'ALL') {
-                activeList = activeList.filter(st => {
-                    const info = `${st.socket_types || ''} ${st.power_kw || ''}`.toUpperCase();
-                    if (evSocketFilter === 'DC') return info.includes('DC') || info.includes('CCS');
-                    if (evSocketFilter === 'AC') return info.includes('AC') || info.includes('TYPE 2');
-                    return true;
-                });
+            if (onlyRated) {
+                activeList = activeList.filter(st => st.totalReviews > 0);
             }
 
             if (onlyFavorites) {
                 activeList = activeList.filter(st => favSet.has(st.favKey));
             }
 
-            if (searchVal.trim() !== '') {
-                activeList = activeList.filter(st => 
+            if (searchVal) {
+                activeList = activeList.filter(st =>
                     (st.name && st.name.toLowerCase().includes(searchVal)) ||
                     (st.brand && st.brand.toLowerCase().includes(searchVal)) ||
                     (st.address && st.address.toLowerCase().includes(searchVal)) ||
@@ -2300,6 +1686,10 @@
 
             if (currentSort === 'distance') {
                 activeList.sort((a, b) => a.calculatedDistance - b.calculatedDistance);
+            } else if (currentSort === 'rating') {
+                activeList.sort((a, b) => (b.avgRating - a.avgRating) || (b.totalReviews - a.totalReviews) || (a.calculatedDistance - b.calculatedDistance));
+            } else if (currentSort === 'reviews') {
+                activeList.sort((a, b) => (b.totalReviews - a.totalReviews) || (b.avgRating - a.avgRating) || (a.calculatedDistance - b.calculatedDistance));
             } else if (currentSort === 'benzin') {
                 activeList.sort((a, b) => (parseFloat(a.benzin_price) || 999) - (parseFloat(b.benzin_price) || 999));
             } else if (currentSort === 'motorin') {
@@ -2308,6 +1698,12 @@
                 activeList.sort((a, b) => (parseFloat(a.lpg_price) || 999) - (parseFloat(b.lpg_price) || 999));
             } else if (currentSort === 'ev_price') {
                 activeList.sort((a, b) => (parseFloat(a.price_kwh) || 999) - (parseFloat(b.price_kwh) || 999));
+            } else if (currentSort === 'dc_power') {
+                activeList.sort((a, b) => {
+                    const aDc = /DC|CCS/i.test(`${a.socket_types || ''} ${a.power_kw || ''}`) ? 0 : 1;
+                    const bDc = /DC|CCS/i.test(`${b.socket_types || ''} ${b.power_kw || ''}`) ? 0 : 1;
+                    return (aDc - bDc) || (a.calculatedDistance - b.calculatedDistance);
+                });
             }
 
             const avgPrice = computeAveragePrice(activeList);
@@ -2315,179 +1711,118 @@
 
             let cheapestStationId = null;
             if (currentAppMode === 'ev') {
-                const cEv = activeList.filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh))[0];
+                const cEv = [...activeList].filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh))[0];
                 if (cEv) cheapestStationId = cEv.id;
             } else {
-                const fKey = currentSort === 'motorin' ? 'motorin_price' : currentSort === 'lpg' ? 'lpg_price' : 'benzin_price';
-                const cGas = activeList.filter(x => parseFloat(x[fKey]) > 0).sort((a, b) => parseFloat(a[fKey]) - parseFloat(b[fKey]))[0];
+                const fKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
+                const cGas = [...activeList].filter(x => parseFloat(x[fKey]) > 0).sort((a, b) => parseFloat(a[fKey]) - parseFloat(b[fKey]))[0];
                 if (cGas) cheapestStationId = cGas.id;
             }
 
-            if (activeList.length === 0) {
-                list.innerHTML = `<div class="card" style="text-align:center;">Seçilen kriterde ${currentAppMode === 'gas' ? 'akaryakıt' : 'şarj'} istasyonu kaydı bulunamadı.</div>`;
+            if (!activeList.length) {
+                list.innerHTML = '<div class="card" style="text-align:center;">Bu filtreye uygun kayıt bulunamadı.</div>';
                 return;
             }
 
             const totalCount = activeList.length;
             const visibleList = showAllLimit ? activeList : activeList.slice(0, MAX_MAP_PINS_DEFAULT);
             const validCoords = [];
-            const cardsHtmlParts = [];
-
+            const cardsHtml = [];
             const activeFuelKey = currentSort === 'motorin' ? 'motorin_price' : (currentSort === 'lpg' ? 'lpg_price' : 'benzin_price');
-            const activeFuelLabel = currentSort === 'motorin' ? 'Motorin' : (currentSort === 'lpg' ? 'LPG' : 'Benzin');
 
             visibleList.forEach((st) => {
-                const distText = st.calculatedDistance === 9999 ? "Konum girilmedi" : (st.calculatedDistance < 1 ? Math.round(st.calculatedDistance * 1000) + " m" : st.calculatedDistance.toFixed(1) + " km");
+                const distText = st.calculatedDistance === 9999 ? "-" : (st.calculatedDistance < 1 ? Math.round(st.calculatedDistance * 1000) + " m" : st.calculatedDistance.toFixed(1) + " km");
                 const brandName = st.brand ? `${st.brand} - ${st.name || ''}` : (st.name || 'İstasyon');
                 const safeBrandName = brandName.replace(/'/g, "\\'");
-                const safeAddress = (st.address || '').replace(/'/g, "\\'");
                 const isFav = favSet.has(st.favKey);
                 const isCheapest = cheapestStationId && st.id === cheapestStationId;
                 const brandColor = getBrandAccentColor(st.brand, st.isEv);
-                const brandInitials = getBrandInitials(st.brand, st.isEv);
-                const updatedLabel = formatRelativeDate(st.updated_at || st.created_at);
-                const updatedBadge = updatedLabel ? `<span class="updated-tag">🕒 ${updatedLabel}</span>` : '';
-                
+                const initials = getBrandInitials(st.brand, st.isEv);
+                const dateStr = formatRelativeDate(st.updated_at || st.created_at);
+
                 const stLat = parseFloat(st.latitude);
                 const stLng = parseFloat(st.longitude);
                 const geoUrl = `geo:${stLat},${stLng}?q=${stLat},${stLng}(${encodeURIComponent(brandName)})`;
 
                 let pinLabel = st.isEv ? '⚡' : '⛽';
-                if (st.isEv && parseFloat(st.price_kwh) > 0) {
-                    pinLabel = `${parseFloat(st.price_kwh).toFixed(2)}₺`;
-                } else if (!st.isEv && parseFloat(st[activeFuelKey]) > 0) {
-                    pinLabel = `${parseFloat(st[activeFuelKey]).toFixed(2)}₺`;
-                }
+                if (st.isEv && parseFloat(st.price_kwh) > 0) pinLabel = `${parseFloat(st.price_kwh).toFixed(2)}₺`;
+                else if (!st.isEv && parseFloat(st[activeFuelKey]) > 0) pinLabel = `${parseFloat(st[activeFuelKey]).toFixed(2)}₺`;
 
-                let marker = null;
-                if (stLat && stLng && stLat !== 0 && stLng !== 0) {
+                if (stLat && stLng) {
                     validCoords.push([stLat, stLng]);
-                    marker = L.marker([stLat, stLng], { icon: createPriceMarkerIcon(pinLabel, st.isEv, isCheapest) })
-                        .bindPopup(`
-                            <div style="text-align:center;">
-                                <b>${brandName}</b><br>
-                                <span style="font-size:11px; color:#555;">${st.address || ''}</span><br>
-                                <div class="route-btn-container">
-                                    <a class="route-btn" href="${geoUrl}">🧭 Harita ile Aç</a>
-                                </div>
-                            </div>
-                        `);
+                    const marker = L.marker([stLat, stLng], { icon: createPriceMarkerIcon(pinLabel, st.isEv, isCheapest) })
+                        .bindPopup(`<b>${brandName}</b><br><span style="font-size:11px;">${st.address || ''}</span><div class="route-btn-container"><a class="route-btn" href="${geoUrl}">🧭 Yol Tarifi</a></div>`);
                     markersLayerGroup.addLayer(marker);
                     stationMarkers.push(marker);
                 } else {
                     stationMarkers.push(null);
                 }
 
-                const currentMarkerIndex = stationMarkers.length - 1;
-                const ratingVal = st.avgRating ? parseFloat(st.avgRating).toFixed(1) : '0.0';
-                const ratingBadgeHtml = st.totalReviews > 0 
-                    ? `<div class="station-rating-badge" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeBrandName}')" style="cursor:pointer;">⭐ ${ratingVal} <span style="font-weight:normal; opacity:0.85;">(${st.totalReviews})</span></div>`
-                    : '';
+                const markerIdx = stationMarkers.length - 1;
+                const ratingHtml = st.totalReviews > 0
+                    ? `<span class="rating-pill" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeBrandName}')" style="cursor:pointer;">⭐ ${st.avgRating.toFixed(1)} (${st.totalReviews} yorum)</span>`
+                    : `<span class="rating-pill empty">⭐ Puan yok</span>`;
 
-                const stIdStr = String(st.id);
-                const hasRated = !!userRatingsMap[stIdStr];
-                const rateButtonHtml = hasRated
-                    ? `<div class="rated-badge-btn">✅ Puan Verildi</div>`
-                    : `<button class="rate-action-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeBrandName}')">⭐ Puan Ver</button>`;
+                const hasRated = !!userRatingsMap[String(st.id)];
+                const rateBtnHtml = hasRated
+                    ? `<div class="card-btn rated-btn">✅ Puanlandı</div>`
+                    : `<button class="card-btn rate-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeBrandName}')">⭐ Puanla</button>`;
 
                 if (st.isEv) {
-                    const priceKwNum = parseFloat(st.price_kwh) || 0;
-                    const priceKwStr = priceKwNum > 0 ? `${st.price_kwh} ₺/kWh` : '-';
-                    const socketStr = st.socket_types || 'CCS2 / Type 2';
-                    const powerStr = st.power_kw || 'Hızlı Şarj (DC)';
-
-                    let diffBadge = '';
-                    if (priceKwNum > 0 && avgPrice > 0) {
-                        const diff = priceKwNum - avgPrice;
-                        if (diff <= -0.15) diffBadge = `<span class="diff-tag-cheap">Ort. ${Math.abs(diff).toFixed(2)}₺ daha ucuz</span>`;
-                        else if (diff >= 0.15) diffBadge = `<span class="diff-tag-exp">Ort. +${diff.toFixed(2)}₺</span>`;
-                    }
-
-                    const tankPreviewHtml = priceKwNum > 0
-                        ? `<div class="tank-preview-bar"><span>⚡ 50 kWh Dolum Tahmini:</span><strong>${(priceKwNum * 50).toFixed(0)} ₺</strong></div>`
-                        : '';
-
-                    const shareText = `⚡ Tarife: ${priceKwStr} (${socketStr} • ${powerStr})`.replace(/'/g, "\\'");
-
-                    cardsHtmlParts.push(`
-                        <div class="card ev-card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
+                    const priceKw = parseFloat(st.price_kwh) > 0 ? `${st.price_kwh} ₺/kWh` : '-';
+                    cardsHtml.push(`
+                        <div class="card ev-card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng}, ${markerIdx})">
                             <div class="station-header">
-                                <div class="brand-avatar" style="background:${brandColor};">${brandInitials}</div>
+                                <div class="brand-avatar" style="background:${brandColor};">${initials}</div>
                                 <div class="station-title">${brandName}</div>
-                                <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')" title="Favorilere Ekle/Çıkar">${isFav ? '⭐' : '☆'}</button>
-                                <div class="distance-badge">📍 ${distText}</div>
+                                <button class="fav-star-btn" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')">${isFav ? '⭐' : '☆'}</button>
+                                <div class="distance-badge">${distText}</div>
                             </div>
-                            <div class="station-address">📍 ${st.address || ''}</div>
-                            <div class="badges-row">
-                                <div class="ev-badge">⚡ Şarj Noktası</div>
-                                ${isCheapest ? '<span class="cheapest-tag">🏆 En Uygun Tarife</span>' : ''}
-                                ${diffBadge}
-                                ${ratingBadgeHtml}
-                                ${updatedBadge}
+                            <div class="station-address">${st.address || ''}</div>
+                            <div class="meta-line">
+                                ${ratingHtml}
+                                ${isCheapest ? '<span class="cheapest-pill">En Uygun</span>' : ''}
+                                ${dateStr ? `<span class="date-pill">• ${dateStr}</span>` : ''}
                             </div>
                             <div class="prices">
-                                <div class="price-item"><div class="price-label">Soket Tipi</div><div class="price-val ev-val" style="font-size:11px;">${socketStr}</div></div>
-                                <div class="price-item"><div class="price-label">Şarj Gücü</div><div class="price-val ev-val" style="font-size:11px;">${powerStr}</div></div>
-                                <div class="price-item ${currentSort === 'ev_price' ? 'highlighted-fuel' : ''}"><div class="price-label">Birim Ücret</div><div class="price-val ev-val">${priceKwStr}</div></div>
+                                <div class="price-item"><div class="price-label">Soket</div><div class="price-val ev-val" style="font-size:11px;">${st.socket_types || 'CCS2 / Type 2'}</div></div>
+                                <div class="price-item"><div class="price-label">Güç</div><div class="price-val ev-val" style="font-size:11px;">${st.power_kw || 'DC/AC'}</div></div>
+                                <div class="price-item ${currentSort === 'ev_price' ? 'highlighted-fuel' : ''}"><div class="price-label">Ücret</div><div class="price-val ev-val">${priceKw}</div></div>
                             </div>
-                            ${tankPreviewHtml}
                             <div class="card-buttons">
-                                ${rateButtonHtml}
-                                <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Fiyat Bildir</button>
-                                <button class="copy-share-btn" onclick="event.stopPropagation(); shareStationPrices('${safeBrandName}', '${safeAddress}', '${shareText}')" title="Fiyatı Paylaş">📤</button>
+                                ${rateBtnHtml}
+                                <a class="card-btn primary-route" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Rota</a>
+                                <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Bildir</button>
                             </div>
                         </div>
                     `);
                 } else {
-                    const benzinVal = (st.benzin_price && parseFloat(st.benzin_price) > 0) ? `${st.benzin_price} ₺` : '-';
-                    const motorinVal = (st.motorin_price && parseFloat(st.motorin_price) > 0) ? `${st.motorin_price} ₺` : '-';
-                    const lpgVal = (st.lpg_price && parseFloat(st.lpg_price) > 0) ? `${st.lpg_price} ₺` : '-';
-
-                    const selectedFuelPriceNum = parseFloat(st[activeFuelKey]) || 0;
-                    let diffBadge = '';
-                    if (selectedFuelPriceNum > 0 && avgPrice > 0) {
-                        const diff = selectedFuelPriceNum - avgPrice;
-                        if (diff <= -0.10) diffBadge = `<span class="diff-tag-cheap">Ort. ${Math.abs(diff).toFixed(2)}₺ daha ucuz</span>`;
-                        else if (diff >= 0.10) diffBadge = `<span class="diff-tag-exp">Ort. +${diff.toFixed(2)}₺</span>`;
-                    }
-
-                    const tankPreviewHtml = selectedFuelPriceNum > 0
-                        ? `<div class="tank-preview-bar"><span>🛢️ 50 L ${activeFuelLabel} Deposu:</span><strong>${(selectedFuelPriceNum * 50).toFixed(0)} ₺</strong></div>`
-                        : '';
-
-                    const gasRatingHtml = st.totalReviews > 0 
-                        ? ratingBadgeHtml
-                        : `<div class="station-rating-badge" style="color:var(--muted); background:var(--surface-soft);">⭐ Henüz puanlanmadı</div>`;
-
-                    const shareText = `⛽ Benzin: ${benzinVal} | Motorin: ${motorinVal} | LPG: ${lpgVal}`.replace(/'/g, "\\'");
-
-                    cardsHtmlParts.push(`
-                        <div class="card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng},${currentMarkerIndex})">
+                    const bVal = (st.benzin_price && parseFloat(st.benzin_price) > 0) ? `${st.benzin_price} ₺` : '-';
+                    const mVal = (st.motorin_price && parseFloat(st.motorin_price) > 0) ? `${st.motorin_price} ₺` : '-';
+                    const lVal = (st.lpg_price && parseFloat(st.lpg_price) > 0) ? `${st.lpg_price} ₺` : '-';
+                    cardsHtml.push(`
+                        <div class="card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng}, ${markerIdx})">
                             <div class="station-header">
-                                <div class="brand-avatar" style="background:${brandColor};">${brandInitials}</div>
+                                <div class="brand-avatar" style="background:${brandColor};">${initials}</div>
                                 <div class="station-title">${brandName}</div>
-                                <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')" title="Favorilere Ekle/Çıkar">${isFav ? '⭐' : '☆'}</button>
-                                <div class="distance-badge">📍 ${distText}</div>
+                                <button class="fav-star-btn" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')">${isFav ? '⭐' : '☆'}</button>
+                                <div class="distance-badge">${distText}</div>
                             </div>
-                            <div class="station-address">📍 ${st.address || ''}</div>
-                            <div class="badges-row">
-                                ${gasRatingHtml}
-                                ${isCheapest ? '<span class="cheapest-tag">🏆 En Uygun Fiyat</span>' : ''}
-                                ${diffBadge}
-                                ${updatedBadge}
+                            <div class="station-address">${st.address || ''}</div>
+                            <div class="meta-line">
+                                ${ratingHtml}
+                                ${isCheapest ? '<span class="cheapest-pill">En Ucuz</span>' : ''}
+                                ${dateStr ? `<span class="date-pill">• ${dateStr}</span>` : ''}
                             </div>
                             <div class="prices">
-                                <div class="price-item ${currentSort === 'benzin' || currentSort === 'distance' ? 'highlighted-fuel' : ''}"><div class="price-label">Benzin</div><div class="price-val">${benzinVal}</div></div>
-                                <div class="price-item ${currentSort === 'motorin' ? 'highlighted-fuel' : ''}"><div class="price-label">Motorin</div><div class="price-val">${motorinVal}</div></div>
-                                <div class="price-item ${currentSort === 'lpg' ? 'highlighted-fuel' : ''}"><div class="price-label">LPG</div><div class="price-val">${lpgVal}</div></div>
+                                <div class="price-item ${currentSort === 'benzin' || currentSort === 'distance' ? 'highlighted-fuel' : ''}"><div class="price-label">Benzin</div><div class="price-val">${bVal}</div></div>
+                                <div class="price-item ${currentSort === 'motorin' ? 'highlighted-fuel' : ''}"><div class="price-label">Motorin</div><div class="price-val">${mVal}</div></div>
+                                <div class="price-item ${currentSort === 'lpg' ? 'highlighted-fuel' : ''}"><div class="price-label">LPG</div><div class="price-val">${lVal}</div></div>
                             </div>
-                            ${tankPreviewHtml}
                             <div class="card-buttons">
-                                ${rateButtonHtml}
-                                <a class="route-btn" style="flex:1;" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Yol Tarifi Al</a>
-                                <button class="report-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Fiyat Bildir</button>
-                                <button class="copy-share-btn" onclick="event.stopPropagation(); shareStationPrices('${safeBrandName}', '${safeAddress}', '${shareText}')" title="Fiyatları Paylaş">📤</button>
+                                ${rateBtnHtml}
+                                <a class="card-btn primary-route" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Rota</a>
+                                <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Bildir</button>
                             </div>
                         </div>
                     `);
@@ -2495,17 +1830,16 @@
             });
 
             if (!showAllLimit && totalCount > MAX_MAP_PINS_DEFAULT) {
-                cardsHtmlParts.push(`
-                    <button type="button" class="btn" style="width:100%; margin-bottom:14px;" onclick="toggleShowAllMarkers()">
-                        📋 Kalan ${totalCount - MAX_MAP_PINS_DEFAULT} İstasyonu da Göster (Toplam ${totalCount})
+                cardsHtml.push(`
+                    <button type="button" class="btn" style="width:100%; margin-bottom:12px;" onclick="toggleShowAllMarkers()">
+                        Kalan ${totalCount - MAX_MAP_PINS_DEFAULT} İstasyonu Göster (${totalCount})
                     </button>
                 `);
             }
 
-            list.innerHTML = cardsHtmlParts.join('');
-
+            list.innerHTML = cardsHtml.join('');
             if (fitBoundsOnMap && validCoords.length > 0) {
-                map.fitBounds(validCoords, { padding: [26, 26], maxZoom: 14 });
+                map.fitBounds(validCoords, { padding: [24, 24], maxZoom: 14 });
             }
         }
     </script>
