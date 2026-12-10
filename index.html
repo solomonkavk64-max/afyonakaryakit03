@@ -248,7 +248,7 @@
             cursor: pointer;
         }
         .card.ev-card { border-left-color: var(--ev); }
-        .card.cheapest-card { border-color: rgba(16, 185, 129, 0.5); }
+        .card.cheapest-card { border-color: rgba(16, 185, 129, 0.55); }
 
         .station-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
         .brand-avatar {
@@ -279,6 +279,10 @@
         .cheapest-pill {
             font-weight: 800; color: #065f46; background: #a7f3d0;
             padding: 3px 8px; border-radius: 7px;
+        }
+        .saving-pill {
+            font-weight: 800; color: var(--primary); background: var(--primary-soft);
+            padding: 3px 7px; border-radius: 7px;
         }
         .date-pill { color: var(--muted); font-size: 10.5px; }
 
@@ -317,6 +321,10 @@
             overflow-wrap: anywhere;
             word-break: break-word;
             max-width: 100%;
+        }
+        .price-val.spec-val {
+            color: var(--text);
+            font-size: 11px;
         }
         .price-val.ev-val {
             color: var(--ev);
@@ -501,7 +509,7 @@
         </select>
 
         <div class="search-wrapper">
-            <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon, marka veya şarj tipi ara..." oninput="onSearchInputChanged()">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon, marka, yol veya şarj tipi ara..." oninput="onSearchInputChanged()">
             <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">×</button>
         </div>
 
@@ -812,6 +820,12 @@
         firebase.initializeApp(firebaseConfig);
         const messaging = firebase.messaging();
 
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
         function initTheme() {
             if (localStorage.getItem('afyon_dark_mode') === '1') {
                 document.body.classList.add('dark-mode');
@@ -887,7 +901,10 @@
             }
         }
 
+        let notificationRequestedOnce = false;
         async function requestNotificationPermission() {
+            if (notificationRequestedOnce) return;
+            notificationRequestedOnce = true;
             try {
                 if ('serviceWorker' in navigator) {
                     const registration = await navigator.serviceWorker.register('/afyonakaryakit03/firebase-messaging-sw.js');
@@ -931,6 +948,7 @@
         let userLat = 38.7569;
         let userLng = 30.5387;
         let hasRealUserLocation = false;
+        let loadedFromCache = false;
 
         let currentAppMode = 'gas';
         let currentSort = 'distance';
@@ -952,6 +970,18 @@
         function clearSearchInput() {
             document.getElementById('searchInput').value = '';
             document.getElementById('searchClearBtn').style.display = 'none';
+            filterAndRender(false);
+        }
+
+        function resetAllFilters() {
+            selectedBrandFilter = 'TÜMÜ';
+            onlyRated = false;
+            onlyFavorites = false;
+            document.getElementById('ratedFilterBtn').classList.remove('toggle-on');
+            document.getElementById('favFilterBtn').classList.remove('toggle-on');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClearBtn').style.display = 'none';
+            renderBrandStrip();
             filterAndRender(false);
         }
 
@@ -985,7 +1015,6 @@
             filterAndRender(false);
         }
 
-        // Bireysel favoriler yalnızca bu cihaza ait storage anahtarında tutulur
         function getPersonalFavoritesKey() {
             return `afyon_fav_stations_${getDeviceId()}`;
         }
@@ -1012,6 +1041,7 @@
             if (favs.has(stationKey)) favs.delete(stationKey);
             else favs.add(stationKey);
             localStorage.setItem(getPersonalFavoritesKey(), JSON.stringify(Array.from(favs)));
+            requestNotificationPermission();
             filterAndRender(false);
         }
 
@@ -1156,8 +1186,8 @@
             }
             container.innerHTML = data.map(item => `
                 <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;">
-                    <div style="font-size:12px; font-weight:800; margin-bottom:4px;">${item.name || 'Anonim'}</div>
-                    <div style="font-size:12.5px;">${item.message || ''}</div>
+                    <div style="font-size:12px; font-weight:800; margin-bottom:4px;">${escapeHtml(item.name || 'Anonim')}</div>
+                    <div style="font-size:12.5px;">${escapeHtml(item.message || '')}</div>
                 </div>
             `).join('');
         }
@@ -1198,9 +1228,9 @@
                 }
                 return `
                     <div id="report-card-${item.id}" style="background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px;">
-                        <b>${item.station_name || 'İstasyon'}</b>
+                        <b>${escapeHtml(item.station_name || 'İstasyon')}</b>
                         <div style="font-size:12px; margin:6px 0;">Benzin/Ücret: <b>${item.reported_benzin || '-'}</b> | Motorin: <b>${item.reported_motorin || '-'}</b> | LPG: <b>${item.reported_lpg || '-'}</b></div>
-                        ${item.note ? `<div style="font-size:12px; color:var(--muted);">Not: ${item.note}</div>` : ''}
+                        ${item.note ? `<div style="font-size:12px; color:var(--muted);">Not: ${escapeHtml(item.note)}</div>` : ''}
                         ${photoHtml}
                         <div style="display:flex; gap:8px; margin-top:8px;">
                             <button class="btn" style="background:#10b981; padding:8px; font-size:12px;" onclick="approveReport(${item.id}, ${item.station_id ? `'${item.station_id}'` : 'null'}, ${item.reported_benzin || 'null'}, ${item.reported_motorin || 'null'}, ${item.reported_lpg || 'null'})">Onayla</button>
@@ -1233,7 +1263,7 @@
         function createPriceMarkerIcon(priceLabel, isEv, isCheapest) {
             return L.divIcon({
                 className: '',
-                html: `<div class="price-pin ${isEv ? 'pin-ev' : ''} ${isCheapest ? 'pin-cheapest' : ''}">${priceLabel}</div>`,
+                html: `<div class="price-pin ${isEv ? 'pin-ev' : ''} ${isCheapest ? 'pin-cheapest' : ''}">${escapeHtml(priceLabel)}</div>`,
                 iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -14]
             });
         }
@@ -1255,11 +1285,10 @@
                 const splash = document.getElementById('splash-screen');
                 if (splash) splash.classList.add('fade-out');
                 if (map) map.invalidateSize();
-            }, 500);
+            }, 450);
             hydrateFromCache();
             loadNews();
             initApp();
-            setTimeout(requestNotificationPermission, 2000);
         };
 
         function hydrateFromCache() {
@@ -1270,6 +1299,7 @@
                 if (Array.isArray(parsed.evStations)) rawEvStations = parsed.evStations;
                 if (parsed.ratingsMap) stationRatingsMap = parsed.ratingsMap;
                 if (rawStations.length || rawEvStations.length) {
+                    loadedFromCache = true;
                     renderBrandStrip();
                     filterAndRender(false);
                 }
@@ -1314,7 +1344,7 @@
                     document.getElementById("newsBanner").style.display = "block";
                     document.getElementById("allNewsContainer").innerHTML = data.map((item, idx) => `
                         <div class="news-item-card" onclick="openNewsDetailByIndex(${idx})">
-                            <div class="news-item-title">${item.title}</div>
+                            <div class="news-item-title">${escapeHtml(item.title)}</div>
                             <div class="news-item-date">${item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') : ''}</div>
                         </div>
                     `).join('');
@@ -1398,7 +1428,7 @@
                         <b style="color:#f59e0b;">⭐ ${item.rating} / 5</b>
                         <span style="color:var(--muted);">${item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') : ''}</span>
                     </div>
-                    <div style="font-size:12.5px;">${item.comment || '<i style="color:var(--muted);">Yorum yazılmadı</i>'}</div>
+                    <div style="font-size:12.5px;">${item.comment ? escapeHtml(item.comment) : '<i style="color:var(--muted);">Yorum yazılmadı</i>'}</div>
                 </div>
             `).join('');
         }
@@ -1551,7 +1581,8 @@
             if (!brands.size) { strip.innerHTML = ''; return; }
             let html = `<button class="brand-chip ${selectedBrandFilter === 'TÜMÜ' ? 'active' : ''}" onclick="selectBrandChip('TÜMÜ')">Tümü</button>`;
             Array.from(brands).sort().forEach(b => {
-                html += `<button class="brand-chip ${selectedBrandFilter === b ? 'active' : ''}" onclick="selectBrandChip('${b.replace(/'/g, "\\'")}')">${b}</button>`;
+                const safeAttr = escapeHtml(b).replace(/'/g, '&#39;');
+                html += `<button class="brand-chip ${selectedBrandFilter === b ? 'active' : ''}" onclick="selectBrandChip('${safeAttr}')">${escapeHtml(b)}</button>`;
             });
             strip.innerHTML = html;
         }
@@ -1564,6 +1595,7 @@
 
         async function loadData() {
             const list = document.getElementById('list');
+            const statusEl = document.getElementById('status');
             if (!rawStations.length && !rawEvStations.length) {
                 list.innerHTML = '<div style="text-align:center; padding:18px;">Yükleniyor...</div>';
             }
@@ -1577,6 +1609,7 @@
 
             if (stationsRes.error) {
                 if (!rawStations.length) list.innerHTML = '<div class="card">Veriler yüklenemedi.</div>';
+                else if (loadedFromCache && statusEl) statusEl.textContent += ' • Önbellek verisi gösteriliyor';
                 return;
             }
 
@@ -1671,6 +1704,7 @@
             const selectedDistrict = document.getElementById('districtSelect').value;
             const list = document.getElementById('list');
             const favSet = getFavoritesSet();
+            const hasActiveSubFilter = selectedBrandFilter !== 'TÜMÜ' || onlyRated || onlyFavorites || searchVal.length > 0;
 
             markersLayerGroup.clearLayers();
             stationMarkers = [];
@@ -1753,7 +1787,12 @@
             }
 
             if (!activeList.length) {
-                list.innerHTML = '<div class="card" style="text-align:center;">Bu filtreye uygun kayıt bulunamadı.</div>';
+                list.innerHTML = `
+                    <div class="card" style="text-align:center;">
+                        <div style="margin-bottom:8px;">Bu filtreye uygun kayıt bulunamadı.</div>
+                        ${hasActiveSubFilter ? `<button type="button" class="btn" style="max-width:220px; margin:0 auto;" onclick="resetAllFilters()">Filtreleri Temizle</button>` : ''}
+                    </div>
+                `;
                 return;
             }
 
@@ -1766,12 +1805,19 @@
             visibleList.forEach((st) => {
                 const distText = st.calculatedDistance === 9999 ? "-" : (st.calculatedDistance < 1 ? Math.round(st.calculatedDistance * 1000) + " m" : st.calculatedDistance.toFixed(1) + " km");
                 const brandName = st.brand ? `${st.brand} - ${st.name || ''}` : (st.name || 'İstasyon');
-                const safeBrandName = brandName.replace(/'/g, "\\'");
+                const safeHtmlName = escapeHtml(brandName);
+                const safeJsName = safeHtmlName.replace(/'/g, '&#39;');
                 const isFav = favSet.has(st.favKey);
                 const isCheapest = cheapestStationId && st.id === cheapestStationId;
                 const brandColor = getBrandAccentColor(st.brand, st.isEv);
                 const initials = getBrandInitials(st.brand, st.isEv);
                 const dateStr = formatRelativeDate(st.updated_at || st.created_at);
+
+                const stPriceNum = st.isEv ? parseFloat(st.price_kwh) : parseFloat(st[activeFuelKey]);
+                const diffFromAvg = (!isCheapest && avgPrice > 0 && stPriceNum > 0) ? (stPriceNum - avgPrice) : 0;
+                const diffBadgeHtml = diffFromAvg <= -0.15
+                    ? `<span class="saving-pill">${diffFromAvg.toFixed(2)} ₺</span>`
+                    : '';
 
                 const stLat = parseFloat(st.latitude);
                 const stLng = parseFloat(st.longitude);
@@ -1784,7 +1830,7 @@
                 if (stLat && stLng) {
                     validCoords.push([stLat, stLng]);
                     const marker = L.marker([stLat, stLng], { icon: createPriceMarkerIcon(pinLabel, st.isEv, isCheapest) })
-                        .bindPopup(`<b>${brandName}</b><br><span style="font-size:11px;">${st.address || ''}</span><div class="route-btn-container"><a class="route-btn" href="${geoUrl}">🧭 Yol Tarifi</a></div>`);
+                        .bindPopup(`<b>${safeHtmlName}</b><br><span style="font-size:11px;">${escapeHtml(st.address || '')}</span><div class="route-btn-container"><a class="route-btn" href="${geoUrl}">🧭 Yol Tarifi</a></div>`);
                     markersLayerGroup.addLayer(marker);
                     stationMarkers.push(marker);
                 } else {
@@ -1793,41 +1839,41 @@
 
                 const markerIdx = stationMarkers.length - 1;
                 const ratingHtml = st.totalReviews > 0
-                    ? `<span class="rating-pill" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeBrandName}')" style="cursor:pointer;">⭐ ${st.avgRating.toFixed(1)} (${st.totalReviews} yorum)</span>`
+                    ? `<span class="rating-pill" onclick="event.stopPropagation(); openCommentsModal('${st.id}', '${safeJsName}')" style="cursor:pointer;">⭐ ${st.avgRating.toFixed(1)} (${st.totalReviews} yorum)</span>`
                     : `<span class="rating-pill empty">⭐ Puan yok</span>`;
 
                 const hasRated = !!userRatingsMap[String(st.id)];
                 const rateBtnHtml = hasRated
                     ? `<div class="card-btn rated-btn">✅ Puanlandı</div>`
-                    : `<button class="card-btn rate-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeBrandName}')">⭐ Puanla</button>`;
+                    : `<button class="card-btn rate-btn" onclick="event.stopPropagation(); openRatingModal('${st.id}', '${safeJsName}')">⭐ Puanla</button>`;
 
                 if (st.isEv) {
                     const priceKw = parseFloat(st.price_kwh) > 0 ? `${st.price_kwh} ₺/kWh` : '-';
-                    const socketText = (st.socket_types || 'CCS2 / Type 2').trim();
-                    const powerText = (st.power_kw || 'DC / AC').trim();
+                    const socketText = escapeHtml((st.socket_types || 'CCS2 / Type 2').trim());
+                    const powerText = escapeHtml((st.power_kw || 'DC / AC').trim());
                     cardsHtml.push(`
                         <div class="card ev-card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng}, ${markerIdx})">
                             <div class="station-header">
-                                <div class="brand-avatar" style="background:${brandColor};">${initials}</div>
-                                <div class="station-title">${brandName}</div>
+                                <div class="brand-avatar" style="background:${brandColor};">${escapeHtml(initials)}</div>
+                                <div class="station-title">${safeHtmlName}</div>
                                 <button class="fav-star-btn" title="Favorilerime ekle/çıkar" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')">${isFav ? '⭐' : '☆'}</button>
                                 <div class="distance-badge">${distText}</div>
                             </div>
-                            <div class="station-address">${st.address || ''}</div>
+                            <div class="station-address">${escapeHtml(st.address || '')}</div>
                             <div class="meta-line">
                                 ${ratingHtml}
-                                ${isCheapest ? '<span class="cheapest-pill">En Uygun</span>' : ''}
+                                ${isCheapest ? '<span class="cheapest-pill">En Uygun</span>' : diffBadgeHtml}
                                 ${dateStr ? `<span class="date-pill">• ${dateStr}</span>` : ''}
                             </div>
                             <div class="prices">
-                                <div class="price-item"><div class="price-label">Soket</div><div class="price-val ev-val">${socketText}</div></div>
-                                <div class="price-item"><div class="price-label">Güç</div><div class="price-val ev-val">${powerText}</div></div>
+                                <div class="price-item"><div class="price-label">Soket</div><div class="price-val spec-val">${socketText}</div></div>
+                                <div class="price-item"><div class="price-label">Güç</div><div class="price-val spec-val">${powerText}</div></div>
                                 <div class="price-item ${currentSort === 'ev_price' ? 'highlighted-fuel' : ''}"><div class="price-label">Ücret</div><div class="price-val ev-val">${priceKw}</div></div>
                             </div>
                             <div class="card-buttons">
                                 ${rateBtnHtml}
                                 <a class="card-btn primary-route" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Rota</a>
-                                <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Bildir</button>
+                                <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeJsName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Bildir</button>
                             </div>
                         </div>
                     `);
@@ -1838,15 +1884,15 @@
                     cardsHtml.push(`
                         <div class="card ${isCheapest ? 'cheapest-card' : ''}" style="border-left-color:${brandColor};" onclick="focusStationOnMap(${stLat}, ${stLng}, ${markerIdx})">
                             <div class="station-header">
-                                <div class="brand-avatar" style="background:${brandColor};">${initials}</div>
-                                <div class="station-title">${brandName}</div>
+                                <div class="brand-avatar" style="background:${brandColor};">${escapeHtml(initials)}</div>
+                                <div class="station-title">${safeHtmlName}</div>
                                 <button class="fav-star-btn" title="Favorilerime ekle/çıkar" onclick="event.stopPropagation(); toggleFavoriteStation('${st.favKey}')">${isFav ? '⭐' : '☆'}</button>
                                 <div class="distance-badge">${distText}</div>
                             </div>
-                            <div class="station-address">${st.address || ''}</div>
+                            <div class="station-address">${escapeHtml(st.address || '')}</div>
                             <div class="meta-line">
                                 ${ratingHtml}
-                                ${isCheapest ? '<span class="cheapest-pill">En Ucuz</span>' : ''}
+                                ${isCheapest ? '<span class="cheapest-pill">En Ucuz</span>' : diffBadgeHtml}
                                 ${dateStr ? `<span class="date-pill">• ${dateStr}</span>` : ''}
                             </div>
                             <div class="prices">
@@ -1857,7 +1903,7 @@
                             <div class="card-buttons">
                                 ${rateBtnHtml}
                                 <a class="card-btn primary-route" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Rota</a>
-                                <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeBrandName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Bildir</button>
+                                <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeJsName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Bildir</button>
                             </div>
                         </div>
                     `);
