@@ -891,6 +891,7 @@
                 userRatingsMap = {};
                 onlyFavorites = false;
                 onlyRated = false;
+                notificationRequestedOnce = false;
                 alert('Kayıtlarınız silindi.');
                 closeModal();
                 loadData();
@@ -906,9 +907,9 @@
             if (notificationRequestedOnce) return;
             notificationRequestedOnce = true;
             try {
-                if ('serviceWorker' in navigator) {
+                if ('serviceWorker' in navigator && typeof Notification !== 'undefined') {
                     const registration = await navigator.serviceWorker.register('/afyonakaryakit03/firebase-messaging-sw.js');
-                    const permission = await Notification.requestPermission();
+                    const permission = Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission;
                     if (permission === 'granted') {
                         const token = await messaging.getToken({
                             serviceWorkerRegistration: registration,
@@ -1289,6 +1290,7 @@
             hydrateFromCache();
             loadNews();
             initApp();
+            setTimeout(requestNotificationPermission, 2500);
         };
 
         function hydrateFromCache() {
@@ -1503,11 +1505,11 @@
         function initApp() {
             const status = document.getElementById('status');
             const districtSelect = document.getElementById('districtSelect');
-            status.innerHTML = "Konum alınıyor...";
+            status.textContent = "Konum alınıyor...";
             if (!navigator.geolocation) {
                 hasRealUserLocation = false;
                 districtSelect.value = 'MERKEZ';
-                status.innerHTML = "Afyon Merkez istasyonları gösteriliyor.";
+                status.textContent = "Afyon Merkez istasyonları gösteriliyor.";
                 loadData();
                 return;
             }
@@ -1518,7 +1520,6 @@
                     userLng = pos.coords.longitude;
                     districtSelect.value = 'NEARBY';
                     document.getElementById('mapCenterBtn').style.display = 'inline-block';
-                    status.innerHTML = "Yakınınızdaki (15 km) istasyonlar listeleniyor.";
                     map.setView([userLat, userLng], 13);
                     if (userMarker) map.removeLayer(userMarker);
                     userMarker = L.marker([userLat, userLng], { icon: userRedIcon }).addTo(map);
@@ -1527,7 +1528,6 @@
                 () => {
                     hasRealUserLocation = false;
                     districtSelect.value = 'MERKEZ';
-                    status.innerHTML = "Konum kapalı; Afyon Merkez istasyonları gösteriliyor.";
                     map.setView([38.7569, 30.5387], 12);
                     loadData();
                 },
@@ -1579,12 +1579,20 @@
                 if (item.brand && item.brand.trim().length > 1) brands.add(item.brand.trim().toUpperCase());
             });
             if (!brands.size) { strip.innerHTML = ''; return; }
-            let html = `<button class="brand-chip ${selectedBrandFilter === 'TÜMÜ' ? 'active' : ''}" onclick="selectBrandChip('TÜMÜ')">Tümü</button>`;
+            strip.innerHTML = '';
+            const allBtn = document.createElement('button');
+            allBtn.className = 'brand-chip' + (selectedBrandFilter === 'TÜMÜ' ? ' active' : '');
+            allBtn.textContent = 'Tümü';
+            allBtn.onclick = () => selectBrandChip('TÜMÜ');
+            strip.appendChild(allBtn);
+
             Array.from(brands).sort().forEach(b => {
-                const safeAttr = escapeHtml(b).replace(/'/g, '&#39;');
-                html += `<button class="brand-chip ${selectedBrandFilter === b ? 'active' : ''}" onclick="selectBrandChip('${safeAttr}')">${escapeHtml(b)}</button>`;
+                const btn = document.createElement('button');
+                btn.className = 'brand-chip' + (selectedBrandFilter === b ? ' active' : '');
+                btn.textContent = b;
+                btn.onclick = () => selectBrandChip(b);
+                strip.appendChild(btn);
             });
-            strip.innerHTML = html;
         }
 
         function selectBrandChip(brand) {
@@ -1676,8 +1684,10 @@
                 document.getElementById('statCheapestLabel').textContent = '⚡ En Ucuz Şarj';
                 document.getElementById('statAvgLabel').textContent = '📊 Ort. Tarife';
                 document.getElementById('statAvgVal').textContent = avgPrice > 0 ? `${avgPrice.toFixed(2)} ₺` : '-';
-                document.getElementById('statAvgSub').textContent = 'Maliyet Hesapla';
                 const best = [...activeList].filter(x => parseFloat(x.price_kwh) > 0).sort((a, b) => parseFloat(a.price_kwh) - parseFloat(b.price_kwh))[0];
+                const bestVal = best ? parseFloat(best.price_kwh) : 0;
+                const saved50 = (bestVal > 0 && avgPrice > bestVal) ? ((avgPrice - bestVal) * 50).toFixed(0) : null;
+                document.getElementById('statAvgSub').textContent = saved50 ? `50 kWh fark: ~${saved50} ₺` : 'Maliyet Hesapla';
                 document.getElementById('statCheapestVal').textContent = best ? `${best.price_kwh} ₺` : '-';
                 document.getElementById('statCheapestStation').textContent = best ? (best.brand ? `${best.brand} ${best.name || ''}` : best.name) : '-';
                 if (best) {
@@ -1689,14 +1699,26 @@
                 document.getElementById('statCheapestLabel').textContent = `💰 En Ucuz ${label}`;
                 document.getElementById('statAvgLabel').textContent = `📊 ${label} Ort.`;
                 document.getElementById('statAvgVal').textContent = avgPrice > 0 ? `${avgPrice.toFixed(2)} ₺` : '-';
-                document.getElementById('statAvgSub').textContent = avgPrice > 0 ? `50L: ${(avgPrice * 50).toFixed(0)} ₺` : 'Maliyet Hesapla';
                 const best = [...activeList].filter(x => parseFloat(x[key]) > 0).sort((a, b) => parseFloat(a[key]) - parseFloat(b[key]))[0];
+                const bestVal = best ? parseFloat(best[key]) : 0;
+                const saved45 = (bestVal > 0 && avgPrice > bestVal) ? ((avgPrice - bestVal) * 45).toFixed(0) : null;
+                document.getElementById('statAvgSub').textContent = saved45 ? `45L fark: ~${saved45} ₺` : (avgPrice > 0 ? `50L: ${(avgPrice * 50).toFixed(0)} ₺` : 'Maliyet Hesapla');
                 document.getElementById('statCheapestVal').textContent = best ? `${best[key]} ₺` : '-';
                 document.getElementById('statCheapestStation').textContent = best ? (best.brand ? `${best.brand} ${best.name || ''}` : best.name) : '-';
                 if (best) {
                     document.getElementById('statCheapestBox').onclick = () => focusStationOnMap(parseFloat(best.latitude), parseFloat(best.longitude), activeList.findIndex(x => x.id === best.id));
                 }
             }
+        }
+
+        function updateStatusSummary(count, selectedDistrict) {
+            const statusEl = document.getElementById('status');
+            if (!statusEl) return;
+            const modeLabel = currentAppMode === 'ev' ? 'Şarj noktası' : 'Akaryakıt istasyonu';
+            const areaLabel = selectedDistrict === 'NEARBY'
+                ? (hasRealUserLocation ? 'yakınınızda (15 km)' : 'Afyon Merkez')
+                : (selectedDistrict === 'TÜMÜ' ? 'Afyonkarahisar genelinde' : `${selectedDistrict} ilçesinde`);
+            statusEl.textContent = `${count} ${modeLabel} • ${areaLabel}`;
         }
 
         function filterAndRender(fitBoundsOnMap = false) {
@@ -1775,6 +1797,7 @@
 
             const avgPrice = computeAveragePrice(activeList);
             updateQuickStats(activeList, avgPrice);
+            updateStatusSummary(activeList.length, selectedDistrict);
 
             let cheapestStationId = null;
             if (currentAppMode === 'ev') {
