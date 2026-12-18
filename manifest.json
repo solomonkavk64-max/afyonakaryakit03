@@ -33,5 +33,14 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/afyonakaryakit03/screenshot2.jpg",
+      "sizes": "540x1170",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Afyon Akaryakıt & Şarj Harita ve Fiyat Ekranı"
+    }
   ]
 }
