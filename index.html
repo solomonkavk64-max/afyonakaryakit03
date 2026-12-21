@@ -28,7 +28,8 @@
             --danger: #dc2626;
             --warn: #d97706;
             --warn-soft: #fef3c7;
-            --shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+            --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+            --dock-h: 66px;
         }
 
         body.dark-mode {
@@ -45,7 +46,7 @@
             --danger: #f87171;
             --warn: #fbbf24;
             --warn-soft: rgba(245, 158, 11, 0.18);
-            --shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+            --shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -61,8 +62,9 @@
             transition: background 0.2s ease, color 0.2s ease;
         }
 
+        /* Splash */
         #splash-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; inset: 0;
             background: linear-gradient(160deg, #090d16 0%, #0f172a 60%, #1e293b 100%);
             color: white; display: flex;
             flex-direction: column; justify-content: center; align-items: center;
@@ -80,12 +82,13 @@
             60% { transform: translateY(-4px); }
         }
 
+        /* Header */
         header {
             position: sticky; top: 0; z-index: 500;
             background: #0f172a;
-            color: white; padding: 10px 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            color: white; padding: 10px 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
         .header-left, .header-right { display: flex; align-items: center; gap: 6px; }
         .header-title-wrap { flex: 1; text-align: center; cursor: pointer; user-select: none; min-width: 0; }
@@ -101,23 +104,81 @@
         }
         .icon-pill-btn:active { transform: scale(0.95); }
 
-        .map-wrapper { position: relative; width: 100%; background: #cbd5e1; }
-        body.dark-mode .map-wrapper { background: #0f172a; }
-        #map { height: 210px; min-height: 190px; width: 100%; z-index: 1; transition: height 0.25s ease; }
-        #map.expanded { height: 340px; }
+        /* Page System */
+        .app-page {
+            display: none;
+            width: 100%;
+            min-height: calc(100vh - 56px - var(--dock-h));
+            padding-bottom: calc(var(--dock-h) + 20px);
+        }
+        .app-page.active { display: block; }
+
+        .container { padding: 12px 14px 24px; width: 100%; max-width: 640px; margin: auto; }
+
+        /* Bottom Dock Navigation */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: var(--dock-h);
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            z-index: 900;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .dock-item {
+            background: none; border: none;
+            color: var(--muted);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 3px; cursor: pointer;
+            font-size: 10px; font-weight: 700;
+            transition: color 0.18s ease, transform 0.15s ease;
+            position: relative;
+        }
+        .dock-item .dock-icon { font-size: 19px; line-height: 1; }
+        .dock-item.active { color: var(--primary); }
+        .dock-item.active::before {
+            content: '';
+            position: absolute;
+            top: 0; width: 28px; height: 3px;
+            border-radius: 0 0 4px 4px;
+            background: var(--primary);
+        }
+        .dock-item:active { transform: scale(0.92); }
+
+        /* Map Page */
+        .map-page-wrapper {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 56px - var(--dock-h));
+            background: #cbd5e1;
+        }
+        body.dark-mode .map-page-wrapper { background: #0f172a; }
+        #map { width: 100%; height: 100%; z-index: 1; }
         body.dark-mode #map .leaflet-tile-pane {
             filter: brightness(0.78) invert(1) contrast(1.08) hue-rotate(195deg) saturate(0.65);
         }
-
+        .map-top-overlay {
+            position: absolute; top: 10px; left: 10px; right: 10px;
+            z-index: 450; display: flex; flex-direction: column; gap: 6px;
+            pointer-events: none;
+        }
+        .map-top-overlay > * { pointer-events: auto; }
         .map-controls-bar {
-            position: absolute; bottom: 10px; right: 10px; z-index: 400;
-            display: flex; gap: 6px;
+            position: absolute; bottom: 14px; right: 12px; z-index: 450;
+            display: flex; flex-direction: column; gap: 8px;
         }
-        .map-toggle-btn {
-            background: rgba(15, 23, 42, 0.88); color: #fff;
+        .map-fab-btn {
+            background: rgba(15, 23, 42, 0.9); color: #fff;
             border: 1px solid rgba(255,255,255,0.22); border-radius: 99px;
-            padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+            padding: 9px 13px; font-size: 12px; font-weight: 800;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+            display: flex; align-items: center; gap: 5px;
         }
+        .map-fab-btn:active { transform: scale(0.95); }
 
         .price-pin {
             background: #2563eb; color: #ffffff;
@@ -136,8 +197,7 @@
         }
         .custom-pin-user span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
 
-        .container { padding: 12px 14px 56px; width: 100%; max-width: 600px; margin: auto; }
-
+        /* Shared Controls */
         #newsBanner {
             display: none; background: var(--primary-soft);
             border: 1px solid rgba(37, 99, 235, 0.3);
@@ -166,11 +226,11 @@
         }
         .quick-stat-box {
             background: var(--surface); border: 1px solid var(--border);
-            border-radius: 12px; padding: 9px 11px; box-shadow: var(--shadow);
+            border-radius: 12px; padding: 10px 11px; box-shadow: var(--shadow);
             cursor: pointer; min-width: 0;
         }
         .quick-stat-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-        .quick-stat-val { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 2px; }
+        .quick-stat-val { font-size: 16px; font-weight: 900; color: var(--text); margin-top: 2px; }
         .quick-stat-sub { font-size: 11px; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 
         .district-select {
@@ -202,7 +262,7 @@
         .brand-chip {
             background: var(--surface); color: var(--muted);
             border: 1px solid var(--border); border-radius: 99px;
-            padding: 5px 10px; font-size: 11px; font-weight: 700;
+            padding: 5px 11px; font-size: 11px; font-weight: 700;
             white-space: nowrap; cursor: pointer;
         }
         .brand-chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
@@ -241,6 +301,7 @@
             padding: 9px 10px; border-radius: 11px;
         }
 
+        /* Station Cards */
         .card {
             background: var(--surface); border-radius: 14px; padding: 13px 14px;
             margin-bottom: 11px; box-shadow: var(--shadow);
@@ -262,11 +323,9 @@
             padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; white-space: nowrap;
         }
         .fav-star-btn {
-            background: none; border: none; font-size: 15px; cursor: pointer; padding: 2px; line-height: 1;
+            background: none; border: none; font-size: 16px; cursor: pointer; padding: 2px; line-height: 1;
         }
-
         .station-address { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; line-height: 1.35; }
-
         .meta-line {
             display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 11px;
         }
@@ -292,44 +351,18 @@
             padding: 8px 6px; border-radius: 10px; gap: 6px; text-align: center;
         }
         .price-item {
-            flex: 1 1 0;
-            min-width: 0;
-            padding: 4px 5px;
-            border-radius: 7px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            flex: 1 1 0; min-width: 0; padding: 4px 5px; border-radius: 7px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
         }
-        .price-item + .price-item {
-            border-left: 1px solid var(--border);
-        }
+        .price-item + .price-item { border-left: 1px solid var(--border); }
         .price-item.highlighted-fuel { background: var(--primary-soft); }
-        .price-label {
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.2px;
-        }
+        .price-label { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2px; }
         .price-val {
-            font-weight: 800;
-            color: var(--danger);
-            font-size: 12.5px;
-            margin-top: 3px;
-            line-height: 1.3;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-            max-width: 100%;
+            font-weight: 800; color: var(--danger); font-size: 12.5px; margin-top: 3px;
+            line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; max-width: 100%;
         }
-        .price-val.spec-val {
-            color: var(--text);
-            font-size: 11px;
-        }
-        .price-val.ev-val {
-            color: var(--ev);
-            font-size: 11.5px;
-        }
+        .price-val.spec-val { color: var(--text); font-size: 11px; }
+        .price-val.ev-val { color: var(--ev); font-size: 11.5px; }
 
         .card-buttons { display: flex; gap: 6px; margin-top: 9px; }
         .card-btn {
@@ -349,23 +382,63 @@
             font-weight: 800; font-size: 11px; cursor: pointer; text-decoration: none; text-align: center; display: block;
         }
 
+        /* Section Titles & Panels */
+        .page-header-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+        }
+        .page-header-card h2 { margin: 0 0 4px 0; font-size: 17px; font-weight: 900; }
+        .page-header-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+        .calc-panel {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 14px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+        }
+        .calc-result-box {
+            background: var(--primary-soft); border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 12px; padding: 14px; margin-top: 14px; text-align: center;
+        }
+        .calc-result-big { font-size: 26px; font-weight: 900; color: var(--primary); margin: 4px 0; }
+        .calc-result-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+        .menu-list-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 12px;
+        }
+        .menu-row {
+            width: 100%; background: none; border: none; border-bottom: 1px solid var(--border);
+            padding: 14px; display: flex; align-items: center; gap: 12px;
+            color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; text-align: left;
+        }
+        .menu-row:last-child { border-bottom: none; }
+        .menu-row:active { background: var(--surface-soft); }
+        .menu-row-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: var(--primary-soft); display: flex; align-items: center; justify-content: center; font-size: 16px;
+        }
+        .menu-row-text { flex: 1; }
+        .menu-row-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+
+        .news-item-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-left: 4px solid var(--primary); border-radius: 12px;
+            padding: 13px; margin-bottom: 10px; cursor: pointer; box-shadow: var(--shadow);
+        }
+        .news-item-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+        .news-item-excerpt { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; line-height: 1.4; }
+        .news-item-date { font-size: 11px; color: var(--muted); font-weight: 600; }
+
         #scrollTopBtn {
-            position: fixed; right: 16px; bottom: 20px; z-index: 600;
+            position: fixed; right: 16px; bottom: calc(var(--dock-h) + 14px); z-index: 600;
             width: 40px; height: 40px; border-radius: 99px;
             background: var(--primary); color: #fff; border: none;
             font-size: 18px; font-weight: 900; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
             cursor: pointer; display: none; align-items: center; justify-content: center;
         }
 
-        .calc-result-box {
-            background: var(--primary-soft); border: 1px solid rgba(37, 99, 235, 0.3);
-            border-radius: 12px; padding: 12px; margin-top: 12px; text-align: center;
-        }
-        .calc-result-big { font-size: 22px; font-weight: 900; color: var(--primary); margin: 4px 0; }
-        .calc-result-sub { font-size: 12px; color: var(--muted); }
-
+        /* Modals */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; inset: 0;
             background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(3px);
             display: flex; justify-content: center; align-items: center;
             z-index: 100000; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease;
@@ -394,29 +467,11 @@
         }
         .admin-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        .news-item-card {
-            background: var(--surface-soft); border: 1px solid var(--border);
-            border-left: 4px solid var(--primary); border-radius: 10px;
-            padding: 11px; margin-bottom: 9px; cursor: pointer;
-        }
-        .news-item-title { font-weight: bold; font-size: 13.5px; margin-bottom: 3px; }
-        .news-item-date { font-size: 11px; color: var(--muted); }
-
         .legal-consent-box {
             background: var(--surface-soft); border: 1px solid var(--border);
             padding: 9px; border-radius: 8px; margin-top: 8px; margin-bottom: 10px;
             font-size: 11px; color: var(--muted);
         }
-
-        .footer-links {
-            margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-        }
-        .footer-links button {
-            background: none; border: none; color: var(--muted); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-decoration: underline;
-        }
-
         .danger-delete-box {
             margin-top: 12px; padding: 11px;
             background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.35); border-radius: 11px;
@@ -440,7 +495,6 @@
     <header>
         <div class="header-left">
             <button class="icon-pill-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Tema">🌙</button>
-            <button class="icon-pill-btn" onclick="openFuelCalcModal()" title="Maliyet Hesapla">🧮</button>
         </div>
         <div class="header-title-wrap" onclick="handleHeaderSecretClick()">
             <div class="header-title">⛽ Afyon Akaryakıt & Şarj</div>
@@ -448,146 +502,234 @@
         </div>
         <div class="header-right">
             <button class="icon-pill-btn" onclick="shareApp()" title="Paylaş">📤</button>
-            <button class="icon-pill-btn" onclick="openModal()" title="Bilgi & Yasal">ℹ</button>
         </div>
     </header>
 
-    <div class="map-wrapper">
-        <div id="map"></div>
-        <div class="map-controls-bar">
-            <button type="button" class="map-toggle-btn" id="mapCenterBtn" onclick="centerMapOnUser()" style="display:none;">🎯 Konumum</button>
-            <button type="button" class="map-toggle-btn" id="mapExpandBtn" onclick="toggleMapSize()">↕️ Büyüt</button>
-        </div>
-    </div>
-
-    <div class="container">
-        <div id="newsBanner" onclick="openNewsModal()">
-            <h3 id="bannerTitle">📢 Duyuru</h3>
-            <p id="bannerContent"></p>
-            <span id="newsDate"></span>
-        </div>
-
-        <div class="mode-switch-container">
-            <button id="modeGasBtn" class="mode-btn active-gas" onclick="switchMode('gas')">⛽ Akaryakıt</button>
-            <button id="modeEvBtn" class="mode-btn" onclick="switchMode('ev')">⚡ Şarj İstasyonları</button>
-        </div>
-
-        <div class="quick-stats-grid" id="quickStatsGrid" style="display:none;">
-            <div class="quick-stat-box" id="statCheapestBox">
-                <div class="quick-stat-label" id="statCheapestLabel">💰 En Ucuz</div>
-                <div class="quick-stat-val" id="statCheapestVal">-</div>
-                <div class="quick-stat-sub" id="statCheapestStation">-</div>
+    <!-- SAYFA 1: İSTASYONLAR -->
+    <main id="page-stations" class="app-page active">
+        <div class="container">
+            <div id="newsBanner" onclick="navigateTo('news')">
+                <h3 id="bannerTitle">📢 Duyuru</h3>
+                <p id="bannerContent"></p>
+                <span id="newsDate"></span>
             </div>
-            <div class="quick-stat-box" onclick="openFuelCalcModal()">
-                <div class="quick-stat-label" id="statAvgLabel">📊 Ortalama</div>
-                <div class="quick-stat-val" id="statAvgVal">-</div>
-                <div class="quick-stat-sub" id="statAvgSub">Maliyet Hesapla</div>
+
+            <div class="mode-switch-container">
+                <button id="modeGasBtn" class="mode-btn active-gas" onclick="switchMode('gas')">⛽ Akaryakıt</button>
+                <button id="modeEvBtn" class="mode-btn" onclick="switchMode('ev')">⚡ Şarj İstasyonları</button>
+            </div>
+
+            <div class="quick-stats-grid" id="quickStatsGrid" style="display:none;">
+                <div class="quick-stat-box" id="statCheapestBox">
+                    <div class="quick-stat-label" id="statCheapestLabel">💰 En Ucuz</div>
+                    <div class="quick-stat-val" id="statCheapestVal">-</div>
+                    <div class="quick-stat-sub" id="statCheapestStation">-</div>
+                </div>
+                <div class="quick-stat-box" onclick="navigateTo('calc')">
+                    <div class="quick-stat-label" id="statAvgLabel">📊 Ortalama</div>
+                    <div class="quick-stat-val" id="statAvgVal">-</div>
+                    <div class="quick-stat-sub" id="statAvgSub">Maliyet Hesapla</div>
+                </div>
+            </div>
+
+            <select id="districtSelect" class="district-select" onchange="onDistrictChange()">
+                <option value="NEARBY" selected>🎯 Yakınımdakiler (15 km)</option>
+                <option value="MERKEZ">🏙️ Merkez</option>
+                <option value="TÜMÜ">📍 Tüm Afyonkarahisar</option>
+                <option value="BAŞMAKÇI">Başmakçı</option>
+                <option value="BAYAT">Bayat</option>
+                <option value="BOLVADİN">Bolvadin</option>
+                <option value="ÇAY">Çay</option>
+                <option value="ÇOBANLAR">Çobanlar</option>
+                <option value="DAZKIRI">Dazkırı</option>
+                <option value="DİNAR">Dinar</option>
+                <option value="EMİRDAĞ">Emirdağ</option>
+                <option value="EVCİLER">Evciler</option>
+                <option value="HOCALAR">Hocalar</option>
+                <option value="İHSANİYE">İhsaniye</option>
+                <option value="İSCEHİSAR">İscehisar</option>
+                <option value="KIZILÖREN">Kızılören</option>
+                <option value="SANDIKLI">Sandıklı</option>
+                <option value="SİNANPAŞA">Sinanpaşa</option>
+                <option value="SULTANDAĞI">Sultandağı</option>
+                <option value="ŞUHUT">Şuhut</option>
+            </select>
+
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon, marka, yol veya şarj tipi ara..." oninput="onSearchInputChanged()">
+                <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">×</button>
+            </div>
+
+            <div class="brand-strip" id="brandStrip"></div>
+
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" onclick="setSort('distance', this)">📍 Yakın</button>
+                <button class="filter-btn" id="ratedFilterBtn" onclick="toggleRatedOnlyFilter()">⭐ Puanlananlar</button>
+                <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">💛 Favorilerim</button>
+                <button class="filter-btn" onclick="setSort('rating', this)" id="sortRatingBtn">🏆 En Yüksek Puan</button>
+                <button class="filter-btn" onclick="setSort('reviews', this)" id="sortReviewsBtn">💬 En Çok Yorum</button>
+                <button class="filter-btn" onclick="setSort('benzin', this)" id="sortGas1">⛽ Benzin</button>
+                <button class="filter-btn" onclick="setSort('motorin', this)" id="sortGas2">🚜 Motorin</button>
+                <button class="filter-btn" onclick="setSort('lpg', this)" id="sortGas3">🔥 LPG</button>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn" onclick="initApp()">📍 Konumumu Güncelle</button>
+                <button class="btn-secondary" id="moreLimitBtn" onclick="toggleShowAllMarkers()">🗺️ Tümü</button>
+            </div>
+
+            <div id="status" class="status">Konumunuz kontrol ediliyor...</div>
+            <div id="list"></div>
+        </div>
+    </main>
+
+    <!-- SAYFA 2: HARİTA -->
+    <section id="page-map" class="app-page">
+        <div class="map-page-wrapper">
+            <div class="map-top-overlay">
+                <div class="mode-switch-container" style="margin-bottom:0;">
+                    <button id="mapModeGasBtn" class="mode-btn active-gas" onclick="switchMode('gas')">⛽ Akaryakıt</button>
+                    <button id="mapModeEvBtn" class="mode-btn" onclick="switchMode('ev')">⚡ Şarj İstasyonları</button>
+                </div>
+            </div>
+            <div id="map"></div>
+            <div class="map-controls-bar">
+                <button type="button" class="map-fab-btn" id="mapCenterBtn" onclick="centerMapOnUser()">🎯 Konumum</button>
+                <button type="button" class="map-fab-btn" onclick="initApp()">🔄 Yenile</button>
             </div>
         </div>
+    </section>
 
-        <select id="districtSelect" class="district-select" onchange="onDistrictChange()">
-            <option value="NEARBY" selected>🎯 Yakınımdakiler (15 km)</option>
-            <option value="MERKEZ">🏙️ Merkez</option>
-            <option value="TÜMÜ">📍 Tüm Afyonkarahisar</option>
-            <option value="BAŞMAKÇI">Başmakçı</option>
-            <option value="BAYAT">Bayat</option>
-            <option value="BOLVADİN">Bolvadin</option>
-            <option value="ÇAY">Çay</option>
-            <option value="ÇOBANLAR">Çobanlar</option>
-            <option value="DAZKIRI">Dazkırı</option>
-            <option value="DİNAR">Dinar</option>
-            <option value="EMİRDAĞ">Emirdağ</option>
-            <option value="EVCİLER">Evciler</option>
-            <option value="HOCALAR">Hocalar</option>
-            <option value="İHSANİYE">İhsaniye</option>
-            <option value="İSCEHİSAR">İscehisar</option>
-            <option value="KIZILÖREN">Kızılören</option>
-            <option value="SANDIKLI">Sandıklı</option>
-            <option value="SİNANPAŞA">Sinanpaşa</option>
-            <option value="SULTANDAĞI">Sultandağı</option>
-            <option value="ŞUHUT">Şuhut</option>
-        </select>
-
-        <div class="search-wrapper">
-            <input type="text" id="searchInput" class="search-box" placeholder="🔍 İstasyon, marka, yol veya şarj tipi ara..." oninput="onSearchInputChanged()">
-            <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">×</button>
-        </div>
-
-        <div class="brand-strip" id="brandStrip"></div>
-
-        <div class="filter-bar" id="filterBar">
-            <button class="filter-btn active" onclick="setSort('distance', this)">📍 Yakın</button>
-            <button class="filter-btn" id="ratedFilterBtn" onclick="toggleRatedOnlyFilter()">⭐ Puanlananlar</button>
-            <button class="filter-btn" id="favFilterBtn" onclick="toggleFavoriteFilter()">💛 Favorilerim</button>
-            <button class="filter-btn" onclick="setSort('rating', this)" id="sortRatingBtn">🏆 En Yüksek Puan</button>
-            <button class="filter-btn" onclick="setSort('reviews', this)" id="sortReviewsBtn">💬 En Çok Yorum</button>
-            <button class="filter-btn" onclick="setSort('benzin', this)" id="sortGas1">⛽ Benzin</button>
-            <button class="filter-btn" onclick="setSort('motorin', this)" id="sortGas2">🚜 Motorin</button>
-            <button class="filter-btn" onclick="setSort('lpg', this)" id="sortGas3">🔥 LPG</button>
-        </div>
-
-        <div class="action-bar">
-            <button class="btn" onclick="initApp()">📍 Konumumu Güncelle</button>
-            <button class="btn-secondary" id="moreLimitBtn" onclick="toggleShowAllMarkers()">🗺️ Tümü</button>
-        </div>
-
-        <div id="status" class="status">Konumunuz kontrol ediliyor...</div>
-        <div id="list"></div>
-
-        <div class="footer-links">
-            <button onclick="rateOnPlayStore()">⭐ Play'de Puanla</button>
-            <button onclick="openSuggestionModal()">💬 Görüş & Öneri</button>
-            <button onclick="openModal()">Yasal & Veri Silme</button>
-        </div>
-    </div>
-
-    <button type="button" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
-
-    <!-- MALİYET HESAPLAYICI MODALI -->
-    <div id="fuelCalcModal" class="modal-overlay" onclick="if(event.target.id==='fuelCalcModal') closeFuelCalcModal()">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>🧮 Maliyet Hesaplayıcı</h3>
-                <button class="close-btn" onclick="closeFuelCalcModal()">×</button>
+    <!-- SAYFA 3: HESAPLA -->
+    <section id="page-calc" class="app-page">
+        <div class="container">
+            <div class="page-header-card">
+                <h2>🧮 Maliyet Hesaplayıcı</h2>
+                <p>En uygun istasyon tarifesine göre depo, şarj veya yolculuk maliyetinizi hesaplayın.</p>
             </div>
-            <div class="modal-body">
-                <div style="margin-bottom: 10px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">Tür:</label>
-                    <select id="calcFuelType" class="search-box" style="margin-bottom:0;" onchange="onCalcFuelTypeChange()">
+            <div class="calc-panel">
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Yakıt / Enerji Türü:</label>
+                    <select id="calcFuelType" class="district-select" style="margin-bottom:0;" onchange="onCalcFuelTypeChange()">
                         <option value="benzin">⛽ Benzin</option>
                         <option value="motorin">🚜 Motorin</option>
                         <option value="lpg">🔥 LPG</option>
                         <option value="ev">⚡ Elektrik Şarj (₺/kWh)</option>
                     </select>
                 </div>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom: 10px;">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom: 12px;">
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Birim Fiyat (₺):</label>
+                        <label style="display:block; font-size:11.5px; font-weight:bold; margin-bottom:4px;">Birim Fiyat (₺):</label>
                         <input type="number" step="0.01" id="calcUnitPrice" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Litre / kWh:</label>
-                        <input type="number" step="1" id="calcLiters" value="40" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
+                        <label style="display:block; font-size:11.5px; font-weight:bold; margin-bottom:4px;">Depo / Şarj (L veya kWh):</label>
+                        <input type="number" step="1" id="calcLiters" value="45" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                 </div>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Mesafe (km):</label>
+                        <label style="display:block; font-size:11.5px; font-weight:bold; margin-bottom:4px;">Mesafe (km):</label>
                         <input type="number" step="1" id="calcDistanceKm" value="100" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                     <div>
-                        <label style="display:block; font-size:11px; font-weight:bold; margin-bottom:4px;">Tüketim (/100 km):</label>
+                        <label style="display:block; font-size:11.5px; font-weight:bold; margin-bottom:4px;">Tüketim (/100 km):</label>
                         <input type="number" step="0.1" id="calcConsumption" value="6.5" class="search-box" style="margin-bottom:0;" oninput="recalculateFuelCost()">
                     </div>
                 </div>
                 <div class="calc-result-box">
-                    <div class="calc-result-sub" id="calcRefStationNote"></div>
+                    <div class="calc-result-sub" id="calcRefStationNote">Referans fiyat yükleniyor...</div>
                     <div class="calc-result-big" id="calcTotalTankCost">0.00 ₺</div>
                     <div class="calc-result-sub" id="calcTripCostNote"></div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- SAYFA 4: HABERLER -->
+    <section id="page-news" class="app-page">
+        <div class="container">
+            <div class="page-header-card">
+                <h2>📰 Haberler & Duyurular</h2>
+                <p>Akaryakıt zam/indirim haberleri ve uygulama duyuruları.</p>
+            </div>
+            <div id="allNewsContainer">
+                <div class="card" style="text-align:center; color:var(--muted);">Duyurular yükleniyor...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAYFA 5: MENÜ -->
+    <section id="page-more" class="app-page">
+        <div class="container">
+            <div class="page-header-card">
+                <h2>☰ Uygulama Menüsü</h2>
+                <p>Ayarlar, geri bildirim ve yasal bilgiler.</p>
+            </div>
+
+            <div class="menu-list-card">
+                <button class="menu-row" onclick="toggleDarkMode()">
+                    <span class="menu-row-icon">🌙</span>
+                    <span class="menu-row-text">Görünüm Teması<span class="menu-row-sub">Açık / Koyu mod geçişi</span></span>
+                    <span>›</span>
+                </button>
+                <button class="menu-row" onclick="shareApp()">
+                    <span class="menu-row-icon">📤</span>
+                    <span class="menu-row-text">Uygulamayı Paylaş<span class="menu-row-sub">Google Play bağlantısını gönder</span></span>
+                    <span>›</span>
+                </button>
+                <button class="menu-row" onclick="rateOnPlayStore()">
+                    <span class="menu-row-icon">⭐</span>
+                    <span class="menu-row-text">Play Store'da Puanla<span class="menu-row-sub">Değerlendirmenizle destek olun</span></span>
+                    <span>›</span>
+                </button>
+                <button class="menu-row" onclick="openSuggestionModal()">
+                    <span class="menu-row-icon">💬</span>
+                    <span class="menu-row-text">Görüş & Öneri Gönder<span class="menu-row-sub">Geliştirmeler için bize yazın</span></span>
+                    <span>›</span>
+                </button>
+            </div>
+
+            <div class="menu-list-card">
+                <button class="menu-row" onclick="openModal()">
+                    <span class="menu-row-icon">ℹ️</span>
+                    <span class="menu-row-text">Yasal Bildirim & Veri Silme<span class="menu-row-sub">5651 bildirimi ve kişisel veri temizliği</span></span>
+                    <span>›</span>
+                </button>
+                <button class="menu-row" onclick="document.getElementById('adminPasswordInput').value=''; document.getElementById('adminLoginModal').classList.add('open');">
+                    <span class="menu-row-icon">🛡️</span>
+                    <span class="menu-row-text">Yönetici Paneli<span class="menu-row-sub">Fiyat raporları ve öneri yönetimi</span></span>
+                    <span>›</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <button type="button" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <!-- ALT DOCK MENÜ -->
+    <nav class="bottom-dock" aria-label="Ana Menü">
+        <button class="dock-item active" data-page="stations" onclick="navigateTo('stations')">
+            <span class="dock-icon">⛽</span>
+            <span>İstasyonlar</span>
+        </button>
+        <button class="dock-item" data-page="map" onclick="navigateTo('map')">
+            <span class="dock-icon">🗺️</span>
+            <span>Harita</span>
+        </button>
+        <button class="dock-item" data-page="calc" onclick="navigateTo('calc')">
+            <span class="dock-icon">🧮</span>
+            <span>Hesapla</span>
+        </button>
+        <button class="dock-item" data-page="news" onclick="navigateTo('news')">
+            <span class="dock-icon">📰</span>
+            <span>Haberler</span>
+        </button>
+        <button class="dock-item" data-page="more" onclick="navigateTo('more')">
+            <span class="dock-icon">☰</span>
+            <span>Menü</span>
+        </button>
+    </nav>
 
     <!-- GÖRÜŞ & ÖNERİ MODALI -->
     <div id="suggestionModal" class="modal-overlay" onclick="if(event.target.id==='suggestionModal') closeSuggestionModal()">
@@ -639,17 +781,6 @@
         </div>
     </div>
 
-    <!-- HABERLER MODALI -->
-    <div id="newsListModal" class="modal-overlay" onclick="if(event.target.id==='newsListModal') closeNewsModal()">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>📰 Haberler & Duyurular</h3>
-                <button class="close-btn" onclick="closeNewsModal()">×</button>
-            </div>
-            <div class="modal-body" id="allNewsContainer"></div>
-        </div>
-    </div>
-
     <!-- HABER DETAY MODALI -->
     <div id="newsDetailModal" class="modal-overlay" onclick="if(event.target.id==='newsDetailModal') closeNewsDetailModal()">
         <div class="modal-box">
@@ -661,7 +792,7 @@
                 <div id="detailModalDate" style="font-size: 11px; color: var(--muted); margin-bottom: 8px;"></div>
                 <div id="detailModalContent" style="margin-bottom: 14px;"></div>
                 <a id="detailModalLink" href="#" target="_blank" class="route-btn" style="background:#2563eb; margin-bottom:8px;">🌐 Kaynağa Git</a>
-                <button class="card-btn" style="width:100%;" onclick="backToNewsList()">⬅ Listeye Dön</button>
+                <button class="card-btn" style="width:100%;" onclick="closeNewsDetailModal()">Kapat</button>
             </div>
         </div>
     </div>
@@ -820,6 +951,24 @@
         firebase.initializeApp(firebaseConfig);
         const messaging = firebase.messaging();
 
+        let currentPage = 'stations';
+        function navigateTo(page) {
+            currentPage = page;
+            document.querySelectorAll('.app-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+            const pageEl = document.getElementById(`page-${page}`);
+            const dockBtn = document.querySelector(`.dock-item[data-page="${page}"]`);
+            if (pageEl) pageEl.classList.add('active');
+            if (dockBtn) dockBtn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            if (page === 'map') {
+                setTimeout(() => { if (map) map.invalidateSize(); }, 120);
+            } else if (page === 'calc') {
+                onCalcFuelTypeChange();
+            }
+        }
+
         function escapeHtml(str) {
             return String(str || '').replace(/[&<>"']/g, (m) => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -839,14 +988,6 @@
             localStorage.setItem('afyon_dark_mode', isDark ? '1' : '0');
             const btn = document.getElementById('darkModeBtn');
             if (btn) btn.textContent = isDark ? '☀️' : '🌙';
-        }
-
-        function toggleMapSize() {
-            const mapEl = document.getElementById('map');
-            const btn = document.getElementById('mapExpandBtn');
-            const isExp = mapEl.classList.toggle('expanded');
-            btn.textContent = isExp ? '🔼 Küçült' : '↕️ Büyüt';
-            setTimeout(() => { if (map) map.invalidateSize(); }, 250);
         }
 
         function centerMapOnUser() {
@@ -1056,19 +1197,11 @@
             return sorted[0] ? { price: parseFloat(sorted[0][key]), name: `${sorted[0].brand || ''} ${sorted[0].name || ''}`.trim() } : { price: 43.0, name: 'Varsayılan' };
         }
 
-        function openFuelCalcModal() {
-            const sel = document.getElementById('calcFuelType');
-            sel.value = currentAppMode === 'ev' ? 'ev' : (['benzin', 'motorin', 'lpg'].includes(currentSort) ? currentSort : 'benzin');
-            onCalcFuelTypeChange();
-            document.getElementById('fuelCalcModal').classList.add('open');
-        }
-        function closeFuelCalcModal() { document.getElementById('fuelCalcModal').classList.remove('open'); }
-
         function onCalcFuelTypeChange() {
             const type = document.getElementById('calcFuelType').value;
             const best = getCheapestUnitPriceForCalc(type);
             document.getElementById('calcUnitPrice').value = best.price.toFixed(2);
-            document.getElementById('calcRefStationNote').textContent = `${best.name} (${best.price.toFixed(2)} ₺)`;
+            document.getElementById('calcRefStationNote').textContent = `Referans: ${best.name} (${best.price.toFixed(2)} ₺)`;
             document.getElementById('calcConsumption').value = type === 'ev' ? '17.5' : '6.5';
             recalculateFuelCost();
         }
@@ -1079,7 +1212,7 @@
             const km = parseFloat(document.getElementById('calcDistanceKm').value) || 0;
             const cons = parseFloat(document.getElementById('calcConsumption').value) || 0;
             document.getElementById('calcTotalTankCost').textContent = `${(unit * qty).toFixed(2)} ₺`;
-            document.getElementById('calcTripCostNote').textContent = `${km} km yol: ${((km / 100) * cons * unit).toFixed(2)} ₺`;
+            document.getElementById('calcTripCostNote').textContent = `${km} km yol tahmini: ${((km / 100) * cons * unit).toFixed(2)} ₺`;
         }
 
         function getBrandAccentColor(brand, isEv) {
@@ -1277,7 +1410,7 @@
 
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('scrollTopBtn');
-            if (btn) btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+            if (btn) btn.style.display = (currentPage === 'stations' && window.scrollY > 400) ? 'flex' : 'none';
         }, { passive: true });
 
         window.onload = function() {
@@ -1285,7 +1418,6 @@
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
                 if (splash) splash.classList.add('fade-out');
-                if (map) map.invalidateSize();
             }, 450);
             hydrateFromCache();
             loadNews();
@@ -1347,9 +1479,12 @@
                     document.getElementById("allNewsContainer").innerHTML = data.map((item, idx) => `
                         <div class="news-item-card" onclick="openNewsDetailByIndex(${idx})">
                             <div class="news-item-title">${escapeHtml(item.title)}</div>
+                            ${item.content ? `<div class="news-item-excerpt">${escapeHtml(item.content.slice(0, 120))}${item.content.length > 120 ? '...' : ''}</div>` : ''}
                             <div class="news-item-date">${item.created_at ? new Date(item.created_at).toLocaleDateString('tr-TR') : ''}</div>
                         </div>
                     `).join('');
+                } else {
+                    document.getElementById("allNewsContainer").innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">Henüz duyuru bulunmuyor.</div>';
                 }
             } catch (e) {}
         }
@@ -1362,13 +1497,9 @@
             document.getElementById('detailModalContent').textContent = news.content || '';
             const link = document.getElementById('detailModalLink');
             if (news.url) { link.href = news.url; link.style.display = 'block'; } else link.style.display = 'none';
-            closeNewsModal();
             document.getElementById('newsDetailModal').classList.add('open');
         }
         function closeNewsDetailModal() { document.getElementById('newsDetailModal').classList.remove('open'); }
-        function backToNewsList() { closeNewsDetailModal(); openNewsModal(); }
-        function openNewsModal() { document.getElementById('newsListModal').classList.add('open'); }
-        function closeNewsModal() { document.getElementById('newsListModal').classList.remove('open'); }
         function openModal() { document.getElementById('legalModal').classList.add('open'); }
         function closeModal() { document.getElementById('legalModal').classList.remove('open'); }
 
@@ -1519,7 +1650,6 @@
                     userLat = pos.coords.latitude;
                     userLng = pos.coords.longitude;
                     districtSelect.value = 'NEARBY';
-                    document.getElementById('mapCenterBtn').style.display = 'inline-block';
                     map.setView([userLat, userLng], 13);
                     if (userMarker) map.removeLayer(userMarker);
                     userMarker = L.marker([userLat, userLng], { icon: userRedIcon }).addTo(map);
@@ -1541,8 +1671,12 @@
             showAllLimit = false;
             updateMoreLimitBtn();
 
-            document.getElementById('modeGasBtn').className = 'mode-btn' + (mode === 'gas' ? ' active-gas' : '');
-            document.getElementById('modeEvBtn').className = 'mode-btn' + (mode === 'ev' ? ' active-ev' : '');
+            const gasCls = 'mode-btn' + (mode === 'gas' ? ' active-gas' : '');
+            const evCls = 'mode-btn' + (mode === 'ev' ? ' active-ev' : '');
+            document.getElementById('modeGasBtn').className = gasCls;
+            document.getElementById('modeEvBtn').className = evCls;
+            document.getElementById('mapModeGasBtn').className = gasCls;
+            document.getElementById('mapModeEvBtn').className = evCls;
             document.getElementById('districtSelect').value = hasRealUserLocation ? 'NEARBY' : 'MERKEZ';
 
             const g1 = document.getElementById('sortGas1');
@@ -1660,9 +1794,11 @@
 
         function focusStationOnMap(lat, lng, idx) {
             if (!lat || !lng) return;
-            map.setView([lat, lng], 16, { animate: true });
-            if (stationMarkers[idx]) stationMarkers[idx].openPopup();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            navigateTo('map');
+            setTimeout(() => {
+                map.setView([lat, lng], 16, { animate: true });
+                if (stationMarkers[idx]) stationMarkers[idx].openPopup();
+            }, 180);
         }
 
         function computeAveragePrice(activeList) {
