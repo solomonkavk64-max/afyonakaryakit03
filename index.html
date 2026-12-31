@@ -916,7 +916,7 @@
                 </div>
 
                 <div class="rating-slider-group">
-                    <label><span>👨‍🔧 Hizmet</span> <span id="serviceValLabel">5/5</span></label>
+                    <label><span>👨\u200d🔧 Hizmet</span> <span id="serviceValLabel">5/5</span></label>
                     <input type="range" id="serviceInput" min="1" max="5" value="5" oninput="updateRatingFromSliders()">
                 </div>
 
@@ -1317,7 +1317,10 @@
             });
         }
 
+        // --- GÜVENLİ YÖNETİCİ PANELİ (RPC TABANLI) ---
         let adminClickCount = 0, adminClickTimer = null;
+        let adminSessionPassword = '';
+
         function handleHeaderSecretClick() {
             adminClickCount++;
             if (adminClickCount === 5) {
@@ -1335,8 +1338,9 @@
         async function verifyAdminPassword() {
             const passInput = document.getElementById('adminPasswordInput').value.trim();
             if (!passInput) return alert("Şifre giriniz.");
-            const { data, error } = await _supabase.from('admin_settings').select('setting_value').eq('setting_key', 'admin_password').single();
-            if (!error && data && passInput === data.setting_value) {
+            const { data, error } = await _supabase.rpc('verify_admin_password', { p_password: passInput });
+            if (!error && data === true) {
+                adminSessionPassword = passInput;
                 closeAdminLoginModal();
                 openAdminPanel();
             } else {
@@ -1354,7 +1358,11 @@
             if (tab === 'reports') loadPendingReports();
             else loadAdminSuggestions();
         }
-        function closeAdminPanel() { document.getElementById('adminPanelModal').classList.remove('open'); loadData(); }
+        function closeAdminPanel() {
+            adminSessionPassword = '';
+            document.getElementById('adminPanelModal').classList.remove('open');
+            loadData();
+        }
 
         async function loadAdminSuggestions() {
             const container = document.getElementById('adminReportsContainer');
@@ -1413,7 +1421,7 @@
                         ${item.note ? `<div style="font-size:12px; color:var(--muted);">Not: ${escapeHtml(item.note)}</div>` : ''}
                         ${photoHtml}
                         <div style="display:flex; gap:8px; margin-top:8px;">
-                            <button class="btn" style="background:#10b981; padding:8px; font-size:12px;" onclick="approveReport(${item.id}, ${item.station_id ? `'${item.station_id}'` : 'null'}, ${item.reported_benzin || 'null'}, ${item.reported_motorin || 'null'}, ${item.reported_lpg || 'null'})">Onayla</button>
+                            <button class="btn" style="background:#10b981; padding:8px; font-size:12px;" onclick="approveReport(${item.id})">Onayla</button>
                             <button class="card-btn" style="background:#ef4444; color:#fff; border:none;" onclick="rejectReport(${item.id})">Sil</button>
                         </div>
                     </div>
@@ -1421,23 +1429,24 @@
             }).join('');
         }
 
-        async function approveReport(reportId, stationId, benzin, motorin, lpg) {
+        async function approveReport(reportId) {
             if (!confirm("Onaylansın mı?")) return;
-            if (stationId) {
-                const upd = {};
-                if (benzin !== null) upd.benzin_price = benzin;
-                if (motorin !== null) upd.motorin_price = motorin;
-                if (lpg !== null) upd.lpg_price = lpg;
-                await _supabase.from('gas_stations').update(upd).eq('id', stationId);
-            }
-            await _supabase.from('price_reports').update({ is_approved: true }).eq('id', reportId);
+            const { data, error } = await _supabase.rpc('admin_approve_price_report', {
+                p_password: adminSessionPassword,
+                p_report_id: Number(reportId)
+            });
+            if (error || data !== true) return alert("Onaylama başarısız oldu.");
             const card = document.getElementById(`report-card-${reportId}`);
             if (card) card.remove();
         }
 
         async function rejectReport(reportId) {
             if (!confirm("Silinsin mi?")) return;
-            await _supabase.from('price_reports').delete().eq('id', reportId);
+            const { data, error } = await _supabase.rpc('admin_reject_price_report', {
+                p_password: adminSessionPassword,
+                p_report_id: Number(reportId)
+            });
+            if (error || data !== true) return alert("Silme başarısız oldu.");
             const card = document.getElementById(`report-card-${reportId}`);
             if (card) card.remove();
         }
@@ -1499,7 +1508,8 @@
         function setCookie(name, value, days) {
             const d = new Date();
             d.setTime(d.getTime() + (days * 86400000));
-            document.cookie = `${name}=${value || ''}; expires=${days ? d.toUTCString() : 'Thu, 01 Jan 1970 00:00:00 UTC'}; path=/`;
+            const secureFlag = location.protocol === 'https:' ? '; Secure' : '';
+            document.cookie = `${name}=${value || ''}; expires=${days ? d.toUTCString() : 'Thu, 01 Jan 1970 00:00:00 UTC'}; path=/; SameSite=Lax${secureFlag}`;
         }
         function getCookie(name) {
             const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
