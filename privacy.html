@@ -8,26 +8,30 @@
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; color: #334155; background: #f8fafc; }
         h1 { color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
         h2 { color: #1e293b; margin-top: 20px; }
-        p { margin-bottom: 15px; }
+        p, li { margin-bottom: 10px; }
     </style>
 </head>
 <body>
     <h1>Gizlilik Politikası</h1>
-    <p><strong>Son Güncelleme Tarihi:</strong> 2026</p>
-    
-    <p>Afyon Akaryakıt & Şarj ("Uygulama") olarak kullanıcılarımızın gizliliğine önem veriyoruz. Bu gizlilik politikası, uygulamamızı kullandığınızda hangi verilerin toplandığını ve nasıl kullanıldığını açıklamaktadır.</p>
+    <p><strong>Son Güncelleme Tarihi:</strong> 31 Aralık 2026</p>
 
-    <h2>1. Toplanan Bilgiler</h2>
-    <p><strong>Konum Bilgisi:</strong> Uygulama, kullanıcılara en yakın akaryakıt ve elektrikli araç şarj istasyonlarını listeleyebilmek amacıyla yalnızca cihazınızın anlık GPS konum bilgisini kullanır. Bu konum bilgisi sunucularımızda kalıcı olarak saklanmaz.</p>
-    <p><strong>Bildirim Token'ları:</strong> Uygulama içi duyurular ve bilgilendirmelerden haberdar olabilmeniz için Firebase Cloud Messaging (FCM) altyapısı kullanılarak anonim cihaz belirteçleri (token) saklanabilir.</p>
+    <p>Afyon Akaryakıt &amp; Şarj ("Uygulama") olarak kullanıcılarımızın gizliliğine önem veriyoruz. Bu metin, uygulamanın hangi verileri işlediğini ve saklama/silme esaslarını açıklar.</p>
 
-    <h2>2. Bilgilerin Kullanımı</h2>
-    <p>Toplanan veriler yalnızca kullanıcılara en doğru istasyon mesafelerini sunmak, fiyat güncellemelerini bildirmek ve uygulama deneyimini iyileştirmek amacıyla kullanılır. Üçüncü şahıslarla asla paylaşılmaz.</p>
+    <h2>1. İşlenen Veriler</h2>
+    <ul>
+        <li><strong>Konum Bilgisi:</strong> En yakın akaryakıt ve şarj istasyonlarını hesaplamak için anlık GPS konumu kullanılır; sunucularda kalıcı olarak saklanmaz.</li>
+        <li><strong>Bildirim Belirteçleri:</strong> Duyuru ve bilgilendirmeler için Firebase Cloud Messaging (FCM) cihaz token'ı saklanabilir.</li>
+        <li><strong>Kullanıcı Katkıları:</strong> Puan/yorumlar, fiyat bildirimleri (isteğe bağlı fotoğraf ve not) ile görüş/öneriler anonim cihaz kimliğiyle (ve öneride ad yazıldıysa bu bilgiyle) işlenebilir.</li>
+        <li><strong>Yerel Saklama:</strong> Favori istasyonlar, tema tercihi, önbellek ve anonim cihaz kimliği tarayıcı/uygulama depolamasında tutulur.</li>
+    </ul>
 
-    <h2>3. Güvenlik</h2>
-    <p>Verilerinizin güvenliği için endüstri standardı şifreleme ve Supabase güvenlik protokolleri (RLS) kullanılmaktadır.</p>
+    <h2>2. Altyapı ve Üçüncü Taraflar</h2>
+    <p>Veri barındırma ve kimlik/erişim kuralları için Supabase, bildirimler için Firebase, harita altlığı için Leaflet ve Esri harita servisleri kullanılır. Veriler reklam amacıyla satılmaz.</p>
+
+    <h2>3. Güvenlik ve Veri Silme</h2>
+    <p>İletişimde şifreleme ve Supabase RLS politikaları uygulanır. Uygulama içindeki <strong>Yasal Bildirim &amp; Veri Silme → Tüm Verilerimi Sil</strong> adımıyla cihazınızdaki favori, puan ve bildirim kayıtlarının temizlenmesini başlatabilirsiniz.</p>
 
     <h2>4. İletişim</h2>
-    <p>Gizlilik politikamız hakkında sorularınız için bizimle iletişime geçebilirsiniz.</p>
+    <p>Gizlilik ve veri talepleri için: <strong>[iletisim-epostaniz@alanadi.com]</strong></p>
 </body>
 </html>
