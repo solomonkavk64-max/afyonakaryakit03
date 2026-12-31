@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Afyonkarahisar Akaryakıt ve Şarj Takip</title>
 
     <link rel="manifest" href="/afyonakaryakit03/manifest.json">
@@ -409,6 +409,7 @@
             width: 100%; background: none; border: none; border-bottom: 1px solid var(--border);
             padding: 14px; display: flex; align-items: center; gap: 12px;
             color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; text-align: left;
+            text-decoration: none;
         }
         .menu-row:last-child { border-bottom: none; }
         .menu-row:active { background: var(--surface-soft); }
@@ -472,6 +473,14 @@
             padding: 9px; border-radius: 8px; margin-top: 8px; margin-bottom: 10px;
             font-size: 11px; color: var(--muted);
         }
+        .privacy-link-box {
+            margin: 10px 0; padding: 10px 12px;
+            background: var(--primary-soft); border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 10px; text-align: center;
+        }
+        .privacy-link-box a {
+            color: var(--primary); font-weight: 800; font-size: 13px; text-decoration: none;
+        }
         .danger-delete-box {
             margin-top: 12px; padding: 11px;
             background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.35); border-radius: 11px;
@@ -487,8 +496,8 @@
     <div id="splash-screen">
         <div class="splash-content">
             <div class="splash-logo">⛽</div>
-            <h1>Afyon Akaryakıt & Şarj</h1>
-            <p>Güncel Fiyatlar & Şarj Noktaları</p>
+            <h1>Afyon Akaryakıt &amp; Şarj</h1>
+            <p>Güncel Fiyatlar &amp; Şarj Noktaları</p>
         </div>
     </div>
 
@@ -497,8 +506,8 @@
             <button class="icon-pill-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Tema">🌙</button>
         </div>
         <div class="header-title-wrap" onclick="handleHeaderSecretClick()">
-            <div class="header-title">⛽ Afyon Akaryakıt & Şarj</div>
-            <div class="header-subtitle" id="headerCountSub">İstasyon & Fiyat Rehberi</div>
+            <div class="header-title">⛽ Afyon Akaryakıt &amp; Şarj</div>
+            <div class="header-subtitle" id="headerCountSub">İstasyon &amp; Fiyat Rehberi</div>
         </div>
         <div class="header-right">
             <button class="icon-pill-btn" onclick="shareApp()" title="Paylaş">📤</button>
@@ -650,7 +659,7 @@
     <section id="page-news" class="app-page">
         <div class="container">
             <div class="page-header-card">
-                <h2>📰 Haberler & Duyurular</h2>
+                <h2>📰 Haberler &amp; Duyurular</h2>
                 <p>Akaryakıt zam/indirim haberleri ve uygulama duyuruları.</p>
             </div>
             <div id="allNewsContainer">
@@ -685,15 +694,20 @@
                 </button>
                 <button class="menu-row" onclick="openSuggestionModal()">
                     <span class="menu-row-icon">💬</span>
-                    <span class="menu-row-text">Görüş & Öneri Gönder<span class="menu-row-sub">Geliştirmeler için bize yazın</span></span>
+                    <span class="menu-row-text">Görüş &amp; Öneri Gönder<span class="menu-row-sub">Geliştirmeler için bize yazın</span></span>
                     <span>›</span>
                 </button>
             </div>
 
             <div class="menu-list-card">
+                <a class="menu-row" href="https://solomonkavk64-max.github.io/afyonakaryakit03/privacy.html" target="_blank" rel="noopener noreferrer">
+                    <span class="menu-row-icon">📄</span>
+                    <span class="menu-row-text">Gizlilik Politikası<span class="menu-row-sub">Veri işleme, saklama ve güvenlik esasları</span></span>
+                    <span>›</span>
+                </a>
                 <button class="menu-row" onclick="openModal()">
                     <span class="menu-row-icon">ℹ️</span>
-                    <span class="menu-row-text">Yasal Bildirim & Veri Silme<span class="menu-row-sub">5651 bildirimi ve kişisel veri temizliği</span></span>
+                    <span class="menu-row-text">Yasal Bildirim &amp; Veri Silme<span class="menu-row-sub">5651 bildirimi ve kişisel veri temizliği</span></span>
                     <span>›</span>
                 </button>
                 <button class="menu-row" onclick="document.getElementById('adminPasswordInput').value=''; document.getElementById('adminLoginModal').classList.add('open');">
@@ -791,7 +805,7 @@
             <div class="modal-body">
                 <div id="detailModalDate" style="font-size: 11px; color: var(--muted); margin-bottom: 8px;"></div>
                 <div id="detailModalContent" style="margin-bottom: 14px;"></div>
-                <a id="detailModalLink" href="#" target="_blank" class="route-btn" style="background:#2563eb; margin-bottom:8px;">🌐 Kaynağa Git</a>
+                <a id="detailModalLink" href="#" target="_blank" rel="noopener noreferrer" class="route-btn" style="background:#2563eb; margin-bottom:8px;">🌐 Kaynağa Git</a>
                 <button class="card-btn" style="width:100%;" onclick="closeNewsDetailModal()">Kapat</button>
             </div>
         </div>
@@ -801,12 +815,17 @@
     <div id="legalModal" class="modal-overlay" onclick="if(event.target.id==='legalModal') closeModal()">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>Yasal Bildirim & Veri Silme</h3>
+                <h3>Yasal Bildirim &amp; Veri Silme</h3>
                 <button class="close-btn" onclick="closeModal()">×</button>
             </div>
             <div class="modal-body">
                 <p>Bu uygulama 5651 sayılı Kanun kapsamında yer sağlayıcı niteliğindedir. Fiyatlar ve değerlendirmeler bilgilendirme amaçlıdır; istasyon noktasına göre değişiklik gösterebilir.</p>
                 <p>Favorileriniz yalnızca kendi cihazınızda saklanır ve diğer kullanıcılarla paylaşılmaz. Puanlama ve bildirim tercihleri için anonim cihaz kimliği kullanılır.</p>
+                <div class="privacy-link-box">
+                    <a href="https://solomonkavk64-max.github.io/afyonakaryakit03/privacy.html" target="_blank" rel="noopener noreferrer">
+                        📄 Gizlilik Politikası Metnini Görüntüle
+                    </a>
+                </div>
                 <div class="danger-delete-box">
                     <div style="font-weight:800; font-size:12px; color:var(--danger);">🗑️ Kayıtlarımı Sil</div>
                     <div style="font-size:11px; color:var(--muted); margin-top:2px;">Kişisel favori, puan ve bildirim kayıtlarınızı siler.</div>
@@ -975,6 +994,24 @@
             }[m]));
         }
 
+        function sanitizeHttpUrl(url) {
+            try {
+                const parsed = new URL(url, window.location.href);
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function buildRouteUrl(lat, lng, label) {
+            if (!lat || !lng) return '#';
+            if (/Android/i.test(navigator.userAgent || '')) {
+                return `geo:${lat},${lng}?q=${lat},${lng}(${encodeURIComponent(label || 'İstasyon')})`;
+            }
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat + ',' + lng)}`;
+        }
+
         function initTheme() {
             if (localStorage.getItem('afyon_dark_mode') === '1') {
                 document.body.classList.add('dark-mode');
@@ -1021,8 +1058,14 @@
             const savedToken = localStorage.getItem('afyon_fcm_token');
             try {
                 btn.disabled = true;
-                await _supabase.from('station_ratings').delete().eq('user_device_id', currentDevId);
-                if (savedToken) await _supabase.from('fcm_tokens').delete().eq('token', savedToken);
+                const { error: delRatingErr } = await _supabase.from('station_ratings').delete().eq('user_device_id', currentDevId);
+                if (delRatingErr) console.warn('station_ratings silme uyarısı:', delRatingErr.message);
+
+                if (savedToken) {
+                    const { error: delTokenErr } = await _supabase.from('fcm_tokens').delete().eq('token', savedToken);
+                    if (delTokenErr) console.warn('fcm_tokens silme uyarısı:', delTokenErr.message);
+                }
+
                 localStorage.removeItem(getPersonalFavoritesKey());
                 localStorage.removeItem('afyon_fav_stations');
                 localStorage.removeItem('afyon_fcm_token');
@@ -1037,6 +1080,7 @@
                 closeModal();
                 loadData();
             } catch (e) {
+                console.warn('Silme hatası:', e);
                 alert('Silme hatası: ' + e.message);
             } finally {
                 btn.disabled = false;
@@ -1062,7 +1106,9 @@
                         }
                     }
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn('Bildirim kurulumu uyarısı:', e);
+            }
         }
 
         let map = L.map('map', {
@@ -1385,13 +1431,15 @@
                 await _supabase.from('gas_stations').update(upd).eq('id', stationId);
             }
             await _supabase.from('price_reports').update({ is_approved: true }).eq('id', reportId);
-            document.getElementById(`report-card-${reportId}`).remove();
+            const card = document.getElementById(`report-card-${reportId}`);
+            if (card) card.remove();
         }
 
         async function rejectReport(reportId) {
             if (!confirm("Silinsin mi?")) return;
             await _supabase.from('price_reports').delete().eq('id', reportId);
-            document.getElementById(`report-card-${reportId}`).remove();
+            const card = document.getElementById(`report-card-${reportId}`);
+            if (card) card.remove();
         }
 
         function createPriceMarkerIcon(priceLabel, isEv, isCheapest) {
@@ -1486,7 +1534,9 @@
                 } else {
                     document.getElementById("allNewsContainer").innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">Henüz duyuru bulunmuyor.</div>';
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn('Duyurular yüklenemedi:', e);
+            }
         }
 
         function openNewsDetailByIndex(idx) {
@@ -1496,7 +1546,14 @@
             document.getElementById('detailModalDate').textContent = news.created_at ? new Date(news.created_at).toLocaleDateString('tr-TR') : '';
             document.getElementById('detailModalContent').textContent = news.content || '';
             const link = document.getElementById('detailModalLink');
-            if (news.url) { link.href = news.url; link.style.display = 'block'; } else link.style.display = 'none';
+            const safeUrl = news.url ? sanitizeHttpUrl(news.url) : null;
+            if (safeUrl) {
+                link.href = safeUrl;
+                link.style.display = 'block';
+            } else {
+                link.removeAttribute('href');
+                link.style.display = 'none';
+            }
             document.getElementById('newsDetailModal').classList.add('open');
         }
         function closeNewsDetailModal() { document.getElementById('newsDetailModal').classList.remove('open'); }
@@ -1627,6 +1684,7 @@
                 alert("Bildiriminiz onaya gönderildi.");
                 closeReportModal();
             } catch (e) {
+                console.warn('Fiyat bildirimi hatası:', e);
                 alert("Gönderim hatası.");
             } finally {
                 btn.disabled = false;
@@ -1980,7 +2038,7 @@
 
                 const stLat = parseFloat(st.latitude);
                 const stLng = parseFloat(st.longitude);
-                const geoUrl = `geo:${stLat},${stLng}?q=${stLat},${stLng}(${encodeURIComponent(brandName)})`;
+                const routeUrl = buildRouteUrl(stLat, stLng, brandName);
 
                 let pinLabel = st.isEv ? '⚡' : '⛽';
                 if (st.isEv && parseFloat(st.price_kwh) > 0) pinLabel = `${parseFloat(st.price_kwh).toFixed(2)}₺`;
@@ -1989,7 +2047,7 @@
                 if (stLat && stLng) {
                     validCoords.push([stLat, stLng]);
                     const marker = L.marker([stLat, stLng], { icon: createPriceMarkerIcon(pinLabel, st.isEv, isCheapest) })
-                        .bindPopup(`<b>${safeHtmlName}</b><br><span style="font-size:11px;">${escapeHtml(st.address || '')}</span><div class="route-btn-container"><a class="route-btn" href="${geoUrl}">🧭 Yol Tarifi</a></div>`);
+                        .bindPopup(`<b>${safeHtmlName}</b><br><span style="font-size:11px;">${escapeHtml(st.address || '')}</span><div class="route-btn-container"><a class="route-btn" href="${routeUrl}" target="_blank" rel="noopener noreferrer">🧭 Yol Tarifi</a></div>`);
                     markersLayerGroup.addLayer(marker);
                     stationMarkers.push(marker);
                 } else {
@@ -2031,7 +2089,7 @@
                             </div>
                             <div class="card-buttons">
                                 ${rateBtnHtml}
-                                <a class="card-btn primary-route" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Rota</a>
+                                <a class="card-btn primary-route" href="${routeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🧭 Rota</a>
                                 <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeJsName}', '${st.price_kwh || '-'}', '-', '-', true)">📝 Bildir</button>
                             </div>
                         </div>
@@ -2061,7 +2119,7 @@
                             </div>
                             <div class="card-buttons">
                                 ${rateBtnHtml}
-                                <a class="card-btn primary-route" href="${geoUrl}" onclick="event.stopPropagation()">🧭 Rota</a>
+                                <a class="card-btn primary-route" href="${routeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🧭 Rota</a>
                                 <button class="card-btn" onclick="event.stopPropagation(); openReportModal('${st.id || ''}', '${safeJsName}', '${st.benzin_price || '-'}', '${st.motorin_price || '-'}', '${st.lpg_price || '-'}', false)">📝 Bildir</button>
                             </div>
                         </div>
